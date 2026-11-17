@@ -73,11 +73,11 @@ Canonical breakdown of `COPUR`'s **4 Executive Domains and 10 Product Suites**, 
 - **Enterprise Capabilities:**
   - **Zero-PII OutputVariables Guardrail:** Runtime guardrail rejects monetary amounts, IBANs, and personal data from entering Camunda process variables.
   - **Per-Provider Keycloak OIDC & Pod Security:** Enforces dedicated audience tokens per downstream provider, restricted Pod Security, default-deny NetworkPolicy, and one-command K8s install.
-- **Tech Stack:** Camunda 8.10, Java 23, Gradle, Keycloak 26.7, Kubernetes / Helm, PostgreSQL 17.6
+- **Tech Stack:** Camunda 8.10, Java 26, Gradle, Keycloak 26.7, Kubernetes / Helm, PostgreSQL 17.6
 - **Applied Standards:** Contract-First Governance, Zero-Trust & Residency
 - **Canonical Public Repositories:** [`demo-camunda-k8s`](https://github.com/COPUR/demo-camunda-k8s) · [`neo-fintechbankx-bpo-process-orchestration`](https://github.com/COPUR/neo-fintechbankx-bpo-process-orchestration) · [`camunda8-banking-poc`](https://github.com/COPUR/camunda8-banking-poc)
 - **Proof & Verification:**
-  - [Quickstart — One-Command Kubernetes Install & UML](https://github.com/COPUR/demo-camunda-k8s#h%C4%B1zl%C4%B1-ba%C5%9Flang%C4%B1%C3%A7): Runnable Camunda 8.10 + Keycloak + Java 23 hexagonal worker demo via ./install.sh.
+  - [Quickstart — One-Command Kubernetes Install & UML](https://github.com/COPUR/demo-camunda-k8s#h%C4%B1zl%C4%B1-ba%C5%9Flang%C4%B1%C3%A7): Runnable Camunda 8.10 + Keycloak + Java 26 hexagonal worker demo via ./install.sh.
 
 ### Suite 5: FinTechBankX Core Lending, Ledger, KYC & MasruFi
 - **Maturity Tier:** `Public Reference Baseline`

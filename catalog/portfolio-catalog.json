@@ -192,8 +192,8 @@
           "description": "Enforces dedicated audience tokens per downstream provider, restricted Pod Security, default-deny NetworkPolicy, and one-command K8s install."
         }
       ],
-      "techStack": ["Camunda 8.10", "Java 23", "Gradle", "Keycloak 26.7", "Kubernetes / Helm", "PostgreSQL 17.6"],
-      "tags": ["Camunda 8.10", "Java 23", "Keycloak OIDC", "Kubernetes"],
+      "techStack": ["Camunda 8.10", "Java 26", "Gradle", "Keycloak 26.7", "Kubernetes / Helm", "PostgreSQL 17.6"],
+      "tags": ["Camunda 8.10", "Java 26", "Keycloak OIDC", "Kubernetes"],
       "standardIds": ["contract-first-governance", "zero-trust-residency"]
     },
     {
@@ -617,7 +617,7 @@
       "visibility": "PUBLIC",
       "maturityTier": "RUNNABLE_K8S_CLI_DEMO",
       "roleInSuite": "One-Command K8s TR BKM FAST Demo",
-      "summary": "Camunda 8.10 + Java 23 hexagonal workers + Keycloak per-provider scopes + 4 HTTPS/JWT simulators.",
+      "summary": "Camunda 8.10 + Java 26 hexagonal workers + Keycloak per-provider scopes + 4 HTTPS/JWT simulators.",
       "verificationNote": null,
       "displayOrder": 1
     },
@@ -1381,7 +1381,7 @@
       "pathOrFragment": "#h%C4%B1zl%C4%B1-ba%C5%9Flang%C4%B1%C3%A7",
       "assetId": null,
       "title": "One-Command Kubernetes Install & UML",
-      "summary": "Runnable Camunda 8.10 + Keycloak + Java 23 hexagonal worker demo via ./install.sh.",
+      "summary": "Runnable Camunda 8.10 + Keycloak + Java 26 hexagonal worker demo via ./install.sh.",
       "displayOrder": 1
     },
     {
