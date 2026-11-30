@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suite 7 Architecture Brief — Centralized Regulator Consent Authority (TR-05 &amp; ADR-0020)</title>
+  <style>
+    :root { --bg:#0b1020; --surface:#121933; --border:#232d54; --text:#e6ebf5; --muted:#9aa7c7; --accent:#5b8cff; --green:#3ddc97; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; padding:2.25rem 1.25rem; }
+    .wrap { max-width:900px; margin:0 auto; }
+    .back { display:inline-block; color:var(--accent); text-decoration:none; margin-bottom:1.25rem; font-size:0.9rem; }
+    .back:hover { text-decoration:underline; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.6rem; margin-bottom:1.25rem; }
+    h1 { font-size:1.65rem; margin-bottom:0.4rem; }
+    .sub { color:var(--green); font-size:0.9rem; margin-bottom:1rem; }
+    h2 { font-size:1.1rem; margin:1.25rem 0 0.6rem; color:#fff; }
+    p, li { color:var(--muted); font-size:0.95rem; }
+    ul { padding-left:1.25rem; display:flex; flex-direction:column; gap:0.4rem; }
+    pre { background:#090d1a; border:1px solid var(--border); border-radius:8px; padding:1rem; overflow-x:auto; color:#cfe0ff; font-size:0.84rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="../index.html">← Back to Enterprise Product Suites</a>
+    <div class="card">
+      <h1>Suite 7 Architecture Brief — Centralized Regulator Consent Authority (TR-05 &amp; ADR-0020)</h1>
+      <div class="sub">Suite 7 · Contract-First Ecosystem · Sponsor: Centralized Regulator (Government / Neutral Trust Anchor)</div>
+      <p>Suite 7 establishes a regulator-sponsored, vendor-neutral EV Plug &amp; Charge consent authority across 5 public repositories and 1 private infrastructure repository (EV_PnC_Consent_infra). Contracts are governed in EV_PnC_Consent_contracts using OpenAPI, AsyncAPI, JSON Schema, and Apicurio BACKWARD_TRANSITIVE Avro schemas.</p>
+      <h2>Architecture Highlights</h2>
+      <ul><li>TR-05 Provisional Engineering Sign-Off: EV_PnC_Consent_decision enforces fail-closed RC-SFG-001..003 cross-border safeguards before any external hub token push.</li><li>31/31 RC-* requirements verified end-to-end in EV_PnC_Consent_testkit with &lt;= 15 min cross-ecosystem revocation propagation.</li><li>ADR-0020 Türkiye dual-region Managed Kubernetes (tr-istanbul-1 + tr-ankara-1) with Strimzi Kafka 4.x KRaft and 400-day COMPLIANCE WORM audit storage.</li></ul>
+      <h2>Guardrails &amp; Compliance</h2>
+      <ul><li>EV_PnC_Consent_infra is verified PRIVATE; zero cluster coordinates, HSM partition credentials, or static egress IPs are exposed.</li><li>Strictly isolated from Stakeholder Wallet PnC EV (Suite 8) with zero cross-suite ownership overlap.</li></ul>
+      <h2>Architecture Diagram (Mermaid Source)</h2>
+      <pre>flowchart LR
+  REG[Driver / Roaming Consent API] --&gt; REGSVC[EV_PnC_Consent_registry]
+  REGSVC --&gt;|CQRS + Outbox| K[Strimzi Kafka 4.x KRaft + Apicurio]
+  K --&gt; PDP[EV_PnC_Consent_decision: TR-05 Fail-Closed PDP]
+  PDP --&gt; WORM[400-day Türkiye WORM Audit]
+  INFRA[EV_PnC_Consent_infra PRIVATE: tr-istanbul-1 + tr-ankara-1]</pre>
+    </div>
+  </div>
+</body>
+</html>

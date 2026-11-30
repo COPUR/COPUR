@@ -3,17 +3,17 @@
 > **Suite 1:** Agentive Enterprise Architecture, Governance & Cloud Controls  
 > **Maturity Tier:** `Governed Private Enterprise Baseline` · **Sponsor / Scope:** Enterprise Architecture & AI Governance
 
-*Redacted enterprise architecture summary across EA-Agentive-Platform-v3, X_Bank, and RedBank*
+*Redacted enterprise architecture summary across EA-Agentive-Platform-v3, AgentiveArchitectureFW_v3, X_Bank, and RedBank*
 
 ## Context & Architectural Intent
 
-Financial institutions cannot let raw LLMs execute unvalidated core-banking mutations. These private frameworks wrap locally hosted or governed models inside deterministic Java (Spring Boot) and TypeScript harnesses where models emit schema/Zod-validated JSON only and deterministic code enforces every policy and side effect.
+Financial institutions cannot let raw LLMs execute unvalidated core-banking mutations. These private frameworks wrap locally hosted or governed models inside deterministic Java 26 JVM and TypeScript harnesses where models emit schema/Zod-validated JSON only and deterministic code enforces every policy, FAPI2 control, and side effect.
 
 ## Architecture Highlights
 
 - Five governance agents + seven domain developer agents aligned with TOGAF ADM and BDAT enterprise layering.
-- DPoP-authenticated agent gateway paired with W3C Trace Context (traceparent/tracestate) and streaming DLP via Security SLMs.
-- Compute-aware routing directing routine classification to fast SLMs and complex synthesis to larger local models, backed by mock-mode offline test suites.
+- DPoP-authenticated agent gateway paired with FAPI2 controls, W3C Trace Context (traceparent/tracestate), and streaming DLP via Security SLMs.
+- Java 26 JVM baseline (AgentiveArchitectureFW_v3 80/80 tests) and 47/47 COPUR/* repository hygiene (squash merge, delete-branch-on-merge, Dependabot).
 
 ## Guardrails & Compliance
 
@@ -24,8 +24,8 @@ Financial institutions cannot let raw LLMs execute unvalidated core-banking muta
 
 ```mermaid
 flowchart LR
-  U[Architect / Intent] --> GW[DPoP Agent Gateway + DLP]
-  GW --> H[Deterministic Harness: Java / TS]
+  U[Architect / Intent] --> GW[DPoP + FAPI2 Gateway + DLP]
+  GW --> H[Deterministic Harness: Java 26 / TS]
   H -->|Schema/Zod Prompt| M[Local LLM / SLM]
   M -->|Strict JSON Only| H
   H -->|Policy + Side Effects| CB[Core Banking / ADR Backlog]
