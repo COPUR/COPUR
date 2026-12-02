@@ -2,8 +2,8 @@
   "$schema": "./portfolio-catalog.schema.json",
   "metadata": {
     "schemaVersion": "1.0.0",
-    "catalogRevision": "2026-11-30.1",
-    "lastVerifiedAt": "2026-11-30T09:00:00Z",
+    "catalogRevision": "2026-12-02.1",
+    "lastVerifiedAt": "2026-12-02T06:31:36Z",
     "owner": {
       "name": "Ali Çopur",
       "githubHandle": "COPUR",
@@ -24,25 +24,25 @@
       "standardId": "deterministic-sandwich",
       "order": 1,
       "name": "Deterministic Sandwich",
-      "implementationStandard": "Agent = Model + Harness — LLMs produce schema-validated JSON only; deterministic Java 26 / Spring Boot 4 & TypeScript / Go harnesses execute all side effects"
+      "implementationStandard": "Agent = Model + Harness — LLMs emit schema/Zod-validated JSON only; deterministic Java 26 / Spring Boot 4.1.2 (virtual threads, Spring Modulith outbox, Jackson 3 tools.jackson), Go 1.27 & TypeScript harnesses execute side effects with HITL governance"
     },
     {
       "standardId": "contract-first-governance",
       "order": 2,
       "name": "Contract-First Governance",
-      "implementationStandard": "Single-source OpenAPI, AsyncAPI, JSON Schema & Apicurio BACKWARD_TRANSITIVE Avro registries with RFC 8594 Sunset headers and consumer-driven contract tests"
+      "implementationStandard": "Single-source OpenAPI, AsyncAPI, JSON Schema & Apicurio BACKWARD_TRANSITIVE Avro contracts over Kafka 4.3.2 KRaft (Strimzi 1.3.1), Redis 8.4.0 Streams, RFC 8594 Sunset filters, OTel W3C traceparent continuity & consumer-driven conformance tests"
     },
     {
       "standardId": "zero-trust-residency",
       "order": 3,
       "name": "Zero-Trust & Residency",
-      "implementationStandard": "Per-provider FAPI2/DPoP/PKCE+JARM/JWE scoping, restricted K8s Pod Security, KVKK Türkiye dual-region residency, WORM receipts, and standardized repo hygiene"
+      "implementationStandard": "Per-provider FAPI2/DPoP/PKCE+JARM/JWE scoping, restricted K8s Pod Security, KVKK Türkiye dual-region residency, WORM receipts, full 40-char SHA Action pinning, pre-push cvedetector KEV/CRITICAL gates, SBOM/policy-as-code & artifact hygiene"
     },
     {
       "standardId": "air-gapped-on-prem-ai",
       "order": 4,
       "name": "Air-Gapped / On-Prem AI",
-      "implementationStandard": "Local SLM/LLM inference and policy gating (GLiFormer, local Qwen, pgvector semantic caching) with zero external egress"
+      "implementationStandard": "Local SLM/LLM inference and policy gating (GLiFormer, local Qwen, pgvector semantic caching) inside air-gapped virtual-thread & deterministic evaluation harnesses with zero external egress"
     }
   ],
   "domains": [
@@ -79,7 +79,7 @@
       "title": "Serverless Content & Operational Intelligence",
       "shortTitle": "Serverless Intelligence",
       "targetAudience": "Digital Media Platforms, Event-Driven SaaS Engineering Teams",
-      "executiveSummary": "ADR-governed multi-tenant Go/AWS Serverless platform, local-first Node.js 20+ agents, and an independently deployable Prisma/Docker dashboard microservice.",
+      "executiveSummary": "ADR-governed multi-tenant Go/AWS Serverless platform, local-first Node.js 24 LTS agents, and an independently deployable Prisma/Docker dashboard microservice.",
       "domainBoundaryNote": "Separated from D3_EV_MOBILITY to keep clean domain boundaries between automotive R&D and multi-tenant serverless SaaS."
     }
   ],
@@ -108,13 +108,29 @@
           "description": "DPoP-authenticated agent gateway, FAPI2 security controls, streaming DLP via Security SLMs, W3C Trace Context, and public AI governance/protocol baselines (ADK, MCP, A2A)."
         },
         {
-          "title": "Portfolio Governance & Supply-Chain Hygiene (47/47 Repos)",
-          "description": "47/47 governed COPUR/* repositories standardized with delete_branch_on_merge, allow_squash_merge, Dependabot vulnerability alerts & automated security fixes, and artifact guardrails."
+          "title": "Portfolio Governance & Automated Supply-Chain Gates (34/34)",
+          "description": "Live automated audit across 34 tracked repos: 34/34 pass CRITICAL/KEV container CVE gates (0 CRIT/0 KEV), 22/24 Zero-Python gate compliance, 33/34 artifact hygiene, and 163 done / 89 open backlog items."
         }
       ],
-      "techStack": ["Java 26 / Spring Boot", "TypeScript", "TOGAF ADM / BDAT", "FAPI2 / DPoP", "MCP / A2A / ADK", "Architecture-as-Code"],
-      "tags": ["Agent = Model + Harness", "TOGAF ADM", "CBUAE / PCI-DSS v4", "47/47 Repo Hygiene"],
-      "standardIds": ["deterministic-sandwich", "contract-first-governance", "zero-trust-residency"]
+      "techStack": [
+        "Java 26 / Spring Boot",
+        "TypeScript",
+        "TOGAF ADM / BDAT",
+        "FAPI2 / DPoP",
+        "MCP / A2A / ADK",
+        "Architecture-as-Code"
+      ],
+      "tags": [
+        "Agent = Model + Harness",
+        "TOGAF ADM / BDAT",
+        "CBUAE / PCI-DSS v4",
+        "34/34 CVE Gate Pass"
+      ],
+      "standardIds": [
+        "deterministic-sandwich",
+        "contract-first-governance",
+        "zero-trust-residency"
+      ]
     },
     {
       "suiteId": "suite-02-jeff-book-to-skill",
@@ -140,9 +156,23 @@
           "description": "Transforms technical books into umbrella-and-vertical agent skills supporting a six-role enterprise engineering squad."
         }
       ],
-      "techStack": ["Python", "uv", "GLiFormer (400M)", "LM Studio (Qwen)", "PreToolUse Hooks"],
-      "tags": ["GLiFormer 400M", "Local Qwen", "Zero-Egress", "Python / uv"],
-      "standardIds": ["deterministic-sandwich", "air-gapped-on-prem-ai"]
+      "techStack": [
+        "Python",
+        "uv",
+        "GLiFormer (400M)",
+        "LM Studio (Qwen)",
+        "PreToolUse Hooks"
+      ],
+      "tags": [
+        "GLiFormer 400M",
+        "Local Qwen",
+        "Zero-Egress",
+        "Python / uv"
+      ],
+      "standardIds": [
+        "deterministic-sandwich",
+        "air-gapped-on-prem-ai"
+      ]
     },
     {
       "suiteId": "suite-03-opf",
@@ -172,9 +202,27 @@
           "description": "Wave 2–3 conformance delivering FAPI2 PKCE/JARM/JWE crypto, RFC 8594 Sunset/Deprecation filters, Developer Portal Sandbox, and OTel/Grafana telemetry."
         }
       ],
-      "techStack": ["Temporal.io", "pgvector", "Model Cascades (MoE)", "Java 26", "FAPI2 / DPoP", "OpenTelemetry / Grafana", "RFC 8594 Sunset", "PostgreSQL"],
-      "tags": ["Agentive BaaS", "FAPI2 PKCE/JARM", "Temporal / pgvector", "OTel / RFC 8594"],
-      "standardIds": ["deterministic-sandwich", "zero-trust-residency", "air-gapped-on-prem-ai"]
+      "techStack": [
+        "Temporal.io",
+        "pgvector",
+        "Model Cascades (MoE)",
+        "Java 26",
+        "FAPI2 / DPoP",
+        "OpenTelemetry / Grafana",
+        "RFC 8594 Sunset",
+        "PostgreSQL"
+      ],
+      "tags": [
+        "Agentive BaaS",
+        "FAPI2 PKCE/JARM",
+        "Temporal / pgvector",
+        "OTel / RFC 8594"
+      ],
+      "standardIds": [
+        "deterministic-sandwich",
+        "zero-trust-residency",
+        "air-gapped-on-prem-ai"
+      ]
     },
     {
       "suiteId": "suite-04-instant-payment-bpo",
@@ -200,9 +248,24 @@
           "description": "Enforces dedicated audience tokens per downstream provider, restricted Pod Security, default-deny NetworkPolicy, and one-command K8s install."
         }
       ],
-      "techStack": ["Camunda 8.10", "Java 26", "Gradle", "Keycloak 26.7", "Kubernetes / Helm", "PostgreSQL 17.6"],
-      "tags": ["Camunda 8.10", "Java 26", "Keycloak OIDC", "Kubernetes"],
-      "standardIds": ["contract-first-governance", "zero-trust-residency"]
+      "techStack": [
+        "Camunda 8.10",
+        "Java 26",
+        "Gradle",
+        "Keycloak 26.7",
+        "Kubernetes / Helm",
+        "PostgreSQL 17.6"
+      ],
+      "tags": [
+        "Camunda 8.10",
+        "Java 26",
+        "Keycloak OIDC",
+        "Kubernetes"
+      ],
+      "standardIds": [
+        "contract-first-governance",
+        "zero-trust-residency"
+      ]
     },
     {
       "suiteId": "suite-05-fintechbankx-core-masrufi",
@@ -228,9 +291,23 @@
           "description": "Encodes Istisna, Ijarah, and Qard Hassan contracts with crypto-banking primitives via DDD and Hexagonal Architecture."
         }
       ],
-      "techStack": ["Java", "Spring Boot", "MongoDB", "PostgreSQL", "DDD / Hexagonal"],
-      "tags": ["Loan Lifecycle", "Accounts & Ledger", "KYC Core", "MasruFi"],
-      "standardIds": ["contract-first-governance", "zero-trust-residency"]
+      "techStack": [
+        "Java",
+        "Spring Boot",
+        "MongoDB",
+        "PostgreSQL",
+        "DDD / Hexagonal"
+      ],
+      "tags": [
+        "Loan Lifecycle",
+        "Accounts & Ledger",
+        "KYC Core",
+        "MasruFi"
+      ],
+      "standardIds": [
+        "contract-first-governance",
+        "zero-trust-residency"
+      ]
     },
     {
       "suiteId": "suite-06-fintechbankx-cloud-governance",
@@ -256,9 +333,24 @@
           "description": "Reusable Terraform modules, CI/CD templates, Service Mesh policies, Keycloak/LDAP IAM, and Kafka streaming infrastructure."
         }
       ],
-      "techStack": ["Terraform", "Kubernetes", "Keycloak / LDAP", "Service Mesh", "Kafka", "OpenAPI / AsyncAPI"],
-      "tags": ["Terraform", "Kafka", "Service Mesh", "OpenAPI / AsyncAPI"],
-      "standardIds": ["contract-first-governance", "zero-trust-residency"]
+      "techStack": [
+        "Terraform",
+        "Kubernetes",
+        "Keycloak / LDAP",
+        "Service Mesh",
+        "Kafka",
+        "OpenAPI / AsyncAPI"
+      ],
+      "tags": [
+        "Terraform",
+        "Kafka",
+        "Service Mesh",
+        "OpenAPI / AsyncAPI"
+      ],
+      "standardIds": [
+        "contract-first-governance",
+        "zero-trust-residency"
+      ]
     },
     {
       "suiteId": "suite-07-consent-ev-pnc",
@@ -288,9 +380,24 @@
           "description": "Redacted EV_PnC_Consent_infra targets Türkiye dual-region Managed K8s (tr-istanbul-1 + tr-ankara-1) with Strimzi Kafka 4.x KRaft and RPO <= 5 min."
         }
       ],
-      "techStack": ["OpenAPI / AsyncAPI", "Apicurio Avro", "Java 26 / Boot 4", "Kafka 4.x KRaft", "Türkiye Dual-Region K8s", "TR-05 / RC-SFG"],
-      "tags": ["Centralized Regulator", "TR-05 Safeguards", "Apicurio Avro", "ADR-0020 K8s"],
-      "standardIds": ["contract-first-governance", "zero-trust-residency"]
+      "techStack": [
+        "OpenAPI / AsyncAPI",
+        "Apicurio Avro",
+        "Java 26 / Boot 4",
+        "Kafka 4.x KRaft",
+        "Türkiye Dual-Region K8s",
+        "TR-05 / RC-SFG"
+      ],
+      "tags": [
+        "Centralized Regulator",
+        "TR-05 Safeguards",
+        "Apicurio Avro",
+        "ADR-0020 K8s"
+      ],
+      "standardIds": [
+        "contract-first-governance",
+        "zero-trust-residency"
+      ]
     },
     {
       "suiteId": "suite-08-wallet-pnc-ev",
@@ -312,7 +419,7 @@
           "description": "Decouples EV_PNC_hub-contracts and EV_PNC_ocpi-model from hub-gateway and ocpi-emsp, aligned to 9-Pillar blueprint, RFC 8594 Sunset, and Apicurio BACKWARD_TRANSITIVE."
         },
         {
-          "title": "Wave 2 Commercial Services (ADR-0012 rev 0.4, X-12)",
+          "title": "Wave 2 Commercial Services (ADR-0012 rev 0.5, X-12)",
           "description": "Adds Go 1.27 layered-DAG DP planner (EV_PNC_planner) plus Java 26 + Spring Boot 4.1.2 zero-Kotlin sagas for payments, min-heap loyalty, and GİB invoicing."
         },
         {
@@ -320,9 +427,25 @@
           "description": "Türkiye dual-region K8s (tr-istanbul-1 + tr-ankara-1), Strimzi Kafka 4.x KRaft, TR-17 static egress onboarding (EV_PNC_infra PRIVATE), and end-to-end simulator."
         }
       ],
-      "techStack": ["Java 26 / Boot 4.1.2", "Go 1.27", "OCPI 2.3 / Hub Gateway", "Kafka 4.x KRaft", "RFC 8594 / OTel", "ADR-0020 K8s", "Terraform / Helm"],
-      "tags": ["Fintech / CPO Wallet", "Java 26 / Boot 4.1.2", "Go 1.27 Planner", "9-Pillar / ADR-0020"],
-      "standardIds": ["contract-first-governance", "zero-trust-residency"]
+      "techStack": [
+        "Java 26 / Boot 4.1.2",
+        "Go 1.27",
+        "OCPI 2.3 / Hub Gateway",
+        "Kafka 4.x KRaft",
+        "RFC 8594 / OTel",
+        "ADR-0020 K8s",
+        "Terraform / Helm"
+      ],
+      "tags": [
+        "Fintech / CPO Wallet",
+        "Java 26 / Boot 4.1.2",
+        "Go 1.27 Planner",
+        "9-Pillar / ADR-0020"
+      ],
+      "standardIds": [
+        "contract-first-governance",
+        "zero-trust-residency"
+      ]
     },
     {
       "suiteId": "suite-09-ev-telemetry-can",
@@ -348,9 +471,23 @@
           "description": "Pairs PreFlight_PDI cross-platform mobile inspection with the EV Geek Stats official Tesla Fleet Telemetry design."
         }
       ],
-      "techStack": ["CAN Bus", "Python / pytest", "iOS & Android", "Prisma", "Tesla Fleet Telemetry"],
-      "tags": ["CAN Bus", "PreFlight PDI", "Offline Bench Sim", "Fleet Telemetry"],
-      "standardIds": ["deterministic-sandwich", "zero-trust-residency"]
+      "techStack": [
+        "CAN Bus",
+        "Python / pytest",
+        "iOS & Android",
+        "Prisma",
+        "Tesla Fleet Telemetry"
+      ],
+      "tags": [
+        "CAN Bus",
+        "PreFlight PDI",
+        "Offline Bench Sim",
+        "Fleet Telemetry"
+      ],
+      "standardIds": [
+        "deterministic-sandwich",
+        "zero-trust-residency"
+      ]
     },
     {
       "suiteId": "suite-10-serverless-news-observability",
@@ -364,7 +501,7 @@
       "sponsorLabel": "Multi-Tenant Serverless SaaS Platform",
       "sponsorBoundaryNote": null,
       "maturityTier": "GOVERNED_PRIVATE_ENTERPRISE_BASELINE",
-      "valueProposition": "ADR-governed Go/AWS Serverless multi-tenant news workflow engine with idempotent replay guards, paired with Node.js 20+ local-first agents and a public standalone Prisma/Docker dashboard microservice.",
+      "valueProposition": "ADR-governed Go/AWS Serverless multi-tenant news workflow engine with idempotent replay guards, paired with Node.js 24 LTS local-first agents and a public standalone Prisma/Docker dashboard microservice.",
       "businessProblem": "Guarantees multi-tenant isolation and idempotent workflow execution across serverless content pipelines while keeping the dashboard microservice independently deployable.",
       "enterpriseControls": [
         {
@@ -376,9 +513,25 @@
           "description": "Exposes dashboard-service (Node.js, Prisma, Docker) as a public standalone repository decoupled from private ingestion agents."
         }
       ],
-      "techStack": ["Go", "AWS Serverless", "Node.js 20+", "TypeScript", "Prisma", "Docker"],
-      "tags": ["Go / AWS Serverless", "Dashboard Service", "Node.js 20+", "Prisma"],
-      "standardIds": ["deterministic-sandwich", "contract-first-governance", "zero-trust-residency"]
+      "techStack": [
+        "Go 1.27",
+        "AWS Serverless",
+        "Node.js 24 LTS",
+        "TypeScript",
+        "Prisma",
+        "Docker"
+      ],
+      "tags": [
+        "Go 1.27 / AWS Serverless",
+        "Dashboard Service",
+        "Node.js 24 LTS",
+        "Prisma"
+      ],
+      "standardIds": [
+        "deterministic-sandwich",
+        "contract-first-governance",
+        "zero-trust-residency"
+      ]
     }
   ],
   "repositories": [
@@ -434,7 +587,9 @@
       "displayName": "ai-agent-protocols",
       "shortLabel": "ai-agent-protocols",
       "canonicalSuiteId": "suite-01-agentive-ea",
-      "referencedBySuites": ["suite-03-opf"],
+      "referencedBySuites": [
+        "suite-03-opf"
+      ],
       "visibility": "PUBLIC",
       "maturityTier": "PUBLIC_REFERENCE_BASELINE",
       "roleInSuite": "Multi-Protocol Agent Interoperability (ADK / MCP / A2A)",
@@ -869,7 +1024,9 @@
       "displayName": "fintechbankx-governance-architecture-enablement-adr-runbooks",
       "shortLabel": "adr-runbooks",
       "canonicalSuiteId": "suite-06-fintechbankx-cloud-governance",
-      "referencedBySuites": ["suite-01-agentive-ea"],
+      "referencedBySuites": [
+        "suite-01-agentive-ea"
+      ],
       "visibility": "PUBLIC",
       "maturityTier": "PUBLIC_REFERENCE_BASELINE",
       "roleInSuite": "Architecture Board ADR Runbooks",
@@ -1338,7 +1495,7 @@
       "visibility": "PRIVATE",
       "maturityTier": "GOVERNED_PRIVATE_ENTERPRISE_BASELINE",
       "roleInSuite": "Node.js 20+ EV News Ingestion Agent",
-      "summary": "Local-first Node.js EV news ingestion runtime and API.",
+      "summary": "Local-first Node.js 24 LTS EV news ingestion runtime and API.",
       "verificationNote": null,
       "displayOrder": 3
     },
@@ -1353,7 +1510,7 @@
       "visibility": "PRIVATE",
       "maturityTier": "GOVERNED_PRIVATE_ENTERPRISE_BASELINE",
       "roleInSuite": "Local-First News Aggregation Agent",
-      "summary": "Node.js 20+ local-first news aggregation service.",
+      "summary": "Node.js 24 LTS 20+ local-first news aggregation service.",
       "verificationNote": null,
       "displayOrder": 4
     }

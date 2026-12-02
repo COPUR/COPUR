@@ -37,3 +37,10 @@ Bu backlog, `program-manager` SWOT analizinde tespit edilen zayıf yönleri (**W
 
 ### Sonraki Güvenlik Denetimi (`0security` — Dalga 3 Sonrası Opsiyonel)
 - Kaydedilen [zero-security](file:///Users/alicopur/.gemini/config/plugins/book-skills/skills/zero-security/SKILL.md) skill'i üzerinden diğer repolarda `0 scan . --module deps` / `deps-fix`, MCP endpoint & prompt-injection taramaları ve CI SARIF entegrasyonu.
+
+---
+
+### Dalga 4 — 2026-12 Modernizasyon & Supply-Chain Yönetişimi (`BG-11`)
+- **Stack & Trend Hizalaması:** Java 26 + Spring Boot 4.1.2 (virtual threads, Spring Modulith outbox, Jackson 3 `tools.jackson`), Go 1.27, Node.js 24 LTS, Kafka 4.3.2 KRaft + Strimzi 1.3.1, Redis 8.4.0 Streams + OTel W3C `traceparent`, FAPI2/DPoP.
+- **Supply-Chain & Policy-as-Code:** 40-karakter SHA Action pinleme, ön-itme `cvedetector` (`CRITICAL`/`KEV` bloklama, `0/34` ihlal), `ADR-0024` / `ADR-0025` karar kapıları ve HITL onay yönetişimi.
+- **Kabul Kriteri:** `python3 scripts/build-portfolio.py --build --verify-github --strict-verification --strict-hygiene`, `unittest` ve `./scripts/publish-portfolio.sh --dry-run` çıkış kodu `0` verir; `COPUR.github.io` vitrini Draft PR ile senkronlanır.
