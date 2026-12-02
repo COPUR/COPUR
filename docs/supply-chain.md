@@ -11,6 +11,6 @@ This repository ships Markdown, a JSON catalog, and GitHub Actions. It does not 
 | Build provenance for that SBOM | `.github/workflows/supply-chain.yml` | Yes. The job requests `id-token: write` and `attestations: write`. |
 | Secret scanner config | `.gitleaks.toml` (default rules, no allowlist) | Yes. |
 
-The SBOM lists only Actions named directly in this repository's workflows. Nested actions inside a composite action are not expanded. See [ADR-P-006](adr/0006-supply-chain-sha-sbom-provenance.md) and [ADR-P-007](adr/0007-policy-as-code.md). Both are proposals.
+The SBOM lists only Actions named directly in this repository's workflows. Nested actions inside a composite action are not expanded. See [ADR-P-006](adr/0006-supply-chain-sha-sbom-provenance.md) and [ADR-P-007](adr/0007-policy-as-code.md). Both were accepted on 2026-12-02. The compiler that checks this catalog is Go 1.27.
 
 No container CVE scan applies until a manifest exists. That gate is SKIPPED for this repository, not passed.

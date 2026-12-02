@@ -1,6 +1,7 @@
 # ADR-P-004: FAPI 2 and DPoP
 
-- **Status:** Proposed (not accepted)
+- **Status:** Accepted
+- **Accepted:** 2026-12-02 by the product owner
 - **Date:** 2026-12-02
 - **Card:** PF-04
 - **Priority:** P1 (Wave 2)

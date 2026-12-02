@@ -1,0 +1,81 @@
+  <script>
+    (function () {
+      var ALLOWED_DOMAINS = {"ALL": true, "D1_AGENTIC_AI": true, "D2_OPEN_FINANCE_CORE": true, "D3_EV_MOBILITY": true, "D4_SERVERLESS_INTELLIGENCE": true};
+      var ALLOWED_MATURITIES = {"ALL": true, "RUNNABLE_K8S_CLI_DEMO": true, "PUBLIC_REFERENCE_BASELINE": true, "CONTRACT_FIRST_ECOSYSTEM": true, "GOVERNED_PRIVATE_ENTERPRISE_BASELINE": true};
+
+      var activeDomain = "ALL";
+      var activeMaturity = "ALL";
+      var activeQuery = "";
+
+      var cards = Array.prototype.slice.call(document.querySelectorAll("#suites-grid .card"));
+      var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-domain-filter]"));
+      var maturitySelect = document.getElementById("maturity-filter");
+      var searchInput = document.getElementById("suite-search");
+      var statusEl = document.getElementById("filter-status");
+      var emptyEl = document.getElementById("empty-state");
+
+      function applyFilters() {
+        var visible = 0;
+        var q = activeQuery.trim().toLowerCase();
+        cards.forEach(function (card) {
+          var dOk = activeDomain === "ALL" || card.dataset.domain === activeDomain;
+          var mOk = activeMaturity === "ALL" || card.dataset.maturity === activeMaturity;
+          var sOk = q === "" || (card.dataset.searchIndex || "").indexOf(q) !== -1;
+          var match = dOk && mOk && sOk;
+          card.hidden = !match;
+          card.classList.toggle("is-hidden", !match);
+          if (match) visible += 1;
+        });
+        statusEl.textContent = "Showing " + visible + " of " + cards.length + " product suites";
+        emptyEl.hidden = visible > 0;
+      }
+
+      function setActiveDomain(domainId) {
+        activeDomain = ALLOWED_DOMAINS[domainId] ? domainId : "ALL";
+        buttons.forEach(function (btn) {
+          var selected = btn.dataset.domainFilter === activeDomain;
+          btn.classList.toggle("is-active", selected);
+          btn.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+        applyFilters();
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setActiveDomain(btn.dataset.domainFilter || "ALL");
+        });
+      });
+
+      if (maturitySelect) {
+        maturitySelect.addEventListener("change", function () {
+          var val = maturitySelect.value || "ALL";
+          activeMaturity = ALLOWED_MATURITIES[val] ? val : "ALL";
+          applyFilters();
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", function () {
+          activeQuery = searchInput.value || "";
+          applyFilters();
+        });
+      }
+
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var qDom = params.get("domain");
+        var qMat = params.get("maturity");
+        if (qMat && ALLOWED_MATURITIES[qMat]) {
+          activeMaturity = qMat;
+          if (maturitySelect) maturitySelect.value = qMat;
+        }
+        if (qDom && ALLOWED_DOMAINS[qDom]) {
+          setActiveDomain(qDom);
+        } else {
+          applyFilters();
+        }
+      } catch (e) {
+        applyFilters();
+      }
+    })();
+  </script>

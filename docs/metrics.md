@@ -1,6 +1,6 @@
 # Portfolio metrics
 
-Revision `2026-12-02.1` does **not** publish a new count.
+Revision `2026-12-02.2` does **not** publish a new count.
 
 TODO: import live figures from `enterprise-architecture-observer` `data/portfolio-status.json` before any score in this repository is refreshed. Do not type a replacement number by hand. Do not add a GitHub link to that source. The file is not in this repository.
 

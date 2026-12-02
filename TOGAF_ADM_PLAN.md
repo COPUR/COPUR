@@ -5,7 +5,7 @@
 > **Kapsam:** `COPUR/COPUR` profil deposu ve `https://copur.github.io/` kök vitrini.  
 > **Doğrulanmış Canlı Envanter Notu (171 Repo):** Faz B→C geçişinde yapılan canlı `gh repo list COPUR --limit 500` doğrulamasıyla `EV_PNC_docs` (`PUBLIC`), `EV_PnC_Consent_docs` (`PUBLIC`), `PreFlight_PDI` (`PUBLIC`), `MasruFi_Framework` (`PRIVATE`) ve `EV Geek Stats` (`IN_DESIGN`) statüleri kesinleştirilmiştir. Bu sayı 2026-12-02.1 revizyonunda yenilenmedi. TODO: `enterprise-architecture-observer` `data/portfolio-status.json`.
 >
-> **2026-12-02.1:** Bu dosyanın geri kalanı 2026-11 uygulama planıdır. Güncel öneriler `docs/adr/`, `docs/supply-chain.md` ve `docs/decisions/OPEN.md` altındadır. Plandaki "SHA sabitlemesi eksik" cümleleri o tarihteki gözlemdir.
+> **2026-12-02.2:** Bu dosyanın geri kalanı 2026-11 uygulama planıdır. Güncel kararlar `docs/adr/`, `docs/decisions/OPEN.md` ve `docs/runbooks/` altındadır. Derleyici artık `go run ./cmd/build-portfolio` (Go 1.27). Plandaki Python komutları ve "SHA sabitlemesi eksik" cümleleri o tarihteki gözlemdir.
 
 ---
 

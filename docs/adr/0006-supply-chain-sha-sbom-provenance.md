@@ -1,6 +1,7 @@
 # ADR-P-006: Supply chain — SHA-pinned Actions, SBOM, provenance
 
-- **Status:** Proposed (not accepted)
+- **Status:** Accepted
+- **Accepted:** 2026-12-02 by the product owner
 - **Date:** 2026-12-02
 - **Card:** PF-06
 - **Priority:** P1
@@ -23,7 +24,7 @@ There is no Dockerfile and no Terraform in this repository. Container CVE scanni
 
 - The attestation job asks for `id-token: write` and `attestations: write`. That permission change is part of the human review.
 - A composite action's own nested pin is reviewed when the direct pin moves, not hidden inside this SBOM.
-- The existing Python portfolio compiler is unchanged. Replacing it is an open decision, not a supply-chain side effect.
+- The portfolio compiler is Go 1.27 (toolchain 1.27.4). The Python compiler was removed after the Go renderer matched its output byte for byte.
 
 ## Evidence
 
@@ -32,7 +33,7 @@ Pins in this revision, resolved from each Action's release tag to a commit:
 | Action | Release tag | Commit |
 |---|---|---|
 | `actions/checkout` | v7.0.1 | `3d3c42e5aac5ba805825da76410c181273ba90b1` |
-| `actions/setup-python` | v7.1.0 | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` |
+| `actions/setup-go` | v7.1.0 | `d8cbb8045d7f43706b9177cceb36c1f91a6644d5` |
 | `actions/attest-build-provenance` | v4.2.2 | `4d101475d8b20a2381f78447822ac1eab6504dd8` |
 
 `actions/attest-build-provenance` at that commit calls `actions/attest@508db95dd578ae2727ebd6217d5ba78e4fbda05d`. That nested pin is not restated as if this repository had chosen it independently.

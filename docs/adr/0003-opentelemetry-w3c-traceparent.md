@@ -1,6 +1,7 @@
 # ADR-P-003: OpenTelemetry and W3C `traceparent`
 
-- **Status:** Proposed (not accepted)
+- **Status:** Accepted
+- **Accepted:** 2026-12-02 by the product owner
 - **Date:** 2026-12-02
 - **Card:** PF-03
 - **Priority:** P1 (Wave 2, with OPF4-US-009)

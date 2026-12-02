@@ -1,6 +1,7 @@
 # ADR-P-002: Jackson 3 (`tools.jackson`)
 
-- **Status:** Proposed (not accepted)
+- **Status:** Accepted
+- **Accepted:** 2026-12-02 by the product owner
 - **Date:** 2026-12-02
 - **Card:** PF-02
 - **Priority:** P1

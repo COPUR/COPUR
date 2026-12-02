@@ -1,6 +1,7 @@
 # ADR-P-007: Policy-as-code for workflow pins
 
-- **Status:** Proposed (not accepted)
+- **Status:** Accepted
+- **Accepted:** 2026-12-02 by the product owner
 - **Date:** 2026-12-02
 - **Card:** PF-07
 - **Priority:** P2

@@ -1,6 +1,7 @@
 # ADR-P-008: Agentic governance and human-in-the-loop
 
-- **Status:** Proposed (not accepted)
+- **Status:** Accepted
+- **Accepted:** 2026-12-02 by the product owner
 - **Date:** 2026-12-02
 - **Card:** PF-08
 - **Priority:** P2

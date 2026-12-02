@@ -28,9 +28,11 @@ jobs:
   validate-and-test:
     name: Schema, Invariants, Parity & Hygiene
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
+    env:
+      GOTOOLCHAIN: local
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,16 +42,16 @@ jobs:
       - name: Reject unpinned GitHub Actions
         run: bash scripts/check-action-pins.sh
 
-      - name: Set up Python (stdlib runtime)
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - name: Set up Go 1.27.4
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          python-version: '3.12'
+          go-version: '1.27.4'
+
+      - name: Test the Go portfolio compiler
+        run: go test ./internal/portfolio/ -count=1
 
       - name: Verify SSOT schema, VAL invariants, hygiene policy, and byte-exact parity
-        run: python3 scripts/build-portfolio.py --check --offline --strict-hygiene
-
-      - name: Run unit, contract, and architecture test suite
-        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+        run: go run ./cmd/build-portfolio --check --offline --strict-hygiene
 
       - name: Write job summary
         if: always()
@@ -68,19 +70,21 @@ jobs:
       (github.event_name == 'workflow_dispatch' && inputs.verify_github != false) ||
       (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
+    env:
+      GOTOOLCHAIN: local
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Set up Python (stdlib runtime)
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - name: Set up Go 1.27.4
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          python-version: '3.12'
+          go-version: '1.27.4'
 
       - name: Verify live repository visibilities via paginated API
         env:
@@ -94,4 +98,4 @@ jobs:
           else
             echo "::notice::PORTFOLIO_VERIFY_PAT not configured; verifying PUBLIC visibility and PRIVATE non-exposure via repo-scoped GITHUB_TOKEN."
           fi
-          python3 scripts/build-portfolio.py "${ARGS[@]}"
+          go run ./cmd/build-portfolio "${ARGS[@]}"

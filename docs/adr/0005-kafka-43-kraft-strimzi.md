@@ -1,6 +1,7 @@
 # ADR-P-005: Kafka 4.3.2 KRaft and Strimzi 1.3.1
 
-- **Status:** Proposed (not accepted)
+- **Status:** Accepted
+- **Accepted:** 2026-12-02 by the product owner
 - **Date:** 2026-12-02
 - **Card:** PF-05
 - **Priority:** P1 (Wave 2 outbox relay)

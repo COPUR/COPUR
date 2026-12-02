@@ -1,43 +1,29 @@
-# Open decisions
+# Decisions
 
-Status: **Decision Needed**. This change does not choose an answer. Each item stays open until the product owner accepts one option on its own card.
+Recorded 2026-12-02. These three items are decided. They are not reopened by this repository.
 
-## DEC-01 — Portfolio compiler: Go port, or an ADR-0021 exemption
+## DEC-01 — Portfolio compiler is Go 1.27
 
-ADR-0021 forbids Python on the EV PnC and Consent repositories. This profile repository still compiles the catalog with the Python 3 standard library (`scripts/build-portfolio.py`, `scripts/portfolio_compiler/`, `tests/test_*.py`). The hygiene workflow still runs that compiler.
+**Decision:** Port the compiler to Go 1.27. No ADR-0021 exemption.
 
-This revision adds no Python file and does not delete the compiler. Deleting it without a replacement would stop publication. Porting it without a decision would start the Go option as if it were accepted.
+The Go compiler lives in `cmd/build-portfolio` and `internal/portfolio`. It matched the previous Python renderer byte for byte on revision `2026-12-02.1` before the catalog text moved to `2026-12-02.2`. The tests are `go test ./internal/portfolio/`. The Python compiler and its tests are removed.
 
-| Option | What it means |
-|---|---|
-| A. Port the compiler and tests to Go 1.27 | Python leaves this repository after the port matches today's checks (`VAL-01`–`VAL-09`, hygiene scan, byte-exact output). |
-| B. ADR-0021 exemption for this repository only | A written exemption, accepted by the product owner, that names this compiler and does not extend to EV PnC or Consent services. |
+The toolchain used to compile and test here is Go **1.27.4** ([go.dev/dl](https://go.dev/dl/), checksum `7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840` for `go1.27.4.linux-amd64.tar.gz`). The language line in `go.mod` is `go 1.27`.
 
-Until one option is accepted, the guardrail for this repository is: no new Python.
+## DEC-02 — Java 26 and Spring Boot 4.2.0
 
-## DEC-02 — ADR-0012 Java 25 wording and the Spring Boot line
+**Decision:** Align ADR-0012 to Java 26. Spring Boot 4.2 is allowed. The standard line is the latest stable 4.x release, pinned.
 
-ADR-0012 revision 0.5 header says Java 26 and Spring Boot 4.1.2. The numbered decision still says Java 25 (LTS) and "pin the exact line in infra-modules". Dependency updates on some modules have also moved Boot to 4.2.
+The latest stable 4.x release on 2026-12-02 is **4.2.0** (Maven Central, 2026-11-19). Older 4.0 and 4.1 patch releases are not the standard line. See [ADR-P-001](../adr/0001-java26-spring-boot-41-virtual-threads-modulith-outbox.md). The ADR file inside `EV_PNC_docs` is not edited by this pull request.
 
-| Option | What it means |
-|---|---|
-| A. Align the numbered decision with the header | Java 26 and one Boot 4.1.x patch, named in the ADR. |
-| B. Keep Java 25 in the decision | The header and the public catalog would be corrected back. This portfolio does not do that on its own. |
-| C. Accept a Boot 4.2 line | Only with the support window written down, the same way the ADR already required for the pinned line. |
+## DEC-03 — MongoDB 8.2.x pin, with the support check recorded
 
-Wave 2 services are described in the catalog at Boot 4.1.2 because that is the line those entries already recorded. That sentence is not a new measurement and does not close this decision. ADR-P-001 stays Proposed.
+**Decision:** Keep the 8.2 line as the standard pin. The latest 8.2 patch in the official release notes checked for this record is **8.2.12** (22 July 2026).
 
-## DEC-03 — MongoDB 8.2.4 upgrade path
+Official support status, checked 2026-12-02:
 
-Image tags were moved toward `mongo:8.2.4` from 6.0 and from 8.0 in other repositories, with a CVE-feed check only. This profile repository has no MongoDB manifest, and this pull request does not change one.
+- [MongoDB Software Support Policy](https://www.mongodb.com/legal/support-policy/software) (updated 18 November 2026) defines a minor release as 8.2 or higher.
+- [Lifecycle schedules](https://www.mongodb.com/legal/support-policy/lifecycles) list MongoDB 8.2 with end of life **31 July 2026** for both Atlas and Enterprise Advanced. That date is before this record.
+- The same schedule lists MongoDB 8.3 (Enterprise end of life 31 October 2029) and MongoDB 9.0 (Enterprise end of life 31 October 2031).
 
-MongoDB allows an in-place upgrade of an existing data volume one major release at a time, with `featureCompatibilityVersion` stepped and a backup taken first. A jump from 6.0 to 8.x is not a single change. Whether 8.2 is the support line to standardize, or whether 8.0 should remain the pin, was **not** re-checked against MongoDB's documentation in this run (SKIPPED).
-
-Needed before any data-volume upgrade:
-
-1. A backup and rollback note.
-2. The major steps (6.0 → 7.0 → 8.0) where a 6.0 volume exists, each with `featureCompatibilityVersion`.
-3. A written support-policy check for 8.2 versus 8.0, from current MongoDB documentation, before 8.2.4 is the standard pin.
-4. A start-up test against a copy of the data. A CVE-feed match is not that test.
-
-No option is selected here.
+The pin stays 8.2.12 because that is the decision. The lifecycle dates are the verification result, not a silent change of pin. The data-volume path is [the runbook](../runbooks/mongodb-data-volume-upgrade.md). This repository has no MongoDB manifest.
