@@ -13,7 +13,7 @@ Suite 7 establishes a regulator-sponsored, vendor-neutral EV Plug & Charge conse
 
 - TR-05 Provisional Engineering Sign-Off: EV_PnC_Consent_decision enforces fail-closed RC-SFG-001..003 cross-border safeguards before any external hub token push.
 - 31/31 RC-* requirements verified end-to-end in EV_PnC_Consent_testkit with <= 15 min cross-ecosystem revocation propagation.
-- ADR-0020 Türkiye dual-region Managed Kubernetes (tr-istanbul-1 + tr-ankara-1) with Strimzi Kafka 4.x KRaft and 400-day COMPLIANCE WORM audit storage.
+- ADR-0020 Türkiye dual-region Managed Kubernetes (tr-istanbul-1 + tr-ankara-1) with Strimzi 1.3.1 / Kafka 4.3.2 KRaft and 400-day COMPLIANCE WORM audit storage.
 
 ## Guardrails & Compliance
 
@@ -25,7 +25,7 @@ Suite 7 establishes a regulator-sponsored, vendor-neutral EV Plug & Charge conse
 ```mermaid
 flowchart LR
   REG[Driver / Roaming Consent API] --> REGSVC[EV_PnC_Consent_registry]
-  REGSVC -->|CQRS + Outbox| K[Strimzi Kafka 4.x KRaft + Apicurio]
+  REGSVC -->|CQRS + Outbox| K[Strimzi 1.3.1 / Kafka 4.3.2 KRaft + Apicurio]
   K --> PDP[EV_PnC_Consent_decision: TR-05 Fail-Closed PDP]
   PDP --> WORM[400-day Türkiye WORM Audit]
   INFRA[EV_PnC_Consent_infra PRIVATE: tr-istanbul-1 + tr-ankara-1]

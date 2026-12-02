@@ -2,6 +2,8 @@
 
 Bu backlog, `program-manager` SWOT analizinde tespit edilen zayıf yönleri (**W1–W5**) ve tehditleri (**T1–T3**) gidermek üzere TOGAF ADM BDAT döngüsü (`business-architect` → `data-architect` → `application-architect` → `technology-architect`) ile türetilmiştir. Tam mimari spesifikasyon: [TOGAF_ADM_PLAN.md](./TOGAF_ADM_PLAN.md).
 
+> **Revizyon `2026-12-02.1`:** BG-01..BG-10 durumu değişmedi. Trend önerileri (kabul edilmedi): [docs/adr/README.md](./docs/adr/README.md). Açık kararlar: [docs/decisions/OPEN.md](./docs/decisions/OPEN.md). Canlı sayılar yazılmadı: [docs/metrics.md](./docs/metrics.md). Tedarik zinciri: [docs/supply-chain.md](./docs/supply-chain.md).
+
 ---
 
 ## Önceliklendirilmiş İyileştirme Matrisi
@@ -35,5 +37,23 @@ Bu backlog, `program-manager` SWOT analizinde tespit edilen zayıf yönleri (**W
 - **Artefaktlar:** `scripts/publish-portfolio.sh`, `.github/workflows/hygiene.yml`, `COPUR/COPUR` + `COPUR/COPUR.github.io` senkronu.
 - **Kabul Kriteri:** `./scripts/publish-portfolio.sh --dry-run` temiz geçer; canlı yayında `COPUR/COPUR` (`main`) ve `COPUR/COPUR.github.io` (`main`) eşitlenir; `https://copur.github.io/` HTTP 200 döner.
 
+---
+
+## Trend modernizasyonu (`2026-12-02.1`) — öneri, kabul edilmedi
+
+Kartlar bu depoda kayıt altındadır. Hiçbiri Done değildir. Koridor pilot kapısı ve OPF4-US-014 / Wave 2 öndedir. Canlı metrik TODO: `enterprise-architecture-observer` `data/portfolio-status.json`.
+
+| Kart | Öncelik | ADR | Kapsam | Durum |
+|---|---|---|---|---|
+| **PF-00** | **P0** | Mevcut [ADR-0020](https://github.com/COPUR/EV_PNC_docs/blob/main/docs/adr/0020-turkiye-dual-region-managed-k8s-hosting.md) (yeni ADR yok) | 2026-12-07 koridor pilot kapısı. Kanıt bu revizyonda üretilmedi. | `PROPOSED` |
+| **PF-01** | **P0** | [ADR-P-001](./docs/adr/0001-java26-spring-boot-41-virtual-threads-modulith-outbox.md) | Java 26, Spring Boot 4.1.x MVC, virtual threads, Spring Modulith outbox. OPF4-US-014 (Boot 3.2 → 4.1) dahil. | `PROPOSED` |
+| **PF-02** | **P1** | [ADR-P-002](./docs/adr/0002-jackson-3.md) | Jackson 3 (`tools.jackson`) birliği. Portföy geneli tamamlandı denmez. | `PROPOSED` |
+| **PF-03** | **P1** | [ADR-P-003](./docs/adr/0003-opentelemetry-w3c-traceparent.md) | OpenTelemetry ve W3C `traceparent`. OPF4-US-009 açık kalır. | `PROPOSED` |
+| **PF-04** | **P1** | [ADR-P-004](./docs/adr/0004-fapi2-dpop.md) | FAPI 2 / DPoP standardı korunur. Canlı PKCE+JARM akışı Wave 2 işidir. | `PROPOSED` |
+| **PF-05** | **P1** | [ADR-P-005](./docs/adr/0005-kafka-43-kraft-strimzi.md) | Kafka 4.3.2 KRaft, Strimzi 1.3.1, at-least-once ve idempotent etki. | `PROPOSED` |
+| **PF-06** | **P1** | [ADR-P-006](./docs/adr/0006-supply-chain-sha-sbom-provenance.md) | Bu depoda SHA pin, Dependabot, CycloneDX SBOM, provenance. Diğer repolar ayrı kart. | `PROPOSED` |
+| **PF-07** | **P2** | [ADR-P-007](./docs/adr/0007-policy-as-code.md) | `scripts/check-action-pins.sh` bu depo için. Genel policy engine eklenmedi. | `PROPOSED` |
+| **PF-08** | **P2** | [ADR-P-008](./docs/adr/0008-agentic-governance-hitl.md) | Model çıktısı tavsiyedir. Hassas yol ve merge insan onayındadır. | `PROPOSED` |
+
 ### Sonraki Güvenlik Denetimi (`0security` — Dalga 3 Sonrası Opsiyonel)
-- Kaydedilen [zero-security](file:///Users/alicopur/.gemini/config/plugins/book-skills/skills/zero-security/SKILL.md) skill'i üzerinden diğer repolarda `0 scan . --module deps` / `deps-fix`, MCP endpoint & prompt-injection taramaları ve CI SARIF entegrasyonu.
+- `0security` taraması bu revizyonda çalıştırılmadı. Kurulum, ürün sahibinin açık onayı olmadan yapılmaz. Yerel dosya yolu bu depoya yazılmaz.

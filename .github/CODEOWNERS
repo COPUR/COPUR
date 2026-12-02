@@ -1,0 +1,11 @@
+# Sensitive paths require the repository owner.
+# A change to CI or to the secret scanner cannot approve itself.
+
+.github/workflows/** @COPUR
+.github/actions/** @COPUR
+.github/CODEOWNERS @COPUR
+/.gitleaks.toml @COPUR
+*.tf @COPUR
+*.tfvars @COPUR
+Dockerfile @COPUR
+**/Dockerfile @COPUR
