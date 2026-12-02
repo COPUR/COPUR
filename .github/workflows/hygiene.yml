@@ -50,8 +50,11 @@ jobs:
       - name: Test the Go portfolio compiler
         run: go test ./internal/portfolio/ -count=1
 
+      - name: Build compiler
+        run: go build -o /tmp/build-portfolio ./cmd/build-portfolio
+
       - name: Verify SSOT schema, VAL invariants, hygiene policy, and byte-exact parity
-        run: go run ./cmd/build-portfolio --check --offline --strict-hygiene
+        run: /tmp/build-portfolio --check --offline --strict-hygiene
 
       - name: Write job summary
         if: always()
@@ -98,4 +101,5 @@ jobs:
           else
             echo "::notice::PORTFOLIO_VERIFY_PAT not configured; verifying PUBLIC visibility and PRIVATE non-exposure via repo-scoped GITHUB_TOKEN."
           fi
-          go run ./cmd/build-portfolio "${ARGS[@]}"
+          go build -o /tmp/build-portfolio ./cmd/build-portfolio
+          /tmp/build-portfolio "${ARGS[@]}"

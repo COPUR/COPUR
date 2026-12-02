@@ -81,7 +81,12 @@ if [[ -z "$COMMIT_MSG" ]]; then
   COMMIT_MSG="chore(portfolio): publish SSOT catalog & dual-artifact outputs ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
 fi
 
+COMPILER_BIN=""
+
 cleanup() {
+  if [[ -n "$COMPILER_BIN" && -f "$COMPILER_BIN" ]]; then
+    rm -f "$COMPILER_BIN"
+  fi
   if [[ -n "$STAGE_DIR" && -d "$STAGE_DIR" ]]; then
     if [[ "$KEEP_TMP" == true ]]; then
       echo "==> Preserving staging directory: $STAGE_DIR"
@@ -119,10 +124,14 @@ else
   VERIFY_FLAGS+=(--verify-github --strict-verification)
 fi
 
+# go run folds every non-zero program status into exit 1. A built binary keeps 1, 2, and 3.
+COMPILER_BIN="$(mktemp /tmp/copur-portfolio-compiler.XXXXXX)"
+go build -o "$COMPILER_BIN" ./cmd/build-portfolio
+
 run_compiler() {
   local mode="$1"
   set +e
-  go run ./cmd/build-portfolio "$mode" "${VERIFY_FLAGS[@]}" --strict-hygiene
+  "$COMPILER_BIN" "$mode" "${VERIFY_FLAGS[@]}" --strict-hygiene
   local rc=$?
   set -e
   if [[ $rc -ne 0 ]]; then
