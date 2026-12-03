@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Suite 3 Architecture Brief — OPF Agentive Open Finance (BaaS) Layer</title>
+  <title>Suite 3 Architecture Brief — OPF Agentive Open Finance (BaaS) &amp; 9-Pillar Conformance</title>
   <style>
     :root { --bg:#0b1020; --surface:#121933; --border:#232d54; --text:#e6ebf5; --muted:#9aa7c7; --accent:#5b8cff; --green:#3ddc97; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -24,19 +24,21 @@
   <div class="wrap">
     <a class="back" href="../index.html">← Back to Enterprise Product Suites</a>
     <div class="card">
-      <h1>Suite 3 Architecture Brief — OPF Agentive Open Finance (BaaS) Layer</h1>
+      <h1>Suite 3 Architecture Brief — OPF Agentive Open Finance (BaaS) &amp; 9-Pillar Conformance</h1>
       <div class="sub">Suite 3 · Public Reference Baseline · Agentive Open Finance &amp; BaaS Initiative</div>
-      <p>OPF acts as an Agentive Translation Layer between Open Finance / BaaS channels and incumbent core-banking constraints. Public V2 reference documentation (OPF-Agentive-Platform) is complemented by private V3/V4 baselines adding regulated architecture backlogs and AI data controls.</p>
+      <p>OPF acts as an Agentive Translation Layer between Open Finance / BaaS channels and incumbent core-banking constraints. Public V2 reference documentation (OPF-Agentive-Platform, 85/85 tests) is complemented by private V3 (117/117 tests) and V4 Wave 2–3 baselines hardened on Java 26 with 9-Pillar synchronous &amp; asynchronous API conformance.</p>
       <h2>Architecture Highlights</h2>
-      <ul><li>Temporal-orchestrated stateful agent workflows replacing brittle static state machines.</li><li>Model Cascades (MoE) routing simple intents to low-latency SLMs before invoking foundation models.</li><li>pgvector semantic caching layer designed to bypass redundant LLM inference on recurring intent embeddings.</li></ul>
+      <ul><li>Temporal-orchestrated stateful agent workflows with Model Cascades (MoE) and pgvector semantic caching to bypass redundant LLM inference.</li><li>Wave 2–3 9-Pillar API conformance: FAPI2 PKCE/JARM/JWE crypto, RFC 8594 Sunset/Deprecation filters, and React/Vite Developer Portal Sandbox.</li><li>End-to-end OpenTelemetry Collector -&gt; Tempo/Loki/Prometheus + Grafana API Gateway observability pack across service boundaries.</li></ul>
       <h2>Guardrails &amp; Compliance</h2>
-      <ul><li>Cross-references COPUR/ai-agent-protocols (Google ADK, MCP, A2A, Quarkus, LangChain4j) without duplicating canonical ownership.</li><li>V3/V4 enterprise variants remain in private repositories while V2 codex and diagrams are publicly inspectable.</li></ul>
+      <ul><li>Cross-references COPUR/ai-agent-protocols (Google ADK, MCP, A2A, Quarkus, LangChain4j) without duplicating canonical ownership.</li><li>V3/V4 private baselines keep production credentials redacted while V2 codex and architecture diagrams remain publicly inspectable.</li></ul>
       <h2>Architecture Diagram (Mermaid Source)</h2>
       <pre>flowchart LR
-  CH[Open Finance Channel] --&gt; SC[pgvector Semantic Cache]
+  CH[TPP / Developer Sandbox] --&gt; GW[Kong + FAPI2 PKCE/JARM/JWE + RFC 8594]
+  GW --&gt; SC[pgvector Semantic Cache]
   SC --&gt;|Cache Miss| MC[Model Cascade Router]
   MC --&gt; WF[Temporal Durable Workflow]
-  WF --&gt; CORE[Incumbent Core Banking]</pre>
+  WF --&gt; CORE[Incumbent Core Banking / ACL]
+  GW --&gt; OTEL[OTel Collector -&gt; Grafana]</pre>
     </div>
   </div>
 </body>
