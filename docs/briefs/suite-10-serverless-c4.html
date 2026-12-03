@@ -26,7 +26,7 @@
     <div class="card">
       <h1>Suite 10 Architecture Brief — Multi-Tenant Serverless News &amp; Observability</h1>
       <div class="sub">Suite 10 · Governed Private Enterprise Baseline · Multi-Tenant Serverless SaaS Platform</div>
-      <p>Decoupled cleanly from EV CAN/telemetry (Suite 9), Suite 10 operates a multi-tenant Go/AWS Serverless workflow platform (private) alongside local-first Node.js 20+ agents and an independently deployable public dashboard microservice (COPUR/dashboard-service).</p>
+      <p>Decoupled cleanly from EV CAN/telemetry (Suite 9), Suite 10 operates a multi-tenant Go/AWS Serverless workflow platform (private) alongside local-first Node.js 24.22.1 agents and an independently deployable public dashboard microservice (COPUR/dashboard-service).</p>
       <h2>Architecture Highlights</h2>
       <ul><li>Go/AWS Serverless workflow core governed by Architecture Decision Records (ADR-0021 baseline).</li><li>Idempotent start-run replay guard validating tenant scope and idempotency-key naming before execution.</li><li>Standalone Node.js/Prisma/Docker dashboard-service maintains an independent lifecycle from private ingestion agents.</li></ul>
       <h2>Guardrails &amp; Compliance</h2>
@@ -34,7 +34,7 @@
       <h2>Architecture Diagram (Mermaid Source)</h2>
       <pre>flowchart LR
   T[Multi-Tenant Triggers] --&gt; GO[Go / AWS Serverless Core PRIVATE]
-  AG[Node.js 20+ Ingestion Agents PRIVATE] --&gt; GO
+  AG[Node.js 24.22.1 Ingestion Agents PRIVATE] --&gt; GO
   GO --&gt; DB[(PostgreSQL / Prisma)]
   DB --&gt; DASH[dashboard-service PUBLIC]</pre>
     </div>

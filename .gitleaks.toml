@@ -1,0 +1,8 @@
+# Profile-repo secret scanner config.
+# Extends the built-in rules. No allowlist: an allow rule needs a written reason
+# in the pull request and a separate human review.
+
+title = "COPUR profile repository"
+
+[extend]
+useDefault = true

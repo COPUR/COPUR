@@ -81,7 +81,12 @@ if [[ -z "$COMMIT_MSG" ]]; then
   COMMIT_MSG="chore(portfolio): publish SSOT catalog & dual-artifact outputs ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
 fi
 
+COMPILER_BIN=""
+
 cleanup() {
+  if [[ -n "$COMPILER_BIN" && -f "$COMPILER_BIN" ]]; then
+    rm -f "$COMPILER_BIN"
+  fi
   if [[ -n "$STAGE_DIR" && -d "$STAGE_DIR" ]]; then
     if [[ "$KEEP_TMP" == true ]]; then
       echo "==> Preserving staging directory: $STAGE_DIR"
@@ -99,7 +104,7 @@ require_cmd() {
   fi
 }
 
-require_cmd python3
+require_cmd go
 require_cmd git
 require_cmd rsync
 
@@ -119,10 +124,14 @@ else
   VERIFY_FLAGS+=(--verify-github --strict-verification)
 fi
 
+# go run folds every non-zero program status into exit 1. A built binary keeps 1, 2, and 3.
+COMPILER_BIN="$(mktemp /tmp/copur-portfolio-compiler.XXXXXX)"
+go build -o "$COMPILER_BIN" ./cmd/build-portfolio
+
 run_compiler() {
   local mode="$1"
   set +e
-  python3 scripts/build-portfolio.py "$mode" "${VERIFY_FLAGS[@]}" --strict-hygiene
+  "$COMPILER_BIN" "$mode" "${VERIFY_FLAGS[@]}" --strict-hygiene
   local rc=$?
   set -e
   if [[ $rc -ne 0 ]]; then
@@ -138,7 +147,7 @@ echo "==> 2. Verify byte-exact determinism (--check)"
 run_compiler --check
 
 echo "==> 3. Run unit, invariant, and architecture tests"
-if ! python3 -m unittest discover -s tests -p "test_*.py" -v; then
+if ! go test ./internal/portfolio/ -count=1; then
   echo "ERROR: Test suite failed." >&2
   exit 1
 fi
@@ -245,8 +254,8 @@ echo "==> 7. Verify GitHub Pages build for commit $TARGET_SHA"
 BUILT=false
 for attempt in $(seq 1 12); do
   BUILD_JSON="$(gh api repos/COPUR/COPUR.github.io/pages/builds/latest 2>/dev/null || true)"
-  BUILD_STATUS="$(python3 -c 'import json,sys; d=json.loads(sys.stdin.read() or "{}"); print(d.get("status",""))' <<<"$BUILD_JSON")"
-  BUILD_SHA="$(python3 -c 'import json,sys; d=json.loads(sys.stdin.read() or "{}"); print(d.get("commit",""))' <<<"$BUILD_JSON")"
+  BUILD_STATUS="$(printf '%s' "$BUILD_JSON" | sed -n 's/.*"status"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
+  BUILD_SHA="$(printf '%s' "$BUILD_JSON" | sed -n 's/.*"commit"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
   if [[ "$BUILD_STATUS" == "errored" ]]; then
     echo "ERROR: GitHub Pages build errored for commit $BUILD_SHA." >&2
     exit 4

@@ -13,7 +13,7 @@ Financial institutions cannot let raw LLMs execute unvalidated core-banking muta
 
 - Five governance agents + seven domain developer agents aligned with TOGAF ADM and BDAT enterprise layering.
 - DPoP-authenticated agent gateway paired with FAPI2 controls, W3C Trace Context (traceparent/tracestate), and streaming DLP via Security SLMs.
-- Java 26 JVM baseline (AgentiveArchitectureFW_v3 80/80 tests) and 47/47 COPUR/* repository hygiene (squash merge, delete-branch-on-merge, Dependabot).
+- Java 26 JVM baseline (AgentiveArchitectureFW_v3 80/80 tests, historical catalog figure). Live hygiene recount is TODO: enterprise-architecture-observer data/portfolio-status.json.
 
 ## Guardrails & Compliance
 

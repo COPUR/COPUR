@@ -2,7 +2,7 @@
   "$schema": "./portfolio-catalog.schema.json",
   "metadata": {
     "schemaVersion": "1.0.0",
-    "catalogRevision": "2026-11-30.1",
+    "catalogRevision": "2026-12-02.2",
     "lastVerifiedAt": "2026-11-30T09:00:00Z",
     "owner": {
       "name": "Ali Çopur",
@@ -24,25 +24,25 @@
       "standardId": "deterministic-sandwich",
       "order": 1,
       "name": "Deterministic Sandwich",
-      "implementationStandard": "Agent = Model + Harness — LLMs produce schema-validated JSON only; deterministic Java 26 / Spring Boot 4 & TypeScript / Go harnesses execute all side effects"
+      "implementationStandard": "Agent = Model + Harness. Models emit schema-validated JSON only and stay advisory until a person accepts the effect (HITL). Java 26, Spring Boot 4.2.0 MVC with virtual threads, Go 1.27, and TypeScript execute side effects. Accepted: docs/adr/README.md."
     },
     {
       "standardId": "contract-first-governance",
       "order": 2,
       "name": "Contract-First Governance",
-      "implementationStandard": "Single-source OpenAPI, AsyncAPI, JSON Schema & Apicurio BACKWARD_TRANSITIVE Avro registries with RFC 8594 Sunset headers and consumer-driven contract tests"
+      "implementationStandard": "OpenAPI 3.1, AsyncAPI, JSON Schema, and Apicurio BACKWARD_TRANSITIVE Avro, with RFC 8594 Sunset, RFC 9457 errors, consumer-driven contracts, and at-least-once delivery with idempotent effects."
     },
     {
       "standardId": "zero-trust-residency",
       "order": 3,
       "name": "Zero-Trust & Residency",
-      "implementationStandard": "Per-provider FAPI2/DPoP/PKCE+JARM/JWE scoping, restricted K8s Pod Security, KVKK Türkiye dual-region residency, WORM receipts, and standardized repo hygiene"
+      "implementationStandard": "FAPI 2, DPoP, PKCE, JARM, and JWE with Spring Security 7 JWT resource servers. KVKK residency on tr-istanbul-1 and tr-ankara-1, WORM receipts, and SHA-pinned Actions."
     },
     {
       "standardId": "air-gapped-on-prem-ai",
       "order": 4,
       "name": "Air-Gapped / On-Prem AI",
-      "implementationStandard": "Local SLM/LLM inference and policy gating (GLiFormer, local Qwen, pgvector semantic caching) with zero external egress"
+      "implementationStandard": "Local SLM/LLM inference and policy gating (GLiFormer, local Qwen, pgvector semantic caching) with zero external egress. Policy-as-code checks the harness; model output does not bypass it."
     }
   ],
   "domains": [
@@ -79,7 +79,7 @@
       "title": "Serverless Content & Operational Intelligence",
       "shortTitle": "Serverless Intelligence",
       "targetAudience": "Digital Media Platforms, Event-Driven SaaS Engineering Teams",
-      "executiveSummary": "ADR-governed multi-tenant Go/AWS Serverless platform, local-first Node.js 20+ agents, and an independently deployable Prisma/Docker dashboard microservice.",
+      "executiveSummary": "ADR-governed multi-tenant Go/AWS Serverless platform, local-first Node.js 24.22.1 agents, and an independently deployable Prisma/Docker dashboard microservice.",
       "domainBoundaryNote": "Separated from D3_EV_MOBILITY to keep clean domain boundaries between automotive R&D and multi-tenant serverless SaaS."
     }
   ],
@@ -96,7 +96,7 @@
       "sponsorLabel": "Enterprise Architecture & AI Governance",
       "sponsorBoundaryNote": null,
       "maturityTier": "GOVERNED_PRIVATE_ENTERPRISE_BASELINE",
-      "valueProposition": "Autonomous TOGAF ADM & BDAT multi-agent architecture platforms (Java 26 JVM baseline) where governance and domain developer agents emit schema/Zod-validated JSON inside deterministic Java/TypeScript harnesses.",
+      "valueProposition": "Autonomous TOGAF ADM & BDAT multi-agent architecture platforms (Java 26 JVM baseline) where governance and domain developer agents emit schema/Zod-validated JSON inside deterministic Java/TypeScript harnesses. Model output stays advisory until a person accepts the side effect.",
       "businessProblem": "Enables safe, auditable AI-assisted enterprise architecture and microservice scaffolding under CBUAE 3/2025 data residency and PCI-DSS v4 compliance constraints.",
       "enterpriseControls": [
         {
@@ -108,12 +108,12 @@
           "description": "DPoP-authenticated agent gateway, FAPI2 security controls, streaming DLP via Security SLMs, W3C Trace Context, and public AI governance/protocol baselines (ADK, MCP, A2A)."
         },
         {
-          "title": "Portfolio Governance & Supply-Chain Hygiene (47/47 Repos)",
-          "description": "47/47 governed COPUR/* repositories standardized with delete_branch_on_merge, allow_squash_merge, Dependabot vulnerability alerts & automated security fixes, and artifact guardrails."
+          "title": "Portfolio Governance & Supply-Chain Hygiene",
+          "description": "Squash-only merge, delete-branch-on-merge, Dependabot alerts and security fixes, and artifact guardrails. Live repository counts are not refreshed in this revision. TODO: enterprise-architecture-observer data/portfolio-status.json."
         }
       ],
       "techStack": ["Java 26 / Spring Boot", "TypeScript", "TOGAF ADM / BDAT", "FAPI2 / DPoP", "MCP / A2A / ADK", "Architecture-as-Code"],
-      "tags": ["Agent = Model + Harness", "TOGAF ADM", "CBUAE / PCI-DSS v4", "47/47 Repo Hygiene"],
+      "tags": ["Agent = Model + Harness", "TOGAF ADM", "CBUAE / PCI-DSS v4", "Supply-Chain Hygiene"],
       "standardIds": ["deterministic-sandwich", "contract-first-governance", "zero-trust-residency"]
     },
     {
@@ -169,7 +169,7 @@
         },
         {
           "title": "9-Pillar API Conformance (FAPI2, RFC 8594, OTel)",
-          "description": "Wave 2–3 conformance delivering FAPI2 PKCE/JARM/JWE crypto, RFC 8594 Sunset/Deprecation filters, Developer Portal Sandbox, and OTel/Grafana telemetry."
+          "description": "Wave 2–3 target: FAPI2 PKCE/JARM/JWE, RFC 8594 Sunset, a developer sandbox, and OTel/Grafana. Boot 3.2 to 4.2.0 (OPF4-US-014) is open and is not claimed done."
         }
       ],
       "techStack": ["Temporal.io", "pgvector", "Model Cascades (MoE)", "Java 26", "FAPI2 / DPoP", "OpenTelemetry / Grafana", "RFC 8594 Sunset", "PostgreSQL"],
@@ -285,10 +285,10 @@
         },
         {
           "title": "Private Consent IaC & Dual-Region DR (ADR-0020)",
-          "description": "Redacted EV_PnC_Consent_infra targets Türkiye dual-region Managed K8s (tr-istanbul-1 + tr-ankara-1) with Strimzi Kafka 4.x KRaft and RPO <= 5 min."
+          "description": "Redacted EV_PnC_Consent_infra targets Türkiye dual-region Managed K8s (tr-istanbul-1 + tr-ankara-1) with Strimzi 1.3.1 / Kafka 4.3.2 KRaft and RPO <= 5 min."
         }
       ],
-      "techStack": ["OpenAPI / AsyncAPI", "Apicurio Avro", "Java 26 / Boot 4", "Kafka 4.x KRaft", "Türkiye Dual-Region K8s", "TR-05 / RC-SFG"],
+      "techStack": ["OpenAPI / AsyncAPI", "Apicurio Avro", "Java 26 / Boot 4.2.0", "Kafka 4.3.2 KRaft", "Strimzi 1.3.1", "Türkiye Dual-Region K8s", "TR-05 / RC-SFG"],
       "tags": ["Centralized Regulator", "TR-05 Safeguards", "Apicurio Avro", "ADR-0020 K8s"],
       "standardIds": ["contract-first-governance", "zero-trust-residency"]
     },
@@ -304,7 +304,7 @@
       "sponsorLabel": "Sponsor: Ecosystem Stakeholders (Fintechs, CPOs, eMSPs)",
       "sponsorBoundaryNote": "Commercial stakeholder-sponsored wallet & commerce platform (14 EV_PNC_* repos + ElectricCarPayment); strictly separate from Suite 7.",
       "maturityTier": "CONTRACT_FIRST_ECOSYSTEM",
-      "valueProposition": "Stakeholder-sponsored Plug & Charge wallet & commerce platform (14 repos) uniting OCPI eMSP, hub gateway, telemetry, Go 1.27 layered-DAG DP route planner, and Java 26 + Boot 4.1.2 payments, loyalty, and GİB e-Fatura invoicing sagas under 9-Pillar Sync/Async governance.",
+      "valueProposition": "Stakeholder-sponsored Plug & Charge wallet & commerce platform (14 repos) uniting OCPI eMSP, hub gateway, telemetry, Go 1.27 layered-DAG DP route planner, and Java 26 + Boot 4.2.0 payments, loyalty, and GİB e-Fatura invoicing sagas under 9-Pillar Sync/Async governance.",
       "businessProblem": "Accelerates Fintech and CPO onboarding into Plug & Charge roaming, payment orchestration, loyalty, invoicing, and corridor route planning on Türkiye dual-region K8s.",
       "enterpriseControls": [
         {
@@ -312,16 +312,16 @@
           "description": "Decouples EV_PNC_hub-contracts and EV_PNC_ocpi-model from hub-gateway and ocpi-emsp, aligned to 9-Pillar blueprint, RFC 8594 Sunset, and Apicurio BACKWARD_TRANSITIVE."
         },
         {
-          "title": "Wave 2 Commercial Services (ADR-0012 rev 0.4, X-12)",
-          "description": "Adds Go 1.27 layered-DAG DP planner (EV_PNC_planner) plus Java 26 + Spring Boot 4.1.2 zero-Kotlin sagas for payments, min-heap loyalty, and GİB invoicing."
+          "title": "Wave 2 Commercial Services (ADR-0012 rev 0.5, X-12)",
+          "description": "Adds Go 1.27 layered-DAG DP planner (EV_PNC_planner) plus Java 26 + Spring Boot 4.2.0 zero-Kotlin sagas for payments, min-heap loyalty, and GİB invoicing."
         },
         {
           "title": "ADR-0020 Dual-Region Hosting, TR-17 Egress & Simulator",
-          "description": "Türkiye dual-region K8s (tr-istanbul-1 + tr-ankara-1), Strimzi Kafka 4.x KRaft, TR-17 static egress onboarding (EV_PNC_infra PRIVATE), and end-to-end simulator."
+          "description": "Türkiye dual-region K8s (tr-istanbul-1 + tr-ankara-1), Strimzi 1.3.1 / Kafka 4.3.2 KRaft, TR-17 static egress onboarding (EV_PNC_infra PRIVATE), and end-to-end simulator."
         }
       ],
-      "techStack": ["Java 26 / Boot 4.1.2", "Go 1.27", "OCPI 2.3 / Hub Gateway", "Kafka 4.x KRaft", "RFC 8594 / OTel", "ADR-0020 K8s", "Terraform / Helm"],
-      "tags": ["Fintech / CPO Wallet", "Java 26 / Boot 4.1.2", "Go 1.27 Planner", "9-Pillar / ADR-0020"],
+      "techStack": ["Java 26 / Boot 4.2.0", "Go 1.27", "OCPI 2.3 / Hub Gateway", "Kafka 4.3.2 KRaft", "Strimzi 1.3.1", "RFC 8594 / OTel", "ADR-0020 K8s", "Terraform / Helm"],
+      "tags": ["Fintech / CPO Wallet", "Java 26 / Boot 4.2.0", "Go 1.27 Planner", "9-Pillar / ADR-0020"],
       "standardIds": ["contract-first-governance", "zero-trust-residency"]
     },
     {
@@ -364,7 +364,7 @@
       "sponsorLabel": "Multi-Tenant Serverless SaaS Platform",
       "sponsorBoundaryNote": null,
       "maturityTier": "GOVERNED_PRIVATE_ENTERPRISE_BASELINE",
-      "valueProposition": "ADR-governed Go/AWS Serverless multi-tenant news workflow engine with idempotent replay guards, paired with Node.js 20+ local-first agents and a public standalone Prisma/Docker dashboard microservice.",
+      "valueProposition": "ADR-governed Go/AWS Serverless multi-tenant news workflow engine with idempotent at-least-once replay guards, paired with Node.js 24.22.1 local-first agents and a public standalone Prisma/Docker dashboard microservice.",
       "businessProblem": "Guarantees multi-tenant isolation and idempotent workflow execution across serverless content pipelines while keeping the dashboard microservice independently deployable.",
       "enterpriseControls": [
         {
@@ -376,8 +376,8 @@
           "description": "Exposes dashboard-service (Node.js, Prisma, Docker) as a public standalone repository decoupled from private ingestion agents."
         }
       ],
-      "techStack": ["Go", "AWS Serverless", "Node.js 20+", "TypeScript", "Prisma", "Docker"],
-      "tags": ["Go / AWS Serverless", "Dashboard Service", "Node.js 20+", "Prisma"],
+      "techStack": ["Go 1.27", "AWS Serverless", "Node.js 24.22.1", "TypeScript", "Prisma", "Docker"],
+      "tags": ["Go / AWS Serverless", "Dashboard Service", "Node.js 24.22.1", "Prisma"],
       "standardIds": ["deterministic-sandwich", "contract-first-governance", "zero-trust-residency"]
     }
   ],
@@ -1113,7 +1113,7 @@
       "visibility": "PUBLIC",
       "maturityTier": "CONTRACT_FIRST_ECOSYSTEM",
       "roleInSuite": "Wallet PnC EV ADRs, 9-Pillar & RFC 8594 Docs",
-      "summary": "ADRs 0001-0020 (ADR-0012 rev 0.4, ADR-0020 Türkiye K8s), 9-Pillar Sync/Async blueprint, RFC 8594 Sunset policy, and 22-topic Kafka catalogue.",
+      "summary": "ADRs 0001-0020 (ADR-0012 rev 0.5, ADR-0020 Türkiye K8s), 9-Pillar Sync/Async blueprint, RFC 8594 Sunset policy, and 22-topic Kafka catalogue.",
       "verificationNote": null,
       "displayOrder": 9
     },
@@ -1128,7 +1128,7 @@
       "visibility": "PUBLIC",
       "maturityTier": "CONTRACT_FIRST_ECOSYSTEM",
       "roleInSuite": "Corridor Route & Stop Optimizer (Go 1.27, X-12)",
-      "summary": "Go 1.27 layered-DAG DP corridor route optimizer (ADR-0012 rev 0.4, ADR-0015) with brute-force oracle tests and ev.trip.* outbox.",
+      "summary": "Go 1.27 layered-DAG DP corridor route optimizer (ADR-0012 rev 0.5, ADR-0015) with brute-force oracle tests and ev.trip.* outbox.",
       "verificationNote": null,
       "displayOrder": 10
     },
@@ -1142,8 +1142,8 @@
       "referencedBySuites": [],
       "visibility": "PUBLIC",
       "maturityTier": "CONTRACT_FIRST_ECOSYSTEM",
-      "roleInSuite": "Payment Orchestration Saga (Java 26 / Boot 4.1.2, X-12)",
-      "summary": "Java 26 + Spring Boot 4.1.2 zero-Kotlin payment saga (authorize -> CDR capture -> refund) with PSP idempotency and ev.payment.* outbox.",
+      "roleInSuite": "Payment Orchestration Saga (Java 26 / Boot 4.2.0, X-12)",
+      "summary": "Java 26 + Spring Boot 4.2.0 zero-Kotlin payment saga (authorize -> CDR capture -> refund) with PSP idempotency and ev.payment.* outbox.",
       "verificationNote": null,
       "displayOrder": 11
     },
@@ -1157,8 +1157,8 @@
       "referencedBySuites": [],
       "visibility": "PUBLIC",
       "maturityTier": "CONTRACT_FIRST_ECOSYSTEM",
-      "roleInSuite": "Loyalty Expiry Ledger (Java 26 / Boot 4.1.2, X-12)",
-      "summary": "Java 26 + Spring Boot 4.1.2 append-only loyalty ledger with O(log n) min-heap expiry redemption, opt-in profiling, and ev.loyalty.* outbox.",
+      "roleInSuite": "Loyalty Expiry Ledger (Java 26 / Boot 4.2.0, X-12)",
+      "summary": "Java 26 + Spring Boot 4.2.0 append-only loyalty ledger with O(log n) min-heap expiry redemption, opt-in profiling, and ev.loyalty.* outbox.",
       "verificationNote": null,
       "displayOrder": 12
     },
@@ -1172,8 +1172,8 @@
       "referencedBySuites": [],
       "visibility": "PUBLIC",
       "maturityTier": "CONTRACT_FIRST_ECOSYSTEM",
-      "roleInSuite": "GİB e-Fatura Invoicing Saga (Java 26 / Boot 4.1.2, X-12)",
-      "summary": "Java 26 + Spring Boot 4.1.2 invoicing saga correlating CDR & payment capture events before GİB e-Fatura issuance and ev.invoice.* outbox.",
+      "roleInSuite": "GİB e-Fatura Invoicing Saga (Java 26 / Boot 4.2.0, X-12)",
+      "summary": "Java 26 + Spring Boot 4.2.0 invoicing saga correlating CDR & payment capture events before GİB e-Fatura issuance and ev.invoice.* outbox.",
       "verificationNote": null,
       "displayOrder": 13
     },
@@ -1337,7 +1337,7 @@
       "referencedBySuites": [],
       "visibility": "PRIVATE",
       "maturityTier": "GOVERNED_PRIVATE_ENTERPRISE_BASELINE",
-      "roleInSuite": "Node.js 20+ EV News Ingestion Agent",
+      "roleInSuite": "Node.js 24.22.1 EV News Ingestion Agent",
       "summary": "Local-first Node.js EV news ingestion runtime and API.",
       "verificationNote": null,
       "displayOrder": 3
@@ -1353,7 +1353,7 @@
       "visibility": "PRIVATE",
       "maturityTier": "GOVERNED_PRIVATE_ENTERPRISE_BASELINE",
       "roleInSuite": "Local-First News Aggregation Agent",
-      "summary": "Node.js 20+ local-first news aggregation service.",
+      "summary": "Node.js 24.22.1 local-first news aggregation service.",
       "verificationNote": null,
       "displayOrder": 4
     }
@@ -1369,7 +1369,7 @@
       "architectureHighlights": [
         "Five governance agents + seven domain developer agents aligned with TOGAF ADM and BDAT enterprise layering.",
         "DPoP-authenticated agent gateway paired with FAPI2 controls, W3C Trace Context (traceparent/tracestate), and streaming DLP via Security SLMs.",
-        "Java 26 JVM baseline (AgentiveArchitectureFW_v3 80/80 tests) and 47/47 COPUR/* repository hygiene (squash merge, delete-branch-on-merge, Dependabot)."
+        "Java 26 JVM baseline (AgentiveArchitectureFW_v3 80/80 tests, historical catalog figure). Live hygiene recount is TODO: enterprise-architecture-observer data/portfolio-status.json."
       ],
       "guardrailsAndCompliance": [
         "Regulatory alignment mapped against CBUAE 3/2025 data residency controls and PCI-DSS v4 requirements.",
@@ -1423,23 +1423,23 @@
       "architectureHighlights": [
         "TR-05 Provisional Engineering Sign-Off: EV_PnC_Consent_decision enforces fail-closed RC-SFG-001..003 cross-border safeguards before any external hub token push.",
         "31/31 RC-* requirements verified end-to-end in EV_PnC_Consent_testkit with <= 15 min cross-ecosystem revocation propagation.",
-        "ADR-0020 Türkiye dual-region Managed Kubernetes (tr-istanbul-1 + tr-ankara-1) with Strimzi Kafka 4.x KRaft and 400-day COMPLIANCE WORM audit storage."
+        "ADR-0020 Türkiye dual-region Managed Kubernetes (tr-istanbul-1 + tr-ankara-1) with Strimzi 1.3.1 / Kafka 4.3.2 KRaft and 400-day COMPLIANCE WORM audit storage."
       ],
       "guardrailsAndCompliance": [
         "EV_PnC_Consent_infra is verified PRIVATE; zero cluster coordinates, HSM partition credentials, or static egress IPs are exposed.",
         "Strictly isolated from Stakeholder Wallet PnC EV (Suite 8) with zero cross-suite ownership overlap."
       ],
-      "diagramMermaid": "flowchart LR\n  REG[Driver / Roaming Consent API] --> REGSVC[EV_PnC_Consent_registry]\n  REGSVC -->|CQRS + Outbox| K[Strimzi Kafka 4.x KRaft + Apicurio]\n  K --> PDP[EV_PnC_Consent_decision: TR-05 Fail-Closed PDP]\n  PDP --> WORM[400-day Türkiye WORM Audit]\n  INFRA[EV_PnC_Consent_infra PRIVATE: tr-istanbul-1 + tr-ankara-1]"
+      "diagramMermaid": "flowchart LR\n  REG[Driver / Roaming Consent API] --> REGSVC[EV_PnC_Consent_registry]\n  REGSVC -->|CQRS + Outbox| K[Strimzi 1.3.1 / Kafka 4.3.2 KRaft + Apicurio]\n  K --> PDP[EV_PnC_Consent_decision: TR-05 Fail-Closed PDP]\n  PDP --> WORM[400-day Türkiye WORM Audit]\n  INFRA[EV_PnC_Consent_infra PRIVATE: tr-istanbul-1 + tr-ankara-1]"
     },
     {
       "assetId": "suite-08-wallet-pnc-ev-brief",
       "slug": "suite-08-wallet-pnc-ev",
       "suiteId": "suite-08-wallet-pnc-ev",
       "title": "Suite 8 Architecture Brief — Wallet PnC EV, Wave 2 X-12 Services & 9-Pillar Blueprint",
-      "subtitle": "14 EV_PNC_* repositories spanning Go 1.27, Java 26 + Spring Boot 4.1.2, ADR-0020 Türkiye K8s, and TR-17 static egress",
+      "subtitle": "14 EV_PNC_* repositories spanning Go 1.27, Java 26 + Spring Boot 4.2.0, ADR-0020 Türkiye K8s, and TR-17 static egress",
       "contextSummary": "Suite 8 delivers the stakeholder-sponsored Fintech & CPO Plug & Charge wallet platform across 13 public repositories (9 core + 4 X-12 Wave 2 commercial repos: EV_PNC_planner, EV_PNC_payments, EV_PNC_loyalty, EV_PNC_invoicing), private EV_PNC_infra, and the adjacent private ElectricCarPayment service origin.",
       "architectureHighlights": [
-        "ADR-0012 rev 0.4 zero-Kotlin runtime: Java 26 + Spring Boot 4.1.2 (payments, loyalty min-heap, GİB invoicing sagas) + Go 1.27 (layered-DAG DP planner & telemetry).",
+        "ADR-0012 accepted 2026-12-02: Java 26 and Spring Boot 4.2.0 on the X-12 sagas, and Go 1.27 for planner and telemetry.",
         "9-Pillar Sync/Async blueprint: mTLS/FAPI2/DPoP gateway, RFC 8594 Sunset headers, L1 Caffeine + Valkey cache, transactional outbox, and Apicurio BACKWARD_TRANSITIVE Avro.",
         "ADR-0020 P1-02 hosting on Türkiye dual-region Managed K8s (tr-istanbul-1 active + tr-ankara-1 standby) with TR-17 static egress allow-list onboarding."
       ],
@@ -1447,7 +1447,7 @@
         "EV_PNC_infra and ElectricCarPayment are verified PRIVATE; zero internal endpoints, CSR secrets, or public IP literals appear in public outputs.",
         "Strictly independent from Centralized Regulator Consent Authority (Suite 7) per VAL-06 sponsor-boundary enforcement."
       ],
-      "diagramMermaid": "flowchart LR\n  APP[Mobile / OCPI / Hubs] --> GW[9-Pillar Gateway + EV_PNC_hub-gateway]\n  GW --> OCPI[EV_PNC_ocpi-emsp + EV_PNC_telemetry Go 1.27]\n  GW --> PLN[EV_PNC_planner Go 1.27 Layered-DAG DP]\n  OCPI --> K[Strimzi Kafka 4.x KRaft + Apicurio BACKWARD_TRANSITIVE]\n  K --> PAY[EV_PNC_payments Java 26 / Boot 4.1.2]\n  K --> LOY[EV_PNC_loyalty Min-Heap]\n  K --> INV[EV_PNC_invoicing GİB e-Fatura]"
+      "diagramMermaid": "flowchart LR\n  APP[Mobile / OCPI / Hubs] --> GW[9-Pillar Gateway + EV_PNC_hub-gateway]\n  GW --> OCPI[EV_PNC_ocpi-emsp + EV_PNC_telemetry Go 1.27]\n  GW --> PLN[EV_PNC_planner Go 1.27 Layered-DAG DP]\n  OCPI --> K[Strimzi 1.3.1 / Kafka 4.3.2 KRaft + Apicurio BACKWARD_TRANSITIVE]\n  K --> PAY[EV_PNC_payments Java 26 / Boot 4.2.0]\n  K --> LOY[EV_PNC_loyalty Min-Heap]\n  K --> INV[EV_PNC_invoicing GİB e-Fatura]"
     },
     {
       "assetId": "suite-10-serverless-c4-brief",
@@ -1455,7 +1455,7 @@
       "suiteId": "suite-10-serverless-news-observability",
       "title": "Suite 10 Architecture Brief — Multi-Tenant Serverless News & Observability",
       "subtitle": "Redacted C4 overview of Go/AWS Serverless workflows and the standalone public dashboard microservice",
-      "contextSummary": "Decoupled cleanly from EV CAN/telemetry (Suite 9), Suite 10 operates a multi-tenant Go/AWS Serverless workflow platform (private) alongside local-first Node.js 20+ agents and an independently deployable public dashboard microservice (COPUR/dashboard-service).",
+      "contextSummary": "Decoupled cleanly from EV CAN/telemetry (Suite 9), Suite 10 operates a multi-tenant Go/AWS Serverless workflow platform (private) alongside local-first Node.js 24.22.1 agents and an independently deployable public dashboard microservice (COPUR/dashboard-service).",
       "architectureHighlights": [
         "Go/AWS Serverless workflow core governed by Architecture Decision Records (ADR-0021 baseline).",
         "Idempotent start-run replay guard validating tenant scope and idempotency-key naming before execution.",
@@ -1465,7 +1465,7 @@
         "Private repositories (daily-ev-news-serverless-go, daily-ev-news-agent, daily-news-agent) remain unlinked; public evidence anchors to dashboard-service and this redacted brief.",
         "Zero tenant data, API credentials, or internal handles appear in public artifacts."
       ],
-      "diagramMermaid": "flowchart LR\n  T[Multi-Tenant Triggers] --> GO[Go / AWS Serverless Core PRIVATE]\n  AG[Node.js 20+ Ingestion Agents PRIVATE] --> GO\n  GO --> DB[(PostgreSQL / Prisma)]\n  DB --> DASH[dashboard-service PUBLIC]"
+      "diagramMermaid": "flowchart LR\n  T[Multi-Tenant Triggers] --> GO[Go / AWS Serverless Core PRIVATE]\n  AG[Node.js 24.22.1 Ingestion Agents PRIVATE] --> GO\n  GO --> DB[(PostgreSQL / Prisma)]\n  DB --> DASH[dashboard-service PUBLIC]"
     }
   ],
   "proofLinks": [
@@ -1658,7 +1658,7 @@
       "pathOrFragment": "/blob/main/docs/adr/0020-turkiye-dual-region-managed-k8s-hosting.md",
       "assetId": null,
       "title": "ADR-0020 Türkiye Dual-Region K8s Hosting",
-      "summary": "Accepted P1-02 decision for tr-istanbul-1 + tr-ankara-1 Managed Kubernetes and Strimzi Kafka 4.x KRaft.",
+      "summary": "Accepted P1-02 decision for tr-istanbul-1 + tr-ankara-1 Managed Kubernetes and Strimzi 1.3.1 / Kafka 4.3.2 KRaft.",
       "displayOrder": 3
     },
     {
@@ -1682,7 +1682,7 @@
       "pathOrFragment": null,
       "assetId": "suite-08-wallet-pnc-ev-brief",
       "title": "Wallet PnC EV & Wave 2 C4 Brief",
-      "summary": "Architecture brief spanning 14 EV_PNC_* repos (X-12 Wave 2 Go 1.27 & Java 26/Boot 4.1.2) and redacted private infra.",
+      "summary": "Architecture brief spanning 14 EV_PNC_* repos (X-12 Wave 2 Go 1.27 & Java 26/Boot 4.2.0) and redacted private infra.",
       "displayOrder": 5
     },
     {

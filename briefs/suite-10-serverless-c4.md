@@ -7,7 +7,7 @@
 
 ## Context & Architectural Intent
 
-Decoupled cleanly from EV CAN/telemetry (Suite 9), Suite 10 operates a multi-tenant Go/AWS Serverless workflow platform (private) alongside local-first Node.js 20+ agents and an independently deployable public dashboard microservice (COPUR/dashboard-service).
+Decoupled cleanly from EV CAN/telemetry (Suite 9), Suite 10 operates a multi-tenant Go/AWS Serverless workflow platform (private) alongside local-first Node.js 24.22.1 agents and an independently deployable public dashboard microservice (COPUR/dashboard-service).
 
 ## Architecture Highlights
 
@@ -25,7 +25,7 @@ Decoupled cleanly from EV CAN/telemetry (Suite 9), Suite 10 operates a multi-ten
 ```mermaid
 flowchart LR
   T[Multi-Tenant Triggers] --> GO[Go / AWS Serverless Core PRIVATE]
-  AG[Node.js 20+ Ingestion Agents PRIVATE] --> GO
+  AG[Node.js 24.22.1 Ingestion Agents PRIVATE] --> GO
   GO --> DB[(PostgreSQL / Prisma)]
   DB --> DASH[dashboard-service PUBLIC]
 ```

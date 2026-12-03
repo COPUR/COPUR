@@ -18,10 +18,10 @@ Building **enterprise-grade software products and platforms** across **Agentic A
 
 #### Suite 1: Agentive Enterprise Architecture, Governance & Cloud Controls
 - **Maturity Tier:** `Governed Private Enterprise Baseline` · **Sponsor / Scope:** Enterprise Architecture & AI Governance
-- **Product Value:** Autonomous TOGAF ADM & BDAT multi-agent architecture platforms (Java 26 JVM baseline) where governance and domain developer agents emit schema/Zod-validated JSON inside deterministic Java/TypeScript harnesses.
+- **Product Value:** Autonomous TOGAF ADM & BDAT multi-agent architecture platforms (Java 26 JVM baseline) where governance and domain developer agents emit schema/Zod-validated JSON inside deterministic Java/TypeScript harnesses. Model output stays advisory until a person accepts the side effect.
 - **The Deterministic Sandwich (Agent = Model + Harness):** LLMs produce only schema/Zod-validated JSON; deterministic Spring Boot or Node.js/TypeScript harnesses execute every side effect.
 - **Zero-Trust Agentic Gateway & FAPI2 Standards:** DPoP-authenticated agent gateway, FAPI2 security controls, streaming DLP via Security SLMs, W3C Trace Context, and public AI governance/protocol baselines (ADK, MCP, A2A).
-- **Portfolio Governance & Supply-Chain Hygiene (47/47 Repos):** 47/47 governed COPUR/* repositories standardized with delete_branch_on_merge, allow_squash_merge, Dependabot vulnerability alerts & automated security fixes, and artifact guardrails.
+- **Portfolio Governance & Supply-Chain Hygiene:** Squash-only merge, delete-branch-on-merge, Dependabot alerts and security fixes, and artifact guardrails. Live repository counts are not refreshed in this revision. TODO: enterprise-architecture-observer data/portfolio-status.json.
 - **Public Repositories:** [`ai-governance-framework`](https://github.com/COPUR/ai-governance-framework) · [`architecture-as-code`](https://github.com/COPUR/architecture-as-code) · [`common-cloud-controls`](https://github.com/COPUR/common-cloud-controls) · [`ai-agent-protocols`](https://github.com/COPUR/ai-agent-protocols)
 - **Cross-Referenced Public Modules:** [`fintechbankx-governance-architecture-enablement-adr-runbooks`](https://github.com/COPUR/fintechbankx-governance-architecture-enablement-adr-runbooks) *(Cross-Ref: Suite 6)*
 - **Private Enterprise Repositories (No Public Link):** `EA-Agentive-Platform-v3`, `X_Bank-Agentive-Architecture-Framework`, `AgentiveArchitectureFW_v3`, `redbank-agentive-framework`, `redbank-agentive-enterprise-architecture`, `fintechbankx-governance-architecture-enablement-enterprise-architecture`
@@ -46,7 +46,7 @@ Building **enterprise-grade software products and platforms** across **Agentic A
 - **Product Value:** Acts as an Agentive Translation Layer bridging Open Finance channels and legacy core-banking constraints via Temporal-orchestrated agents, Model Cascades, pgvector semantic caching, FAPI2 PKCE/JARM/JWE, RFC 8594 Sunset, and OTel observability.
 - **Temporal Durable AI Workflows & Java 26 Baseline:** Long-running, stateful intent orchestration across V2 public reference and V3/V4 regulated enterprise baselines hardened on Java 26 JVM.
 - **Model Cascades (MoE) & pgvector Semantic Caching:** Routes simple requests to fast SLMs and uses vector intent embeddings to bypass redundant foundation-model inference.
-- **9-Pillar API Conformance (FAPI2, RFC 8594, OTel):** Wave 2–3 conformance delivering FAPI2 PKCE/JARM/JWE crypto, RFC 8594 Sunset/Deprecation filters, Developer Portal Sandbox, and OTel/Grafana telemetry.
+- **9-Pillar API Conformance (FAPI2, RFC 8594, OTel):** Wave 2–3 target: FAPI2 PKCE/JARM/JWE, RFC 8594 Sunset, a developer sandbox, and OTel/Grafana. Boot 3.2 to 4.2.0 (OPF4-US-014) is open and is not claimed done.
 - **Public Repositories:** [`OPF-Agentive-Platform`](https://github.com/COPUR/OPF-Agentive-Platform)
 - **Cross-Referenced Public Modules:** [`ai-agent-protocols`](https://github.com/COPUR/ai-agent-protocols) *(Cross-Ref: Suite 1)*
 - **Private Enterprise Repositories (No Public Link):** `OPF_Agentive_Platform_V4`, `OPF-Agentive-Platform-V3`
@@ -89,17 +89,17 @@ Building **enterprise-grade software products and platforms** across **Agentic A
 - **Product Value:** Regulator-sponsored neutral Plug & Charge consent authority (6 repos) managing consent catalogues, notices, grants, WORM receipts, TR-05 fail-closed cross-border safeguards (RC-SFG-001..003), and <=15 min revocation propagation on Türkiye dual-region K8s.
 - **Single-Source Contracts & Apicurio BACKWARD_TRANSITIVE:** OpenAPI, AsyncAPI, JSON Schema, and Apicurio BACKWARD_TRANSITIVE Avro schemas enforced by EV_PnC_Consent_testkit (31/31 RC-* conformance).
 - **TR-05 Fail-Closed Roaming PDP & WORM Audit:** Provisional engineering sign-off enforcing RC-SFG-001..003 cross-border safeguards in EV_PnC_Consent_decision with 400-day Türkiye WORM receipts.
-- **Private Consent IaC & Dual-Region DR (ADR-0020):** Redacted EV_PnC_Consent_infra targets Türkiye dual-region Managed K8s (tr-istanbul-1 + tr-ankara-1) with Strimzi Kafka 4.x KRaft and RPO <= 5 min.
+- **Private Consent IaC & Dual-Region DR (ADR-0020):** Redacted EV_PnC_Consent_infra targets Türkiye dual-region Managed K8s (tr-istanbul-1 + tr-ankara-1) with Strimzi 1.3.1 / Kafka 4.3.2 KRaft and RPO <= 5 min.
 - **Public Repositories:** [`EV_PnC_Consent_contracts`](https://github.com/COPUR/EV_PnC_Consent_contracts) · [`EV_PnC_Consent_registry`](https://github.com/COPUR/EV_PnC_Consent_registry) · [`EV_PnC_Consent_decision`](https://github.com/COPUR/EV_PnC_Consent_decision) · [`EV_PnC_Consent_testkit`](https://github.com/COPUR/EV_PnC_Consent_testkit) · [`EV_PnC_Consent_docs`](https://github.com/COPUR/EV_PnC_Consent_docs)
 - **Private Enterprise Repositories (No Public Link):** `EV_PnC_Consent_infra`
 - **Verifiable Proof & Briefs:** [Contracts & Spec: Regulator Consent OpenAPI/AsyncAPI/Avro SSOT](https://github.com/COPUR/EV_PnC_Consent_contracts#readme) · [Testkit / Simulator: Regulator Consent Conformance Testkit (31/31 RC-*)](https://github.com/COPUR/EV_PnC_Consent_testkit) · [ADR / Benchmark: TR-05 Cross-Border Safeguards Sign-Off](https://github.com/COPUR/EV_PnC_Consent_docs/blob/main/compliance/tr-05-governance-signoff-record.md) · [C4 Architecture Brief: Consent Authority & TR-05 C4 Brief](./briefs/suite-07-consent-ev-pnc.md)
 
 #### Suite 8: Wallet PnC EV — Fintech & CPO Wallet + Loyalty Platform
 - **Maturity Tier:** `Contract-First Ecosystem` · **Sponsor / Scope:** Sponsor: Ecosystem Stakeholders (Fintechs, CPOs, eMSPs)
-- **Product Value:** Stakeholder-sponsored Plug & Charge wallet & commerce platform (14 repos) uniting OCPI eMSP, hub gateway, telemetry, Go 1.27 layered-DAG DP route planner, and Java 26 + Boot 4.1.2 payments, loyalty, and GİB e-Fatura invoicing sagas under 9-Pillar Sync/Async governance.
+- **Product Value:** Stakeholder-sponsored Plug & Charge wallet & commerce platform (14 repos) uniting OCPI eMSP, hub gateway, telemetry, Go 1.27 layered-DAG DP route planner, and Java 26 + Boot 4.2.0 payments, loyalty, and GİB e-Fatura invoicing sagas under 9-Pillar Sync/Async governance.
 - **Hub Contracts, OCPI eMSP & 9-Pillar Sync/Async:** Decouples EV_PNC_hub-contracts and EV_PNC_ocpi-model from hub-gateway and ocpi-emsp, aligned to 9-Pillar blueprint, RFC 8594 Sunset, and Apicurio BACKWARD_TRANSITIVE.
-- **Wave 2 Commercial Services (ADR-0012 rev 0.4, X-12):** Adds Go 1.27 layered-DAG DP planner (EV_PNC_planner) plus Java 26 + Spring Boot 4.1.2 zero-Kotlin sagas for payments, min-heap loyalty, and GİB invoicing.
-- **ADR-0020 Dual-Region Hosting, TR-17 Egress & Simulator:** Türkiye dual-region K8s (tr-istanbul-1 + tr-ankara-1), Strimzi Kafka 4.x KRaft, TR-17 static egress onboarding (EV_PNC_infra PRIVATE), and end-to-end simulator.
+- **Wave 2 Commercial Services (ADR-0012 rev 0.5, X-12):** Adds Go 1.27 layered-DAG DP planner (EV_PNC_planner) plus Java 26 + Spring Boot 4.2.0 zero-Kotlin sagas for payments, min-heap loyalty, and GİB invoicing.
+- **ADR-0020 Dual-Region Hosting, TR-17 Egress & Simulator:** Türkiye dual-region K8s (tr-istanbul-1 + tr-ankara-1), Strimzi 1.3.1 / Kafka 4.3.2 KRaft, TR-17 static egress onboarding (EV_PNC_infra PRIVATE), and end-to-end simulator.
 - **Public Repositories:** [`EV_PNC_hub-gateway`](https://github.com/COPUR/EV_PNC_hub-gateway) · [`EV_PNC_hub-contracts`](https://github.com/COPUR/EV_PNC_hub-contracts) · [`EV_PNC_ocpi-emsp`](https://github.com/COPUR/EV_PNC_ocpi-emsp) · [`EV_PNC_ocpi-model`](https://github.com/COPUR/EV_PNC_ocpi-model) · [`EV_PNC_telemetry`](https://github.com/COPUR/EV_PNC_telemetry) · [`EV_PNC_pilot-analytics`](https://github.com/COPUR/EV_PNC_pilot-analytics) · [`EV_PNC_simulator`](https://github.com/COPUR/EV_PNC_simulator) · [`EV_PNC_infra-modules`](https://github.com/COPUR/EV_PNC_infra-modules) · [`EV_PNC_docs`](https://github.com/COPUR/EV_PNC_docs) · [`EV_PNC_planner`](https://github.com/COPUR/EV_PNC_planner) · [`EV_PNC_payments`](https://github.com/COPUR/EV_PNC_payments) · [`EV_PNC_loyalty`](https://github.com/COPUR/EV_PNC_loyalty) · [`EV_PNC_invoicing`](https://github.com/COPUR/EV_PNC_invoicing)
 - **Private Enterprise Repositories (No Public Link):** `EV_PNC_infra`, `ElectricCarPayment`
 - **Verifiable Proof & Briefs:** [Contracts & Spec: Wallet PnC Hub Contracts](https://github.com/COPUR/EV_PNC_hub-contracts) · [Testkit / Simulator: Wallet PnC EV Simulator](https://github.com/COPUR/EV_PNC_simulator) · [ADR / Benchmark: ADR-0020 Türkiye Dual-Region K8s Hosting](https://github.com/COPUR/EV_PNC_docs/blob/main/docs/adr/0020-turkiye-dual-region-managed-k8s-hosting.md) · [Contracts & Spec: 9-Pillar Sync/Async API Blueprint](https://github.com/COPUR/EV_PNC_docs/blob/main/docs/architecture/diagrams/nine-pillar-sync-async-blueprint.puml) · [C4 Architecture Brief: Wallet PnC EV & Wave 2 C4 Brief](./briefs/suite-08-wallet-pnc-ev.md)
@@ -122,7 +122,7 @@ Building **enterprise-grade software products and platforms** across **Agentic A
 
 #### Suite 10: Multi-Tenant Serverless News & Observability Platform
 - **Maturity Tier:** `Governed Private Enterprise Baseline` · **Sponsor / Scope:** Multi-Tenant Serverless SaaS Platform
-- **Product Value:** ADR-governed Go/AWS Serverless multi-tenant news workflow engine with idempotent replay guards, paired with Node.js 20+ local-first agents and a public standalone Prisma/Docker dashboard microservice.
+- **Product Value:** ADR-governed Go/AWS Serverless multi-tenant news workflow engine with idempotent at-least-once replay guards, paired with Node.js 24.22.1 local-first agents and a public standalone Prisma/Docker dashboard microservice.
 - **ADR-Governed Idempotent Serverless Workflows:** Enforces tenant scope checks and idempotency-key replay validation in Go/AWS Serverless handlers.
 - **Decoupled Dashboard Microservice:** Exposes dashboard-service (Node.js, Prisma, Docker) as a public standalone repository decoupled from private ingestion agents.
 - **Public Repositories:** [`dashboard-service`](https://github.com/COPUR/dashboard-service)
@@ -135,10 +135,10 @@ Building **enterprise-grade software products and platforms** across **Agentic A
 
 | Pillar | Implementation Standard |
 |---|---|
-| **Deterministic Sandwich** | Agent = Model + Harness — LLMs produce schema-validated JSON only; deterministic Java 26 / Spring Boot 4 & TypeScript / Go harnesses execute all side effects |
-| **Contract-First Governance** | Single-source OpenAPI, AsyncAPI, JSON Schema & Apicurio BACKWARD_TRANSITIVE Avro registries with RFC 8594 Sunset headers and consumer-driven contract tests |
-| **Zero-Trust & Residency** | Per-provider FAPI2/DPoP/PKCE+JARM/JWE scoping, restricted K8s Pod Security, KVKK Türkiye dual-region residency, WORM receipts, and standardized repo hygiene |
-| **Air-Gapped / On-Prem AI** | Local SLM/LLM inference and policy gating (GLiFormer, local Qwen, pgvector semantic caching) with zero external egress |
+| **Deterministic Sandwich** | Agent = Model + Harness. Models emit schema-validated JSON only and stay advisory until a person accepts the effect (HITL). Java 26, Spring Boot 4.2.0 MVC with virtual threads, Go 1.27, and TypeScript execute side effects. Accepted: docs/adr/README.md. |
+| **Contract-First Governance** | OpenAPI 3.1, AsyncAPI, JSON Schema, and Apicurio BACKWARD_TRANSITIVE Avro, with RFC 8594 Sunset, RFC 9457 errors, consumer-driven contracts, and at-least-once delivery with idempotent effects. |
+| **Zero-Trust & Residency** | FAPI 2, DPoP, PKCE, JARM, and JWE with Spring Security 7 JWT resource servers. KVKK residency on tr-istanbul-1 and tr-ankara-1, WORM receipts, and SHA-pinned Actions. |
+| **Air-Gapped / On-Prem AI** | Local SLM/LLM inference and policy gating (GLiFormer, local Qwen, pgvector semantic caching) with zero external egress. Policy-as-code checks the harness; model output does not bypass it. |
 
 ---
 

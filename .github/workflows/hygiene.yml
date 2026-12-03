@@ -1,3 +1,5 @@
+# needs-human: a change under .github/workflows cannot approve itself.
+
 name: Portfolio Contract, Hygiene & Visibility Verification
 
 on:
@@ -26,31 +28,41 @@ jobs:
   validate-and-test:
     name: Schema, Invariants, Parity & Hygiene
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
+    env:
+      GOTOOLCHAIN: local
     steps:
       - name: Checkout repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-
-      - name: Set up Python (stdlib runtime)
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          python-version: '3.12'
+          persist-credentials: false
+
+      - name: Reject unpinned GitHub Actions
+        run: bash scripts/check-action-pins.sh
+
+      - name: Set up Go 1.27.4
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.4'
+
+      - name: Test the Go portfolio compiler
+        run: go test ./internal/portfolio/ -count=1
+
+      - name: Build compiler
+        run: go build -o /tmp/build-portfolio ./cmd/build-portfolio
 
       - name: Verify SSOT schema, VAL invariants, hygiene policy, and byte-exact parity
-        run: python3 scripts/build-portfolio.py --check --offline --strict-hygiene
-
-      - name: Run unit, contract, and architecture test suite
-        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+        run: /tmp/build-portfolio --check --offline --strict-hygiene
 
       - name: Write job summary
         if: always()
         run: |
           {
             echo "### Portfolio Validation & Test Gate"
-            echo "- Parity, schema, invariants & single-source HygieneScanner: completed"
-            echo "- Unit & architecture test suite: completed"
+            echo "- Action pin check, parity, schema, invariants, and HygieneScanner: completed"
+            echo "- Unit and architecture test suite: completed"
           } >> "$GITHUB_STEP_SUMMARY"
 
   verify-github:
@@ -61,17 +73,21 @@ jobs:
       (github.event_name == 'workflow_dispatch' && inputs.verify_github != false) ||
       (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
+    env:
+      GOTOOLCHAIN: local
     steps:
       - name: Checkout repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-
-      - name: Set up Python (stdlib runtime)
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          python-version: '3.12'
+          persist-credentials: false
+
+      - name: Set up Go 1.27.4
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.4'
 
       - name: Verify live repository visibilities via paginated API
         env:
@@ -85,4 +101,5 @@ jobs:
           else
             echo "::notice::PORTFOLIO_VERIFY_PAT not configured; verifying PUBLIC visibility and PRIVATE non-exposure via repo-scoped GITHUB_TOKEN."
           fi
-          python3 scripts/build-portfolio.py "${ARGS[@]}"
+          go build -o /tmp/build-portfolio ./cmd/build-portfolio
+          /tmp/build-portfolio "${ARGS[@]}"

@@ -3,7 +3,7 @@
 > **Suite 8:** Wallet PnC EV — Fintech & CPO Wallet + Loyalty Platform  
 > **Maturity Tier:** `Contract-First Ecosystem` · **Sponsor / Scope:** Sponsor: Ecosystem Stakeholders (Fintechs, CPOs, eMSPs)
 
-*14 EV_PNC_* repositories spanning Go 1.27, Java 26 + Spring Boot 4.1.2, ADR-0020 Türkiye K8s, and TR-17 static egress*
+*14 EV_PNC_* repositories spanning Go 1.27, Java 26 + Spring Boot 4.2.0, ADR-0020 Türkiye K8s, and TR-17 static egress*
 
 ## Context & Architectural Intent
 
@@ -11,7 +11,7 @@ Suite 8 delivers the stakeholder-sponsored Fintech & CPO Plug & Charge wallet pl
 
 ## Architecture Highlights
 
-- ADR-0012 rev 0.4 zero-Kotlin runtime: Java 26 + Spring Boot 4.1.2 (payments, loyalty min-heap, GİB invoicing sagas) + Go 1.27 (layered-DAG DP planner & telemetry).
+- ADR-0012 accepted 2026-12-02: Java 26 and Spring Boot 4.2.0 on the X-12 sagas, and Go 1.27 for planner and telemetry.
 - 9-Pillar Sync/Async blueprint: mTLS/FAPI2/DPoP gateway, RFC 8594 Sunset headers, L1 Caffeine + Valkey cache, transactional outbox, and Apicurio BACKWARD_TRANSITIVE Avro.
 - ADR-0020 P1-02 hosting on Türkiye dual-region Managed K8s (tr-istanbul-1 active + tr-ankara-1 standby) with TR-17 static egress allow-list onboarding.
 
@@ -27,8 +27,8 @@ flowchart LR
   APP[Mobile / OCPI / Hubs] --> GW[9-Pillar Gateway + EV_PNC_hub-gateway]
   GW --> OCPI[EV_PNC_ocpi-emsp + EV_PNC_telemetry Go 1.27]
   GW --> PLN[EV_PNC_planner Go 1.27 Layered-DAG DP]
-  OCPI --> K[Strimzi Kafka 4.x KRaft + Apicurio BACKWARD_TRANSITIVE]
-  K --> PAY[EV_PNC_payments Java 26 / Boot 4.1.2]
+  OCPI --> K[Strimzi 1.3.1 / Kafka 4.3.2 KRaft + Apicurio BACKWARD_TRANSITIVE]
+  K --> PAY[EV_PNC_payments Java 26 / Boot 4.2.0]
   K --> LOY[EV_PNC_loyalty Min-Heap]
   K --> INV[EV_PNC_invoicing GİB e-Fatura]
 ```

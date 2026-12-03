@@ -28,7 +28,7 @@
       <div class="sub">Suite 8 · Contract-First Ecosystem · Sponsor: Ecosystem Stakeholders (Fintechs, CPOs, eMSPs)</div>
       <p>Suite 8 delivers the stakeholder-sponsored Fintech &amp; CPO Plug &amp; Charge wallet platform across 13 public repositories (9 core + 4 X-12 Wave 2 commercial repos: EV_PNC_planner, EV_PNC_payments, EV_PNC_loyalty, EV_PNC_invoicing), private EV_PNC_infra, and the adjacent private ElectricCarPayment service origin.</p>
       <h2>Architecture Highlights</h2>
-      <ul><li>ADR-0012 rev 0.4 zero-Kotlin runtime: Java 26 + Spring Boot 4.1.2 (payments, loyalty min-heap, GİB invoicing sagas) + Go 1.27 (layered-DAG DP planner &amp; telemetry).</li><li>9-Pillar Sync/Async blueprint: mTLS/FAPI2/DPoP gateway, RFC 8594 Sunset headers, L1 Caffeine + Valkey cache, transactional outbox, and Apicurio BACKWARD_TRANSITIVE Avro.</li><li>ADR-0020 P1-02 hosting on Türkiye dual-region Managed K8s (tr-istanbul-1 active + tr-ankara-1 standby) with TR-17 static egress allow-list onboarding.</li></ul>
+      <ul><li>ADR-0012 accepted 2026-12-02: Java 26 and Spring Boot 4.2.0 on the X-12 sagas, and Go 1.27 for planner and telemetry.</li><li>9-Pillar Sync/Async blueprint: mTLS/FAPI2/DPoP gateway, RFC 8594 Sunset headers, L1 Caffeine + Valkey cache, transactional outbox, and Apicurio BACKWARD_TRANSITIVE Avro.</li><li>ADR-0020 P1-02 hosting on Türkiye dual-region Managed K8s (tr-istanbul-1 active + tr-ankara-1 standby) with TR-17 static egress allow-list onboarding.</li></ul>
       <h2>Guardrails &amp; Compliance</h2>
       <ul><li>EV_PNC_infra and ElectricCarPayment are verified PRIVATE; zero internal endpoints, CSR secrets, or public IP literals appear in public outputs.</li><li>Strictly independent from Centralized Regulator Consent Authority (Suite 7) per VAL-06 sponsor-boundary enforcement.</li></ul>
       <h2>Architecture Diagram (Mermaid Source)</h2>
@@ -36,8 +36,8 @@
   APP[Mobile / OCPI / Hubs] --&gt; GW[9-Pillar Gateway + EV_PNC_hub-gateway]
   GW --&gt; OCPI[EV_PNC_ocpi-emsp + EV_PNC_telemetry Go 1.27]
   GW --&gt; PLN[EV_PNC_planner Go 1.27 Layered-DAG DP]
-  OCPI --&gt; K[Strimzi Kafka 4.x KRaft + Apicurio BACKWARD_TRANSITIVE]
-  K --&gt; PAY[EV_PNC_payments Java 26 / Boot 4.1.2]
+  OCPI --&gt; K[Strimzi 1.3.1 / Kafka 4.3.2 KRaft + Apicurio BACKWARD_TRANSITIVE]
+  K --&gt; PAY[EV_PNC_payments Java 26 / Boot 4.2.0]
   K --&gt; LOY[EV_PNC_loyalty Min-Heap]
   K --&gt; INV[EV_PNC_invoicing GİB e-Fatura]</pre>
     </div>
