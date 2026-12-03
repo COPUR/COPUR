@@ -37,3 +37,11 @@ Bu backlog, `program-manager` SWOT analizinde tespit edilen zayıf yönleri (**W
 
 ### Sonraki Güvenlik Denetimi (`0security` — Dalga 3 Sonrası Opsiyonel)
 - Kaydedilen [zero-security](file:///Users/alicopur/.gemini/config/plugins/book-skills/skills/zero-security/SKILL.md) skill'i üzerinden diğer repolarda `0 scan . --module deps` / `deps-fix`, MCP endpoint & prompt-injection taramaları ve CI SARIF entegrasyonu.
+
+---
+
+### Dalga 4 — 2026-12 Modernizasyon & Supply-Chain Yönetişimi (`BG-11`)
+- **Stack & Trend Hizalaması:** Java 26 + Spring Boot 4.1.2 (virtual threads, Spring Modulith outbox, Jackson 3 `tools.jackson`), Go 1.27, Node.js 24 LTS, Kafka 4.3.2 KRaft + Strimzi 1.3.1, Redis 8.4.0 Streams + OTel W3C `traceparent`, FAPI2/DPoP.
+- **`ADR-0024` (Accepted — Seçenek A Go 1.27 Portu, Son Tarih `2027-01-01`):** `COPUR/COPUR` SSOT derleyicisi (`scripts/build-portfolio.py`, `portfolio_compiler/*`, `tests/*`, `VAL-01..VAL-09`) ve `daily-ev-news-serverless-go` Go 1.27'ye port edilecek; en fazla 30 günlük süreli istisna geçerlidir, kalıcı istisna yoktur.
+- **`ADR-0025` (Accepted — Supply-Chain & HIGH CVE SLA):** 40-karakter SHA Action pinleme, ön-itme `cvedetector` (`CRITICAL`/`KEV` her zaman fail-closed, `0/34` ihlal), HIGH CVE SLA katmanları (`P1 <= 14g` önce internete açık servisler, `P2 <= 30g`, `P3 <= 60g`) ve HITL onay yönetişimi.
+- **Kabul Kriteri:** `python3 scripts/build-portfolio.py --build --verify-github --strict-verification --strict-hygiene`, `unittest` ve `./scripts/publish-portfolio.sh --dry-run` çıkış kodu `0` verir; `COPUR.github.io` vitrini Draft PR ile senkronlanır. (`BG-12`: Go 1.27 SSOT derleyici portu `<= 2027-01-01`).

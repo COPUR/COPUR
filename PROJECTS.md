@@ -17,7 +17,7 @@ Canonical breakdown of `COPUR`'s **4 Executive Domains and 10 Product Suites**, 
 - **Enterprise Capabilities:**
   - **The Deterministic Sandwich (Agent = Model + Harness):** LLMs produce only schema/Zod-validated JSON; deterministic Spring Boot or Node.js/TypeScript harnesses execute every side effect.
   - **Zero-Trust Agentic Gateway & FAPI2 Standards:** DPoP-authenticated agent gateway, FAPI2 security controls, streaming DLP via Security SLMs, W3C Trace Context, and public AI governance/protocol baselines (ADK, MCP, A2A).
-  - **Portfolio Governance & Supply-Chain Hygiene (47/47 Repos):** 47/47 governed COPUR/* repositories standardized with delete_branch_on_merge, allow_squash_merge, Dependabot vulnerability alerts & automated security fixes, and artifact guardrails.
+  - **Portfolio Governance & Automated Supply-Chain Gates (34/34):** Live automated audit across 34 tracked repos: 34/34 pass CRITICAL/KEV container CVE gates (0 CRIT/0 KEV), 22/24 Zero-Python gate compliance, 33/34 artifact hygiene, and 163 done / 89 open backlog items.
 - **Tech Stack:** Java 26 / Spring Boot, TypeScript, TOGAF ADM / BDAT, FAPI2 / DPoP, MCP / A2A / ADK, Architecture-as-Code
 - **Applied Standards:** Deterministic Sandwich, Contract-First Governance, Zero-Trust & Residency
 - **Canonical Public Repositories:** [`ai-governance-framework`](https://github.com/COPUR/ai-governance-framework) · [`architecture-as-code`](https://github.com/COPUR/architecture-as-code) · [`common-cloud-controls`](https://github.com/COPUR/common-cloud-controls) · [`ai-agent-protocols`](https://github.com/COPUR/ai-agent-protocols)
@@ -149,7 +149,7 @@ Canonical breakdown of `COPUR`'s **4 Executive Domains and 10 Product Suites**, 
 - **Value Proposition:** Stakeholder-sponsored Plug & Charge wallet & commerce platform (14 repos) uniting OCPI eMSP, hub gateway, telemetry, Go 1.27 layered-DAG DP route planner, and Java 26 + Boot 4.1.2 payments, loyalty, and GİB e-Fatura invoicing sagas under 9-Pillar Sync/Async governance.
 - **Enterprise Capabilities:**
   - **Hub Contracts, OCPI eMSP & 9-Pillar Sync/Async:** Decouples EV_PNC_hub-contracts and EV_PNC_ocpi-model from hub-gateway and ocpi-emsp, aligned to 9-Pillar blueprint, RFC 8594 Sunset, and Apicurio BACKWARD_TRANSITIVE.
-  - **Wave 2 Commercial Services (ADR-0012 rev 0.4, X-12):** Adds Go 1.27 layered-DAG DP planner (EV_PNC_planner) plus Java 26 + Spring Boot 4.1.2 zero-Kotlin sagas for payments, min-heap loyalty, and GİB invoicing.
+  - **Wave 2 Commercial Services (ADR-0012 rev 0.5, X-12):** Adds Go 1.27 layered-DAG DP planner (EV_PNC_planner) plus Java 26 + Spring Boot 4.1.2 zero-Kotlin sagas for payments, min-heap loyalty, and GİB invoicing.
   - **ADR-0020 Dual-Region Hosting, TR-17 Egress & Simulator:** Türkiye dual-region K8s (tr-istanbul-1 + tr-ankara-1), Strimzi Kafka 4.x KRaft, TR-17 static egress onboarding (EV_PNC_infra PRIVATE), and end-to-end simulator.
 - **Tech Stack:** Java 26 / Boot 4.1.2, Go 1.27, OCPI 2.3 / Hub Gateway, Kafka 4.x KRaft, RFC 8594 / OTel, ADR-0020 K8s, Terraform / Helm
 - **Applied Standards:** Contract-First Governance, Zero-Trust & Residency
@@ -182,7 +182,7 @@ Canonical breakdown of `COPUR`'s **4 Executive Domains and 10 Product Suites**, 
 
 ## Domain 4: Serverless Content & Operational Intelligence
 
-> ADR-governed multi-tenant Go/AWS Serverless platform, local-first Node.js 20+ agents, and an independently deployable Prisma/Docker dashboard microservice.
+> ADR-governed multi-tenant Go/AWS Serverless platform, local-first Node.js 24 LTS agents, and an independently deployable Prisma/Docker dashboard microservice.
 > **Boundary Rule:** Separated from D3_EV_MOBILITY to keep clean domain boundaries between automotive R&D and multi-tenant serverless SaaS.
 
 ### Suite 10: Multi-Tenant Serverless News & Observability Platform
@@ -190,11 +190,11 @@ Canonical breakdown of `COPUR`'s **4 Executive Domains and 10 Product Suites**, 
 - **Sponsor / Governance Scope:** Multi-Tenant Serverless SaaS Platform
 - **Target Market:** Digital Publishing Platforms, Event-Driven SaaS Engineering Teams
 - **Business Problem Solved:** Guarantees multi-tenant isolation and idempotent workflow execution across serverless content pipelines while keeping the dashboard microservice independently deployable.
-- **Value Proposition:** ADR-governed Go/AWS Serverless multi-tenant news workflow engine with idempotent replay guards, paired with Node.js 20+ local-first agents and a public standalone Prisma/Docker dashboard microservice.
+- **Value Proposition:** ADR-governed Go/AWS Serverless multi-tenant news workflow engine with idempotent replay guards, paired with Node.js 24 LTS local-first agents and a public standalone Prisma/Docker dashboard microservice.
 - **Enterprise Capabilities:**
   - **ADR-Governed Idempotent Serverless Workflows:** Enforces tenant scope checks and idempotency-key replay validation in Go/AWS Serverless handlers.
   - **Decoupled Dashboard Microservice:** Exposes dashboard-service (Node.js, Prisma, Docker) as a public standalone repository decoupled from private ingestion agents.
-- **Tech Stack:** Go, AWS Serverless, Node.js 20+, TypeScript, Prisma, Docker
+- **Tech Stack:** Go 1.27, AWS Serverless, Node.js 24 LTS, TypeScript, Prisma, Docker
 - **Applied Standards:** Deterministic Sandwich, Contract-First Governance, Zero-Trust & Residency
 - **Canonical Public Repositories:** [`dashboard-service`](https://github.com/COPUR/dashboard-service)
 - **Private Enterprise Components:** `daily-ev-news-serverless-go` *(Private)*, `daily-ev-news-agent` *(Private)*, `daily-news-agent` *(Private)*
@@ -208,7 +208,7 @@ Canonical breakdown of `COPUR`'s **4 Executive Domains and 10 Product Suites**, 
 
 | Order | Pillar | Implementation Standard |
 |---|---|---|
-| 1 | **Deterministic Sandwich** | Agent = Model + Harness — LLMs produce schema-validated JSON only; deterministic Java 26 / Spring Boot 4 & TypeScript / Go harnesses execute all side effects |
-| 2 | **Contract-First Governance** | Single-source OpenAPI, AsyncAPI, JSON Schema & Apicurio BACKWARD_TRANSITIVE Avro registries with RFC 8594 Sunset headers and consumer-driven contract tests |
-| 3 | **Zero-Trust & Residency** | Per-provider FAPI2/DPoP/PKCE+JARM/JWE scoping, restricted K8s Pod Security, KVKK Türkiye dual-region residency, WORM receipts, and standardized repo hygiene |
-| 4 | **Air-Gapped / On-Prem AI** | Local SLM/LLM inference and policy gating (GLiFormer, local Qwen, pgvector semantic caching) with zero external egress |
+| 1 | **Deterministic Sandwich** | Agent = Model + Harness — LLMs emit schema/Zod-validated JSON only; deterministic Java 26 / Spring Boot 4.1.2 (virtual threads, Spring Modulith outbox, Jackson 3 tools.jackson), Go 1.27 & TypeScript harnesses execute side effects with HITL governance |
+| 2 | **Contract-First Governance** | Single-source OpenAPI, AsyncAPI, JSON Schema & Apicurio BACKWARD_TRANSITIVE Avro contracts over Kafka 4.3.2 KRaft (Strimzi 1.3.1), Redis 8.4.0 Streams, RFC 8594 Sunset filters, OTel W3C traceparent continuity & consumer-driven conformance tests |
+| 3 | **Zero-Trust & Residency** | Per-provider FAPI2/DPoP/PKCE+JARM/JWE scoping, restricted K8s Pod Security, KVKK Türkiye dual-region residency, WORM receipts, full 40-char SHA Action pinning, pre-push cvedetector KEV/CRITICAL gates, SBOM/policy-as-code & artifact hygiene |
+| 4 | **Air-Gapped / On-Prem AI** | Local SLM/LLM inference and policy gating (GLiFormer, local Qwen, pgvector semantic caching) inside air-gapped virtual-thread & deterministic evaluation harnesses with zero external egress |
