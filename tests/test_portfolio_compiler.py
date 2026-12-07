@@ -77,7 +77,7 @@ class PortfolioCompilerTests(unittest.TestCase):
             self.catalog,
             {
                 "docs/index.html": (
-                    '<a href="https://github.com/COPUR/MasruFi_Framework">bad</a>\n'
+                    '<a href="https://github.com/COPUR/EA-Agentive-Platform-v3">bad</a>\n'
                     '<script>el.innerHTML = x;</script>'
                 )
             },
@@ -117,6 +117,23 @@ class PortfolioCompilerTests(unittest.TestCase):
         self.assertIn("briefs/suite-10-serverless-c4.html", html_out)
         self.assertIn("Enterprise Engineering Standards", html_out)
         self.assertIn('property="og:url" content="https://copur.github.io/"', html_out)
+        self.assertIn("Featured work", html_out)
+        self.assertIn("Contributions / forks I study", html_out)
+        self.assertIn("AGAP-Agentic-Architecture-Platform", html_out)
+        self.assertNotIn("(Private)", html_out)
+
+        readme = artifacts["README.md"]
+        self.assertIn("## Featured work", readme)
+        self.assertIn("## Contributions / forks I study", readme)
+        self.assertIn("AGAP-Agentic-Architecture-Platform", readme)
+        self.assertIn("revision 2026-12-07.1", readme)
+        self.assertNotIn("Full-scale private repository", readme)
+        for line in readme.splitlines():
+            if line.startswith("- **Public Repositories:**") or line.startswith("- **Canonical Public Repositories:**"):
+                self.assertNotIn("ai-governance-framework", line)
+                self.assertNotIn("`jeff`", line)
+                self.assertNotIn("camunda8-banking-poc", line)
+                self.assertNotIn("tesla-can-mod", line)
 
         resolver = SurfaceLinkResolver(self.catalog)
         suite10_brief_proof = next(
@@ -153,7 +170,7 @@ class PortfolioCompilerTests(unittest.TestCase):
         self.assertTrue(res_ok.ok)
 
         bad_map = dict(vis_map)
-        bad_map["MasruFi_Framework"] = "PUBLIC"
+        bad_map["EA-Agentive-Platform-v3"] = "PUBLIC"
         res_bad = GitHubVisibilityVerifier(FakeVisibilityGateway(bad_map)).verify(
             self.catalog, strict_verification=True
         )

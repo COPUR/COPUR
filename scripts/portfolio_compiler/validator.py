@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Mapping, Sequence, Set, Tuple
 from .domain import (
     ALLOWED_DOMAINS,
     ALLOWED_ENTRY_KINDS,
+    ALLOWED_CONTRIBUTION_KINDS,
     ALLOWED_EVIDENCE_TYPES,
     ALLOWED_MATURITY_TIERS,
     ALLOWED_SPONSOR_TYPES,
@@ -19,6 +20,7 @@ from .domain import (
     BriefEntry,
     Catalog,
     CatalogMetadata,
+    FeaturedShowcaseItem,
     DomainEntry,
     EngineeringStandard,
     EnterpriseControl,
@@ -97,11 +99,24 @@ class CatalogLoader:
                 discussions_url=str(owner_raw["discussionsUrl"]),
                 catalog_url=str(owner_raw["catalogUrl"]),
             )
+            featured = tuple(
+                FeaturedShowcaseItem(
+                    repo_id=str(item["repoId"]),
+                    category=str(item["category"]),
+                    category_order=int(item["categoryOrder"]),
+                    value_proposition=str(item["valueProposition"]),
+                    tech_stack=str(item["techStack"]),
+                    pin=bool(item["pin"]),
+                    project_title=str(item["projectTitle"]),
+                )
+                for item in meta_raw.get("featuredShowcase", [])
+            )
             metadata = CatalogMetadata(
                 schema_version=str(meta_raw["schemaVersion"]),
                 catalog_revision=str(meta_raw["catalogRevision"]),
                 last_verified_at=str(meta_raw["lastVerifiedAt"]),
                 owner=owner,
+                featured_showcase=featured,
             )
             standards = tuple(
                 EngineeringStandard(
@@ -167,6 +182,8 @@ class CatalogLoader:
                     summary=str(item["summary"]),
                     verification_note=item.get("verificationNote"),
                     display_order=int(item["displayOrder"]),
+                    contribution_kind=str(item.get("contributionKind") or "ORIGINAL"),
+                    upstream_repo=item.get("upstreamRepo"),
                 )
                 for item in raw["repositories"]
             )
@@ -303,6 +320,15 @@ class InvariantValidator:
 
             if repo.entry_kind not in ALLOWED_ENTRY_KINDS:
                 errors.append(f"VAL-01: Invalid entryKind {repo.entry_kind!r} on {repo.repo_id}")
+            if repo.contribution_kind not in ALLOWED_CONTRIBUTION_KINDS:
+                errors.append(f"VAL-01: Invalid contributionKind {repo.contribution_kind!r} on {repo.repo_id}")
+            if repo.contribution_kind == "STUDY_FORK":
+                if repo.visibility != "PUBLIC" or not repo.github_repo_name:
+                    errors.append(f"VAL-04: STUDY_FORK {repo.repo_id} must be a PUBLIC GitHub repository")
+                if not repo.upstream_repo:
+                    errors.append(f"VAL-04: STUDY_FORK {repo.repo_id} must declare upstreamRepo")
+                if repo.referenced_by_suites:
+                    errors.append(f"VAL-04: STUDY_FORK {repo.repo_id} cannot be cross-referenced as a product module")
             if repo.visibility not in ALLOWED_VISIBILITIES:
                 errors.append(f"VAL-01: Invalid visibility {repo.visibility!r} on {repo.repo_id}")
             if repo.maturity_tier not in ALLOWED_MATURITY_TIERS:
@@ -340,6 +366,28 @@ class InvariantValidator:
         for sid, count in canonical_counts.items():
             if count < 1:
                 errors.append(f"VAL-04: Suite {sid} must own at least 1 canonical repository entry")
+
+        featured = catalog.metadata.featured_showcase
+        if len(featured) != 12:
+            errors.append(f"VAL-09: featuredShowcase must contain exactly 12 entries, got {len(featured)}")
+        featured_ids = [item.repo_id for item in featured]
+        if len(set(featured_ids)) != len(featured_ids):
+            errors.append("VAL-09: featuredShowcase repoId values must be unique")
+        repo_by_id = {r.repo_id: r for r in catalog.repositories}
+        pin_count = 0
+        for item in featured:
+            target = repo_by_id.get(item.repo_id)
+            if target is None:
+                errors.append(f"VAL-09: featuredShowcase references unknown repoId {item.repo_id!r}")
+                continue
+            if target.visibility != "PUBLIC":
+                errors.append(f"VAL-09: featuredShowcase repo {item.repo_id} must be PUBLIC")
+            if target.contribution_kind == "STUDY_FORK":
+                errors.append(f"VAL-09: featuredShowcase cannot include STUDY_FORK {item.repo_id}")
+            if item.pin:
+                pin_count += 1
+        if pin_count != 6:
+            errors.append(f"VAL-09: featuredShowcase must mark exactly 6 pins, got {pin_count}")
 
         # VAL-05 & VAL-06: Suite 7 vs Suite 8 sponsor boundary and verified repo prefixes
         s7 = suite_by_id.get("suite-07-consent-ev-pnc")

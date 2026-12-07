@@ -89,22 +89,33 @@ class ProjectionViewModelBuilder:
         suite_num_by_id = {s.suite_id: s.suite_number for s in catalog.suites}
         ordered_suites = sorted(catalog.suites, key=lambda s: s.suite_number)
 
+        def is_product(repo: RepositoryEntry) -> bool:
+            return repo.contribution_kind != "STUDY_FORK"
+
         result: List[SuiteBuckets] = []
         for suite in ordered_suites:
             canon_pub = sorted(
-                (r for r in catalog.repositories if r.canonical_suite_id == suite.suite_id and r.visibility == "PUBLIC"),
+                (
+                    r
+                    for r in catalog.repositories
+                    if r.canonical_suite_id == suite.suite_id and r.visibility == "PUBLIC" and is_product(r)
+                ),
                 key=lambda r: (r.display_order, r.repo_id),
             )
             xref_pub = sorted(
                 (
                     (r, suite_num_by_id[r.canonical_suite_id])
                     for r in catalog.repositories
-                    if suite.suite_id in r.referenced_by_suites and r.visibility == "PUBLIC"
+                    if suite.suite_id in r.referenced_by_suites and r.visibility == "PUBLIC" and is_product(r)
                 ),
                 key=lambda item: item[0].repo_id,
             )
             canon_priv = sorted(
-                (r for r in catalog.repositories if r.canonical_suite_id == suite.suite_id and r.visibility == "PRIVATE"),
+                (
+                    r
+                    for r in catalog.repositories
+                    if r.canonical_suite_id == suite.suite_id and r.visibility == "PRIVATE" and is_product(r)
+                ),
                 key=lambda r: (r.display_order, r.repo_id),
             )
             design_pend = sorted(
@@ -113,6 +124,7 @@ class ProjectionViewModelBuilder:
                     for r in catalog.repositories
                     if r.canonical_suite_id == suite.suite_id
                     and r.visibility in ("IN_DESIGN", "PENDING_REPO_VERIFICATION")
+                    and is_product(r)
                 ),
                 key=lambda r: (r.display_order, r.repo_id),
             )
@@ -142,6 +154,78 @@ def _public_md_links(items: Tuple[RepositoryEntry, ...], resolver: SurfaceLinkRe
     return " · ".join(f"[`{r.display_name}`]({resolver.repo_url(r)})" for r in items)
 
 
+
+def _featured_groups(catalog: Catalog):
+    items = list(catalog.metadata.featured_showcase)
+    repo_by_id = {r.repo_id: r for r in catalog.repositories}
+    groups = []
+    seen = set()
+    ordered = sorted(items, key=lambda item: (item.category_order, items.index(item)))
+    for item in ordered:
+        if item.category not in seen:
+            seen.add(item.category)
+            groups.append((item.category, []))
+        groups[-1][1].append((item, repo_by_id[item.repo_id]))
+    return groups
+
+
+def _study_forks(catalog: Catalog) -> Tuple[RepositoryEntry, ...]:
+    return tuple(
+        sorted(
+            (r for r in catalog.repositories if r.contribution_kind == "STUDY_FORK"),
+            key=lambda r: (r.canonical_suite_id, r.display_order, r.repo_id),
+        )
+    )
+
+
+def render_featured_markdown(catalog: Catalog, resolver: SurfaceLinkResolver) -> List[str]:
+    lines: List[str] = [
+        "## Featured work",
+        "",
+        "Twelve original public repositories, grouped by domain. The six marked **Pin** are the recommended GitHub pin set (GitHub allows six pins).",
+        "",
+    ]
+    for category, rows in _featured_groups(catalog):
+        lines.append(f"### {category}")
+        lines.append("")
+        lines.append("| Project | What it is | Stack | Link |")
+        lines.append("|---|---|---|---|")
+        for item, repo in rows:
+            pin = " **Pin**" if item.pin else ""
+            title = f"**{item.project_title}**{pin}"
+            href = resolver.repo_url(repo)
+            lines.append(
+                f"| {title} | {item.value_proposition} | {item.tech_stack} | [`{repo.github_repo_name}`]({href}) |"
+            )
+        lines.append("")
+    lines.append(
+        "Related public modules in the same programmes, including recently opened consent infrastructure and core-banking services, are listed in the [full catalog](./PROJECTS.md)."
+    )
+    lines.append("")
+    return lines
+
+
+def render_contributions_markdown(catalog: Catalog, resolver: SurfaceLinkResolver) -> List[str]:
+    forks = _study_forks(catalog)
+    if not forks:
+        return []
+    lines: List[str] = [
+        "## Contributions / forks I study",
+        "",
+        "These are public forks of other authors' or foundations' repositories. I keep them for study and reference. They are **not** COPUR product suites.",
+        "",
+    ]
+    for repo in forks:
+        href = resolver.repo_url(repo)
+        upstream = repo.upstream_repo or "upstream"
+        upstream_url = f"https://github.com/{upstream}"
+        lines.append(
+            f"- [`{repo.github_repo_name}`]({href}) — fork of [{upstream}]({upstream_url}). {repo.summary}"
+        )
+    lines.append("")
+    return lines
+
+
 def render_readme(catalog: Catalog) -> str:
     vm_builder = ProjectionViewModelBuilder()
     resolver = SurfaceLinkResolver(catalog)
@@ -157,11 +241,10 @@ def render_readme(catalog: Catalog) -> str:
         f"**{owner.role_title}**",
         "",
         (
-            "Building **enterprise-grade software products and platforms** across "
-            "**Agentic AI-Driven Enterprise Architecture**, **Agentic Open Finance (BaaS)**, "
-            "**Regulated Core Banking & Process Orchestration**, **EV Roaming & Mobility**, and "
-            "**Multi-Tenant Serverless Intelligence**. Every suite is governed by a Single Source of Truth (SSOT), "
-            "deterministic harnesses, contract-first interfaces, and zero-trust security boundaries."
+            "I design and build governed enterprise platforms across agentic architecture, "
+            "Open Finance (BaaS), regulated lending, and EV roaming. Work is contract-first, "
+            "harness-deterministic (agents emit schema-validated JSON; Java, TypeScript, or Go "
+            "executes side effects), and bounded by zero-trust and data-residency controls."
         ),
         "",
         (
@@ -171,11 +254,23 @@ def render_readme(catalog: Catalog) -> str:
             f"- **Discussions & Contact:** [GitHub Discussions]({owner.discussions_url})"
         ),
         "",
+        (
+            "> Some public repositories are brownfield reference baselines. "
+            "They document real architecture and contracts; they are not always drop-in runnable in a fresh environment."
+        ),
+        "",
         "---",
         "",
-        "## Enterprise Product Suites (4 Executive Domains · 10 Canonical Suites)",
-        "",
     ]
+    lines.extend(render_featured_markdown(catalog, resolver))
+    lines.extend(
+        [
+            "---",
+            "",
+            "## Enterprise Product Suites (4 Executive Domains · 10 Canonical Suites)",
+            "",
+        ]
+    )
 
     for dom in sorted(catalog.domains, key=lambda d: d.domain_number):
         lines.append(f"### {dom.domain_number}. {dom.title}")
@@ -211,8 +306,13 @@ def render_readme(catalog: Catalog) -> str:
         lines.append("---")
         lines.append("")
 
+    lines.extend(render_contributions_markdown(catalog, resolver))
+    if lines and lines[-1] != "":
+        lines.append("")
     lines.extend(
         [
+            "---",
+            "",
             "## Enterprise Engineering Standards Across All Products",
             "",
             "| Pillar | Implementation Standard |",
@@ -228,7 +328,8 @@ def render_readme(catalog: Catalog) -> str:
             "---",
             "",
             (
-                f"Generated deterministically from [`catalog/portfolio-catalog.json`](./catalog/portfolio-catalog.json). "
+                f"Generated deterministically from [`catalog/portfolio-catalog.json`](./catalog/portfolio-catalog.json) "
+                f"(revision {catalog.metadata.catalog_revision}). "
                 f"See [PROJECTS.md](./PROJECTS.md) or visit [{owner.portfolio_url}]({owner.portfolio_url})."
             ),
             "",
@@ -255,6 +356,8 @@ def render_projects_md(catalog: Catalog) -> str:
         "---",
         "",
     ]
+    lines.extend(render_featured_markdown(catalog, resolver))
+    lines.extend(["---", ""])
 
     current_domain = None
     for svm in suite_vms:
@@ -300,6 +403,7 @@ def render_projects_md(catalog: Catalog) -> str:
             lines.append(f"  - [{p.evidence_label} — {p.title}]({p.href}): {p.summary}")
         lines.append("")
 
+    lines.extend(render_contributions_markdown(catalog, resolver))
     lines.extend(
         [
             "---",
@@ -462,6 +566,50 @@ def render_html_showcase(catalog: Catalog) -> str:
         "Agentic Open Finance (BaaS), Core Banking & Camunda BPO, EV Plug & Charge Roaming, and Serverless SaaS."
     )
     title_full = f"{owner.name} (@{owner.github_handle}) — Enterprise Product Suites"
+
+    featured_blocks: List[str] = []
+    for category, rows in _featured_groups(catalog):
+        row_parts = []
+        for item, repo in rows:
+            pin_html = '<span class="pin-flag">Pin</span>' if item.pin else ""
+            row_parts.append(
+                "<tr>"
+                f"<td><strong>{_esc(item.project_title)}</strong>{pin_html}</td>"
+                f"<td>{_esc(item.value_proposition)}</td>"
+                f"<td>{_esc(item.tech_stack)}</td>"
+                f'<td><a href="{_esc(resolver.repo_url(repo))}" target="_blank" rel="noopener noreferrer">'
+                f"{_esc(repo.github_repo_name or repo.display_name)}</a></td>"
+                "</tr>"
+            )
+        featured_blocks.append(
+            f'<div class="featured-group"><h3>{_esc(category)}</h3>'
+            "<table><thead><tr><th>Project</th><th>What it is</th><th>Stack</th><th>Link</th></tr></thead>"
+            f"<tbody>{''.join(row_parts)}</tbody></table></div>"
+        )
+    featured_html = "".join(featured_blocks)
+
+    fork_items = _study_forks(catalog)
+    fork_lis = []
+    for repo in fork_items:
+        up = repo.upstream_repo or "upstream"
+        fork_lis.append(
+            "<li>"
+            f'<a href="{_esc(resolver.repo_url(repo))}" target="_blank" rel="noopener noreferrer">{_esc(repo.github_repo_name or repo.display_name)}</a>'
+            " — fork of "
+            f'<a href="{_esc("https://github.com/" + up)}" target="_blank" rel="noopener noreferrer">{_esc(up)}</a>'
+            f". {_esc(repo.summary)}"
+            "</li>"
+        )
+    if fork_items:
+        forks_section = (
+            '    <section id="contributions" class="forks-section">\n'
+            "      <h2>Contributions / forks I study</h2>\n"
+            '      <p class="forks-lead">These are public forks of other authors&#39; or foundations&#39; repositories, kept for study and reference. They are not COPUR product suites.</p>\n'
+            f'      <ul class="forks-list">{"".join(fork_lis)}</ul>\n'
+            "    </section>\n"
+        )
+    else:
+        forks_section = ""
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -716,6 +864,26 @@ def render_html_showcase(catalog: Catalog) -> str:
     }}
     th {{ background: var(--surface-alt); color: #fff; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }}
     td code {{ color: var(--accent); font-size: 0.8rem; }}
+    .featured-section, .forks-section {{ margin: 0 0 2rem; }}
+    .featured-lead, .forks-lead {{ color: var(--muted); margin: 0 0 1rem; max-width: 860px; }}
+    .featured-group {{ margin-bottom: 1.25rem; }}
+    .featured-group h3 {{ font-size: 1.05rem; margin: 0 0 0.6rem; color: #fff; }}
+    .pin-flag {{
+      display: inline-block;
+      margin-left: 0.35rem;
+      font-size: 0.7rem;
+      color: var(--amber);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      background: var(--amber-soft);
+      padding: 0.05rem 0.4rem;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }}
+    .forks-list {{ list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }}
+    .forks-list a {{ color: var(--accent); text-decoration: none; }}
+    .forks-list a:hover {{ text-decoration: underline; }}
     footer {{
       margin-top: 2.5rem;
       padding-top: 1.25rem;
@@ -743,6 +911,12 @@ def render_html_showcase(catalog: Catalog) -> str:
       </div>
     </header>
 
+    <section id="featured-work" class="featured-section">
+      <h2>Featured work</h2>
+      <p class="featured-lead">Twelve original public repositories, grouped by domain. The six marked Pin are the recommended GitHub pin set (GitHub allows six pins).</p>
+      {featured_html}
+    </section>
+
     <section class="controls" aria-label="Filter product suites">
       <div class="filter-bar">
         {"".join(filter_buttons)}
@@ -764,6 +938,7 @@ def render_html_showcase(catalog: Catalog) -> str:
     </div>
     <div id="empty-state" hidden>No product suites match the selected domain, maturity tier, or search filter.</div>
 
+{forks_section}
     <section id="standards-matrix" class="standards-section">
       <h2>Enterprise Engineering Standards Across All Products</h2>
       <table>

@@ -251,6 +251,26 @@
     }
     th { background: var(--surface-alt); color: #fff; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }
     td code { color: var(--accent); font-size: 0.8rem; }
+    .featured-section, .forks-section { margin: 0 0 2rem; }
+    .featured-lead, .forks-lead { color: var(--muted); margin: 0 0 1rem; max-width: 860px; }
+    .featured-group { margin-bottom: 1.25rem; }
+    .featured-group h3 { font-size: 1.05rem; margin: 0 0 0.6rem; color: #fff; }
+    .pin-flag {
+      display: inline-block;
+      margin-left: 0.35rem;
+      font-size: 0.7rem;
+      color: var(--amber);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      background: var(--amber-soft);
+      padding: 0.05rem 0.4rem;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .forks-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+    .forks-list a { color: var(--accent); text-decoration: none; }
+    .forks-list a:hover { text-decoration: underline; }
     footer {
       margin-top: 2.5rem;
       padding-top: 1.25rem;
@@ -278,6 +298,12 @@
       </div>
     </header>
 
+    <section id="featured-work" class="featured-section">
+      <h2>Featured work</h2>
+      <p class="featured-lead">Twelve original public repositories, grouped by domain. The six marked Pin are the recommended GitHub pin set (GitHub allows six pins).</p>
+      <div class="featured-group"><h3>Enterprise architecture &amp; agentic platforms</h3><table><thead><tr><th>Project</th><th>What it is</th><th>Stack</th><th>Link</th></tr></thead><tbody><tr><td><strong>AGAP — Agentic Architecture Platform</strong><span class="pin-flag">Pin</span></td><td>TOGAF-to-DORA lifecycle: architecture decisions become a reversible product backlog with human-approved promotion, OpenTelemetry, and DORA evidence. Draft MVP — architecture pack; runnable PoC is next.</td><td>TOGAF ADM, Temporal, Kafka, C4, ADRs</td><td><a href="https://github.com/COPUR/AGAP-Agentic-Architecture-Platform" target="_blank" rel="noopener noreferrer">AGAP-Agentic-Architecture-Platform</a></td></tr></tbody></table></div><div class="featured-group"><h3>API &amp; Open Finance</h3><table><thead><tr><th>Project</th><th>What it is</th><th>Stack</th><th>Link</th></tr></thead><tbody><tr><td><strong>OPF V4 — Agentive Open Finance (BaaS)</strong><span class="pin-flag">Pin</span></td><td>Agentive translation layer between Open Finance channels and core-banking constraints: Temporal agents, model cascades, FAPI2, RFC 8594 Sunset, and OTel.</td><td>Java 26, Temporal, FAPI2, pgvector, OTel</td><td><a href="https://github.com/COPUR/OPF_Agentive_Platform_V4" target="_blank" rel="noopener noreferrer">OPF_Agentive_Platform_V4</a></td></tr><tr><td><strong>OPF V2 — Public reference baseline</strong></td><td>Earlier public reference for the same Open Finance agentive platform (C4 context and contracts).</td><td>Java, Temporal, Open Finance APIs</td><td><a href="https://github.com/COPUR/OPF-Agentive-Platform" target="_blank" rel="noopener noreferrer">OPF-Agentive-Platform</a></td></tr><tr><td><strong>OpenAPI catalog</strong></td><td>Single-source OpenAPI governance catalog for the FinTechBankX platform.</td><td>OpenAPI, contract governance</td><td><a href="https://github.com/COPUR/fintechbankx-governance-api-contracts-openapi-catalog" target="_blank" rel="noopener noreferrer">fintechbankx-governance-api-contracts-openapi-catalog</a></td></tr></tbody></table></div><div class="featured-group"><h3>Banking &amp; lending</h3><table><thead><tr><th>Project</th><th>What it is</th><th>Stack</th><th>Link</th></tr></thead><tbody><tr><td><strong>Enterprise Loan Management</strong><span class="pin-flag">Pin</span></td><td>Loan lifecycle platform with hexagonal / DDD bounded contexts, FAPI cache design, and 12-factor delivery.</td><td>Java 26, Spring Boot 4, PostgreSQL, Kafka, Kubernetes</td><td><a href="https://github.com/COPUR/enterprise-loan-management-system" target="_blank" rel="noopener noreferrer">enterprise-loan-management-system</a></td></tr><tr><td><strong>MasruFi Framework</strong><span class="pin-flag">Pin</span></td><td>Sharia-compliant financing models (Istisna, Ijarah, Qard Hassan) with hexagonal architecture and regulatory controls.</td><td>Java, DDD, hexagonal architecture</td><td><a href="https://github.com/COPUR/MasruFi_Framework" target="_blank" rel="noopener noreferrer">MasruFi_Framework</a></td></tr><tr><td><strong>Loan lifecycle core</strong></td><td>Contract-governed loan lifecycle service in the FinTechBankX lending bounded context.</td><td>Java, DDD/EDA</td><td><a href="https://github.com/COPUR/fintechbankx-lendingpayments-loan-lifecycle-core" target="_blank" rel="noopener noreferrer">fintechbankx-lendingpayments-loan-lifecycle-core</a></td></tr><tr><td><strong>Instant payment orchestrator</strong></td><td>Camunda 8 on Kubernetes for instant payment exceptions: PII-free workflow state, idempotent ledger capture, per-provider OIDC.</td><td>Java, Camunda 8, Keycloak, Kubernetes</td><td><a href="https://github.com/COPUR/demo-camunda-k8s" target="_blank" rel="noopener noreferrer">demo-camunda-k8s</a></td></tr></tbody></table></div><div class="featured-group"><h3>EV charging, consent &amp; roaming</h3><table><thead><tr><th>Project</th><th>What it is</th><th>Stack</th><th>Link</th></tr></thead><tbody><tr><td><strong>PnC Consent contracts</strong><span class="pin-flag">Pin</span></td><td>Single source of truth for a regulator-sponsored Plug &amp; Charge consent authority (OpenAPI, AsyncAPI, Avro).</td><td>OpenAPI, AsyncAPI, Avro, Java</td><td><a href="https://github.com/COPUR/EV_PnC_Consent_contracts" target="_blank" rel="noopener noreferrer">EV_PnC_Consent_contracts</a></td></tr><tr><td><strong>PnC Consent testkit</strong></td><td>Conformance and end-to-end tests for the consent authority (RC-* suite).</td><td>Java, Testcontainers, k6</td><td><a href="https://github.com/COPUR/EV_PnC_Consent_testkit" target="_blank" rel="noopener noreferrer">EV_PnC_Consent_testkit</a></td></tr><tr><td><strong>Wallet PnC simulator</strong><span class="pin-flag">Pin</span></td><td>End-to-end harness: OCPI CPO, ISO 15118 EV/charger, hub mocks, failure injection, corridor trip replays.</td><td>Go, OCPI, ISO 15118, containers</td><td><a href="https://github.com/COPUR/EV_PNC_simulator" target="_blank" rel="noopener noreferrer">EV_PNC_simulator</a></td></tr><tr><td><strong>Roaming hub gateway</strong></td><td>Roaming hub adapters behind canonical ports (Hubject OICP/OPCP, GIREVE OCPI).</td><td>Java, OCPI, OICP</td><td><a href="https://github.com/COPUR/EV_PNC_hub-gateway" target="_blank" rel="noopener noreferrer">EV_PNC_hub-gateway</a></td></tr></tbody></table></div>
+    </section>
+
     <section class="controls" aria-label="Filter product suites">
       <div class="filter-bar">
         <button type="button" class="filter-btn is-active" data-domain-filter="ALL" aria-pressed="true">All (10)</button><button type="button" class="filter-btn" data-domain-filter="D1_AGENTIC_AI" aria-pressed="false">Agentic AI &amp; Governance (2)</button><button type="button" class="filter-btn" data-domain-filter="D2_OPEN_FINANCE_CORE" aria-pressed="false">Open Finance &amp; Core Banking (4)</button><button type="button" class="filter-btn" data-domain-filter="D3_EV_MOBILITY" aria-pressed="false">EV Mobility &amp; Telemetry (3)</button><button type="button" class="filter-btn" data-domain-filter="D4_SERVERLESS_INTELLIGENCE" aria-pressed="false">Serverless Intelligence (1)</button>
@@ -301,7 +327,7 @@
         data-maturity="GOVERNED_PRIVATE_ENTERPRISE_BASELINE"
         data-sponsor="ENTERPRISE_PLATFORM_GOVERNANCE"
         data-standards="deterministic-sandwich,contract-first-governance,zero-trust-residency"
-        data-search-index="agentive enterprise architecture, governance &amp; cloud controls tier-1 financial institutions, enterprise architecture boards (eab) enterprise architecture &amp; ai governance autonomous togaf adm &amp; bdat multi-agent architecture platforms (java 26 jvm baseline) where governance and domain developer agents emit schema/zod-validated json inside deterministic java/typescript harnesses. java 26 / spring boot typescript togaf adm / bdat fapi2 / dpop mcp / a2a / adk architecture-as-code agent = model + harness togaf adm cbuae / pci-dss v4 47/47 repo hygiene ai-governance-framework architecture-as-code common-cloud-controls ai-agent-protocols fintechbankx-governance-architecture-enablement-adr-runbooks ea-agentive-platform-v3 x_bank-agentive-architecture-framework agentivearchitecturefw_v3 redbank-agentive-framework redbank-agentive-enterprise-architecture fintechbankx-governance-architecture-enablement-enterprise-architecture">
+        data-search-index="agentive enterprise architecture, governance &amp; cloud controls tier-1 financial institutions, enterprise architecture boards (eab) enterprise architecture &amp; ai governance autonomous togaf adm &amp; bdat multi-agent architecture platforms (java 26 jvm baseline) where governance and domain developer agents emit schema/zod-validated json inside deterministic java/typescript harnesses. java 26 / spring boot typescript togaf adm / bdat fapi2 / dpop mcp / a2a / adk architecture-as-code agent = model + harness togaf adm cbuae / pci-dss v4 47/47 repo hygiene agap — agentic architecture platform fintechbankx-governance-architecture-enablement-adr-runbooks ea-agentive-platform-v3 x_bank-agentive-architecture-framework agentivearchitecturefw_v3 redbank-agentive-framework redbank-agentive-enterprise-architecture fintechbankx-governance-architecture-enablement-enterprise-architecture">
         <div>
           <div class="card-meta">
             <span class="domain-chip">D1 · Agentic AI &amp; Governance</span>
@@ -314,11 +340,11 @@
           <div class="tags"><span class="tag">Agent = Model + Harness</span><span class="tag">TOGAF ADM</span><span class="tag">CBUAE / PCI-DSS v4</span><span class="tag">47/47 Repo Hygiene</span></div>
           <div class="proof-box">
             <div class="proof-heading">Verifiable Proof &amp; Briefs</div>
-            <div class="proof-links"><a class="proof-link" href="https://github.com/COPUR/ai-governance-framework#readme" target="_blank" rel="noopener noreferrer"><span class="proof-type">Contracts &amp; Spec</span> AI Governance Framework Baseline</a><a class="proof-link" href="briefs/suite-01-agentive-ea.html"><span class="proof-type">C4 Architecture Brief</span> Deterministic Sandwich C4 Brief</a></div>
+            <div class="proof-links"><a class="proof-link" href="https://github.com/COPUR/AGAP-Agentic-Architecture-Platform#readme" target="_blank" rel="noopener noreferrer"><span class="proof-type">Contracts &amp; Spec</span> AGAP Architecture Pack</a><a class="proof-link" href="briefs/suite-01-agentive-ea.html"><span class="proof-type">C4 Architecture Brief</span> Deterministic Sandwich C4 Brief</a></div>
           </div>
         </div>
         <div class="repos">
-          <div class="bucket"><a class="pill pill-public" href="https://github.com/COPUR/ai-governance-framework" target="_blank" rel="noopener noreferrer">ai-governance-framework</a><a class="pill pill-public" href="https://github.com/COPUR/architecture-as-code" target="_blank" rel="noopener noreferrer">architecture-as-code</a><a class="pill pill-public" href="https://github.com/COPUR/common-cloud-controls" target="_blank" rel="noopener noreferrer">common-cloud-controls</a><a class="pill pill-public" href="https://github.com/COPUR/ai-agent-protocols" target="_blank" rel="noopener noreferrer">ai-agent-protocols</a></div><div class="bucket"><a class="pill pill-crossref" href="https://github.com/COPUR/fintechbankx-governance-architecture-enablement-adr-runbooks" target="_blank" rel="noopener noreferrer">adr-runbooks <span class="xref">via Suite 6</span></a></div><div class="bucket"><span class="pill pill-private">EA-Agentive-Platform-v3 · Private</span><span class="pill pill-private">X_Bank-Agentive-Architecture-Framework · Private</span><span class="pill pill-private">AgentiveArchitectureFW_v3 · Private</span><span class="pill pill-private">redbank-agentive-framework · Private</span><span class="pill pill-private">redbank-agentive-enterprise-architecture · Private</span><span class="pill pill-private">fintechbankx-governance-architecture-enablement-enterprise-architecture · Private</span></div>
+          <div class="bucket"><a class="pill pill-public" href="https://github.com/COPUR/AGAP-Agentic-Architecture-Platform" target="_blank" rel="noopener noreferrer">AGAP</a></div><div class="bucket"><a class="pill pill-crossref" href="https://github.com/COPUR/fintechbankx-governance-architecture-enablement-adr-runbooks" target="_blank" rel="noopener noreferrer">adr-runbooks <span class="xref">via Suite 6</span></a></div><div class="bucket"><span class="pill pill-private">EA-Agentive-Platform-v3 · Private</span><span class="pill pill-private">X_Bank-Agentive-Architecture-Framework · Private</span><span class="pill pill-private">AgentiveArchitectureFW_v3 · Private</span><span class="pill pill-private">redbank-agentive-framework · Private</span><span class="pill pill-private">redbank-agentive-enterprise-architecture · Private</span><span class="pill pill-private">fintechbankx-governance-architecture-enablement-enterprise-architecture · Private</span></div>
         </div>
       </article>
       <article class="card"
@@ -327,7 +353,7 @@
         data-maturity="RUNNABLE_K8S_CLI_DEMO"
         data-sponsor="ENTERPRISE_PLATFORM_GOVERNANCE"
         data-standards="deterministic-sandwich,air-gapped-on-prem-ai"
-        data-search-index="jeff &amp; book-to-skill — on-prem ai tool-call firewall &amp; knowledge synthesis security-sensitive engineering teams, air-gapped ai environments on-premise ai control plane &amp; knowledge engineering self-hosted ai tool-call firewall (jeff) gating coding-agent pretooluse hooks on-prem via gliformer (400m) + local qwen escalation, paired with automated book-to-skill synthesis. python uv gliformer (400m) lm studio (qwen) pretooluse hooks gliformer 400m local qwen zero-egress python / uv jeff book-to-skill book-skills">
+        data-search-index="jeff &amp; book-to-skill — on-prem ai tool-call firewall &amp; knowledge synthesis security-sensitive engineering teams, air-gapped ai environments on-premise ai control plane &amp; knowledge engineering self-hosted ai tool-call firewall (jeff) gating coding-agent pretooluse hooks on-prem via gliformer (400m) + local qwen escalation, paired with automated book-to-skill synthesis. python uv gliformer (400m) lm studio (qwen) pretooluse hooks gliformer 400m local qwen zero-egress python / uv book-to-skill book-skills">
         <div>
           <div class="card-meta">
             <span class="domain-chip">D1 · Agentic AI &amp; Governance</span>
@@ -340,11 +366,11 @@
           <div class="tags"><span class="tag">GLiFormer 400M</span><span class="tag">Local Qwen</span><span class="tag">Zero-Egress</span><span class="tag">Python / uv</span></div>
           <div class="proof-box">
             <div class="proof-heading">Verifiable Proof &amp; Briefs</div>
-            <div class="proof-links"><a class="proof-link" href="https://github.com/COPUR/jeff#readme" target="_blank" rel="noopener noreferrer"><span class="proof-type">Quickstart</span> Jeff Self-Hosted GLiFormer Quickstart</a></div>
+            <div class="proof-links"><a class="proof-link" href="https://github.com/COPUR/jeff#readme" target="_blank" rel="noopener noreferrer"><span class="proof-type">Quickstart</span> Jeff study fork (upstream quickstart)</a></div>
           </div>
         </div>
         <div class="repos">
-          <div class="bucket"><a class="pill pill-public" href="https://github.com/COPUR/jeff" target="_blank" rel="noopener noreferrer">jeff</a></div><div class="bucket"><span class="pill pill-private">book-to-skill · Private</span><span class="pill pill-private">book-skills · Private</span></div>
+          <div class="bucket"><span class="pill pill-private">book-to-skill · Private</span><span class="pill pill-private">book-skills · Private</span></div>
         </div>
       </article>
       <article class="card"
@@ -353,7 +379,7 @@
         data-maturity="PUBLIC_REFERENCE_BASELINE"
         data-sponsor="OPEN_FINANCE_CORE_BANKING"
         data-standards="deterministic-sandwich,zero-trust-residency,air-gapped-on-prem-ai"
-        data-search-index="opf — agentive open finance (baas) platform open finance / baas platforms, incumbent core banks agentive open finance &amp; baas initiative acts as an agentive translation layer bridging open finance channels and legacy core-banking constraints via temporal-orchestrated agents, model cascades, pgvector semantic caching, fapi2 pkce/jarm/jwe, rfc 8594 sunset, and otel observability. temporal.io pgvector model cascades (moe) java 26 fapi2 / dpop opentelemetry / grafana rfc 8594 sunset postgresql agentive baas fapi2 pkce/jarm temporal / pgvector otel / rfc 8594 opf-agentive-platform ai-agent-protocols opf_agentive_platform_v4 opf-agentive-platform-v3">
+        data-search-index="opf — agentive open finance (baas) platform open finance / baas platforms, incumbent core banks agentive open finance &amp; baas initiative acts as an agentive translation layer bridging open finance channels and legacy core-banking constraints via temporal-orchestrated agents, model cascades, pgvector semantic caching, fapi2 pkce/jarm/jwe, rfc 8594 sunset, and otel observability. temporal.io pgvector model cascades (moe) java 26 fapi2 / dpop opentelemetry / grafana rfc 8594 sunset postgresql agentive baas fapi2 pkce/jarm temporal / pgvector otel / rfc 8594 opf-agentive-platform opf_agentive_platform_v4 opf-agentive-platform-v3">
         <div>
           <div class="card-meta">
             <span class="domain-chip">D2 · Open Finance &amp; Core Banking</span>
@@ -370,7 +396,7 @@
           </div>
         </div>
         <div class="repos">
-          <div class="bucket"><a class="pill pill-public" href="https://github.com/COPUR/OPF-Agentive-Platform" target="_blank" rel="noopener noreferrer">OPF-Agentive-Platform</a></div><div class="bucket"><a class="pill pill-crossref" href="https://github.com/COPUR/ai-agent-protocols" target="_blank" rel="noopener noreferrer">ai-agent-protocols <span class="xref">via Suite 1</span></a></div><div class="bucket"><span class="pill pill-private">OPF_Agentive_Platform_V4 · Private</span><span class="pill pill-private">OPF-Agentive-Platform-V3 · Private</span></div>
+          <div class="bucket"><a class="pill pill-public" href="https://github.com/COPUR/OPF-Agentive-Platform" target="_blank" rel="noopener noreferrer">OPF-Agentive-Platform</a><a class="pill pill-public" href="https://github.com/COPUR/OPF_Agentive_Platform_V4" target="_blank" rel="noopener noreferrer">OPF V4</a></div><div class="bucket"><span class="pill pill-private">OPF-Agentive-Platform-V3 · Private</span></div>
         </div>
       </article>
       <article class="card"
@@ -379,7 +405,7 @@
         data-maturity="RUNNABLE_K8S_CLI_DEMO"
         data-sponsor="OPEN_FINANCE_CORE_BANKING"
         data-standards="contract-first-governance,zero-trust-residency"
-        data-search-index="instant payment exception &amp; bpo orchestrator tier-1 banks, psps, tr bkm fast operations regulated payment operations orchestration turnkey camunda 8.10 bpmn/dmn orchestration for instant payment exceptions featuring pii-free workflow state, idempotent ledger capture, and per-provider oidc audience isolation. camunda 8.10 java 26 gradle keycloak 26.7 kubernetes / helm postgresql 17.6 camunda 8.10 java 26 keycloak oidc kubernetes demo-camunda-k8s neo-fintechbankx-bpo-process-orchestration camunda8-banking-poc">
+        data-search-index="instant payment exception &amp; bpo orchestrator tier-1 banks, psps, tr bkm fast operations regulated payment operations orchestration turnkey camunda 8.10 bpmn/dmn orchestration for instant payment exceptions featuring pii-free workflow state, idempotent ledger capture, and per-provider oidc audience isolation. camunda 8.10 java 26 gradle keycloak 26.7 kubernetes / helm postgresql 17.6 camunda 8.10 java 26 keycloak oidc kubernetes demo-camunda-k8s neo-fintechbankx-bpo-process-orchestration">
         <div>
           <div class="card-meta">
             <span class="domain-chip">D2 · Open Finance &amp; Core Banking</span>
@@ -396,7 +422,7 @@
           </div>
         </div>
         <div class="repos">
-          <div class="bucket"><a class="pill pill-public" href="https://github.com/COPUR/demo-camunda-k8s" target="_blank" rel="noopener noreferrer">demo-camunda-k8s</a><a class="pill pill-public" href="https://github.com/COPUR/neo-fintechbankx-bpo-process-orchestration" target="_blank" rel="noopener noreferrer">neo-fintechbankx-bpo</a><a class="pill pill-public" href="https://github.com/COPUR/camunda8-banking-poc" target="_blank" rel="noopener noreferrer">camunda8-banking-poc</a></div>
+          <div class="bucket"><a class="pill pill-public" href="https://github.com/COPUR/demo-camunda-k8s" target="_blank" rel="noopener noreferrer">demo-camunda-k8s</a><a class="pill pill-public" href="https://github.com/COPUR/neo-fintechbankx-bpo-process-orchestration" target="_blank" rel="noopener noreferrer">neo-fintechbankx-bpo</a></div>
         </div>
       </article>
       <article class="card"
@@ -422,7 +448,7 @@
           </div>
         </div>
         <div class="repos">
-          <div class="bucket"><a class="pill pill-public" href="https://github.com/COPUR/fintechbankx-lendingpayments-loan-lifecycle-core" target="_blank" rel="noopener noreferrer">loan-lifecycle-core</a><a class="pill pill-public" href="https://github.com/COPUR/neo-fintechbankx-corebanking-accounts-ledger-service" target="_blank" rel="noopener noreferrer">accounts-ledger-service</a><a class="pill pill-public" href="https://github.com/COPUR/fintechbankx-customer-profile-kyc-core" target="_blank" rel="noopener noreferrer">kyc-core</a></div><div class="bucket"><span class="pill pill-private">enterprise-loan-management-system · Private</span><span class="pill pill-private">MasruFi_Framework · Private</span></div>
+          <div class="bucket"><a class="pill pill-public" href="https://github.com/COPUR/fintechbankx-lendingpayments-loan-lifecycle-core" target="_blank" rel="noopener noreferrer">loan-lifecycle-core</a><a class="pill pill-public" href="https://github.com/COPUR/neo-fintechbankx-corebanking-accounts-ledger-service" target="_blank" rel="noopener noreferrer">accounts-ledger-service</a><a class="pill pill-public" href="https://github.com/COPUR/fintechbankx-customer-profile-kyc-core" target="_blank" rel="noopener noreferrer">kyc-core</a><a class="pill pill-public" href="https://github.com/COPUR/enterprise-loan-management-system" target="_blank" rel="noopener noreferrer">ELMS</a><a class="pill pill-public" href="https://github.com/COPUR/MasruFi_Framework" target="_blank" rel="noopener noreferrer">MasruFi</a></div>
         </div>
       </article>
       <article class="card"
@@ -474,7 +500,7 @@
           </div>
         </div>
         <div class="repos">
-          <div class="bucket"><a class="pill pill-public" href="https://github.com/COPUR/EV_PnC_Consent_contracts" target="_blank" rel="noopener noreferrer">contracts</a><a class="pill pill-public" href="https://github.com/COPUR/EV_PnC_Consent_registry" target="_blank" rel="noopener noreferrer">registry</a><a class="pill pill-public" href="https://github.com/COPUR/EV_PnC_Consent_decision" target="_blank" rel="noopener noreferrer">decision</a><a class="pill pill-public" href="https://github.com/COPUR/EV_PnC_Consent_testkit" target="_blank" rel="noopener noreferrer">testkit</a><a class="pill pill-public" href="https://github.com/COPUR/EV_PnC_Consent_docs" target="_blank" rel="noopener noreferrer">docs</a></div><div class="bucket"><span class="pill pill-private">EV_PnC_Consent_infra · Private</span></div>
+          <div class="bucket"><a class="pill pill-public" href="https://github.com/COPUR/EV_PnC_Consent_contracts" target="_blank" rel="noopener noreferrer">contracts</a><a class="pill pill-public" href="https://github.com/COPUR/EV_PnC_Consent_registry" target="_blank" rel="noopener noreferrer">registry</a><a class="pill pill-public" href="https://github.com/COPUR/EV_PnC_Consent_decision" target="_blank" rel="noopener noreferrer">decision</a><a class="pill pill-public" href="https://github.com/COPUR/EV_PnC_Consent_testkit" target="_blank" rel="noopener noreferrer">testkit</a><a class="pill pill-public" href="https://github.com/COPUR/EV_PnC_Consent_docs" target="_blank" rel="noopener noreferrer">docs</a><a class="pill pill-public" href="https://github.com/COPUR/EV_PnC_Consent_infra" target="_blank" rel="noopener noreferrer">Consent infra</a></div>
         </div>
       </article>
       <article class="card"
@@ -509,7 +535,7 @@
         data-maturity="PUBLIC_REFERENCE_BASELINE"
         data-sponsor="AUTOMOTIVE_RD_DRIVER_EXPERIENCE"
         data-standards="deterministic-sandwich,zero-trust-residency"
-        data-search-index="ev telemetry, can &amp; driver companion automotive r&amp;d, vehicle diagnostics &amp; ev driver companion apps automotive r&amp;d &amp; driver experience combines public can bus exploration/fsd mod tooling, pre-delivery inspection mobile workflows (preflight_pdi), offline bench can simulation, and fleet telemetry driver intelligence (ev geek stats). can bus python / pytest ios &amp; android prisma tesla fleet telemetry can bus preflight pdi offline bench sim fleet telemetry tesla-can-mod tesla-fsd-can-mod tesla-open-can-mod preflight_pdi tesla-can-explorer-testing-only ev geek stats">
+        data-search-index="ev telemetry, can &amp; driver companion automotive r&amp;d, vehicle diagnostics &amp; ev driver companion apps automotive r&amp;d &amp; driver experience combines public can bus exploration/fsd mod tooling, pre-delivery inspection mobile workflows (preflight_pdi), offline bench can simulation, and fleet telemetry driver intelligence (ev geek stats). can bus python / pytest ios &amp; android prisma tesla fleet telemetry can bus preflight pdi offline bench sim fleet telemetry preflight_pdi tesla-can-explorer-testing-only ev geek stats">
         <div>
           <div class="card-meta">
             <span class="domain-chip">D3 · EV Mobility &amp; Telemetry</span>
@@ -526,7 +552,7 @@
           </div>
         </div>
         <div class="repos">
-          <div class="bucket"><a class="pill pill-public" href="https://github.com/COPUR/tesla-can-mod" target="_blank" rel="noopener noreferrer">tesla-can-mod</a><a class="pill pill-public" href="https://github.com/COPUR/tesla-fsd-can-mod" target="_blank" rel="noopener noreferrer">tesla-fsd-can-mod</a><a class="pill pill-public" href="https://github.com/COPUR/tesla-open-can-mod" target="_blank" rel="noopener noreferrer">tesla-open-can-mod</a><a class="pill pill-public" href="https://github.com/COPUR/PreFlight_PDI" target="_blank" rel="noopener noreferrer">PreFlight_PDI</a></div><div class="bucket"><span class="pill pill-private">tesla-can-explorer-testing-only · Private</span></div><div class="bucket"><span class="pill pill-design">EV Geek Stats · IN_DESIGN</span></div>
+          <div class="bucket"><a class="pill pill-public" href="https://github.com/COPUR/PreFlight_PDI" target="_blank" rel="noopener noreferrer">PreFlight_PDI</a></div><div class="bucket"><span class="pill pill-private">tesla-can-explorer-testing-only · Private</span></div><div class="bucket"><span class="pill pill-design">EV Geek Stats · IN_DESIGN</span></div>
         </div>
       </article>
       <article class="card"
@@ -558,6 +584,12 @@
     </div>
     <div id="empty-state" hidden>No product suites match the selected domain, maturity tier, or search filter.</div>
 
+    <section id="contributions" class="forks-section">
+      <h2>Contributions / forks I study</h2>
+      <p class="forks-lead">These are public forks of other authors&#39; or foundations&#39; repositories, kept for study and reference. They are not COPUR product suites.</p>
+      <ul class="forks-list"><li><a href="https://github.com/COPUR/ai-governance-framework" target="_blank" rel="noopener noreferrer">ai-governance-framework</a> — fork of <a href="https://github.com/finos/ai-governance-framework" target="_blank" rel="noopener noreferrer">finos/ai-governance-framework</a>. Governance framework for onboarding, building, and operating compliant AI solutions in financial services.</li><li><a href="https://github.com/COPUR/architecture-as-code" target="_blank" rel="noopener noreferrer">architecture-as-code</a> — fork of <a href="https://github.com/finos/architecture-as-code" target="_blank" rel="noopener noreferrer">finos/architecture-as-code</a>. Version-controlled, machine-readable software architecture models and governance automation.</li><li><a href="https://github.com/COPUR/common-cloud-controls" target="_blank" rel="noopener noreferrer">common-cloud-controls</a> — fork of <a href="https://github.com/finos/common-cloud-controls" target="_blank" rel="noopener noreferrer">finos/common-cloud-controls</a>. Financial-sector cloud control mappings and regulatory baseline definitions.</li><li><a href="https://github.com/COPUR/ai-agent-protocols" target="_blank" rel="noopener noreferrer">ai-agent-protocols</a> — fork of <a href="https://github.com/glaforge/ai-agent-protocols" target="_blank" rel="noopener noreferrer">glaforge/ai-agent-protocols</a>. Hands-on demonstrations of Google ADK, MCP, A2A, ACP, Quarkus, and LangChain4j interoperability.</li><li><a href="https://github.com/COPUR/jeff" target="_blank" rel="noopener noreferrer">jeff</a> — fork of <a href="https://github.com/logan-markewich/jeff" target="_blank" rel="noopener noreferrer">logan-markewich/jeff</a>. Drop-in self-hosted implementation of TypeSafe&#x27;s jev System One API powered by GLiFormer (400M) and local Qwen escalation.</li><li><a href="https://github.com/COPUR/camunda8-banking-poc" target="_blank" rel="noopener noreferrer">camunda8-banking-poc</a> — fork of <a href="https://github.com/cherro0125/camunda8-banking-poc" target="_blank" rel="noopener noreferrer">cherro0125/camunda8-banking-poc</a>. Banking process orchestration proof-of-concept on Camunda 8.</li><li><a href="https://github.com/COPUR/tesla-can-mod" target="_blank" rel="noopener noreferrer">tesla-can-mod</a> — fork of <a href="https://github.com/tuncasoftbildik/tesla-can-mod" target="_blank" rel="noopener noreferrer">tuncasoftbildik/tesla-can-mod</a>. Public CAN bus exploration and message decoding tooling.</li><li><a href="https://github.com/COPUR/tesla-fsd-can-mod" target="_blank" rel="noopener noreferrer">tesla-fsd-can-mod</a> — fork of <a href="https://github.com/jvanakker/tesla-fsd-can-mod" target="_blank" rel="noopener noreferrer">jvanakker/tesla-fsd-can-mod</a>. Public FSD CAN analysis module.</li><li><a href="https://github.com/COPUR/tesla-open-can-mod" target="_blank" rel="noopener noreferrer">tesla-open-can-mod</a> — fork of <a href="https://github.com/1-v-1/tesla-open-can-mod" target="_blank" rel="noopener noreferrer">1-v-1/tesla-open-can-mod</a>. Open CAN signal definitions and tooling.</li></ul>
+    </section>
+
     <section id="standards-matrix" class="standards-section">
       <h2>Enterprise Engineering Standards Across All Products</h2>
       <table>
@@ -575,7 +607,7 @@
     </section>
 
     <footer>
-      Generated deterministically from SSOT catalog · Revision 2026-11-30.1 · @COPUR
+      Generated deterministically from SSOT catalog · Revision 2026-12-07.1 · @COPUR
     </footer>
   </div>
 
