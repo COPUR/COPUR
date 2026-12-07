@@ -35,6 +35,8 @@ ALLOWED_VISIBILITIES = (
 
 ALLOWED_ENTRY_KINDS = ("GITHUB_REPO", "SUB_PRODUCT", "CONCEPT_PRODUCT")
 
+ALLOWED_CONTRIBUTION_KINDS = ("ORIGINAL", "STUDY_FORK")
+
 ALLOWED_EVIDENCE_TYPES = (
     "QUICKSTART_DEEP_LINK",
     "CONTRACT_SPEC",
@@ -80,11 +82,23 @@ class OwnerMetadata:
 
 
 @dataclass(frozen=True, slots=True)
+class FeaturedShowcaseItem:
+    repo_id: str
+    category: str
+    category_order: int
+    value_proposition: str
+    tech_stack: str
+    pin: bool
+    project_title: str
+
+
+@dataclass(frozen=True, slots=True)
 class CatalogMetadata:
     schema_version: str
     catalog_revision: str
     last_verified_at: str
     owner: OwnerMetadata
+    featured_showcase: Tuple[FeaturedShowcaseItem, ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -148,6 +162,8 @@ class RepositoryEntry:
     summary: str
     verification_note: str | None
     display_order: int
+    contribution_kind: str
+    upstream_repo: str | None
 
 
 @dataclass(frozen=True, slots=True)

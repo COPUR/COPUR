@@ -2,12 +2,54 @@
 
 **Enterprise Software Architect & Product Engineering Leader**
 
-Building **enterprise-grade software products and platforms** across **Agentic AI-Driven Enterprise Architecture**, **Agentic Open Finance (BaaS)**, **Regulated Core Banking & Process Orchestration**, **EV Roaming & Mobility**, and **Multi-Tenant Serverless Intelligence**. Every suite is governed by a Single Source of Truth (SSOT), deterministic harnesses, contract-first interfaces, and zero-trust security boundaries.
+I design and build governed enterprise platforms across agentic architecture, Open Finance (BaaS), regulated lending, and EV roaming. Work is contract-first, harness-deterministic (agents emit schema-validated JSON; Java, TypeScript, or Go executes side effects), and bounded by zero-trust and data-residency controls.
 
 - **Interactive Showcase:** [https://copur.github.io/](https://copur.github.io/)
 - **Full Product & Architecture Catalog:** [PROJECTS.md](./PROJECTS.md)
 - **TOGAF ADM BDAT Specification & Backlog:** [TOGAF_ADM_PLAN.md](./TOGAF_ADM_PLAN.md) · [BACKLOG.md](./BACKLOG.md)
 - **Discussions & Contact:** [GitHub Discussions](https://github.com/COPUR/COPUR/discussions)
+
+> Some public repositories are brownfield reference baselines. They document real architecture and contracts; they are not always drop-in runnable in a fresh environment.
+
+---
+
+## Featured work
+
+Twelve original public repositories, grouped by domain. The six marked **Pin** are the recommended GitHub pin set (GitHub allows six pins).
+
+### Enterprise architecture & agentic platforms
+
+| Project | What it is | Stack | Link |
+|---|---|---|---|
+| **AGAP — Agentic Architecture Platform** **Pin** | TOGAF-to-DORA lifecycle: architecture decisions become a reversible product backlog with human-approved promotion, OpenTelemetry, and DORA evidence. Draft MVP — architecture pack; runnable PoC is next. | TOGAF ADM, Temporal, Kafka, C4, ADRs | [`AGAP-Agentic-Architecture-Platform`](https://github.com/COPUR/AGAP-Agentic-Architecture-Platform) |
+
+### API & Open Finance
+
+| Project | What it is | Stack | Link |
+|---|---|---|---|
+| **OPF V4 — Agentive Open Finance (BaaS)** **Pin** | Agentive translation layer between Open Finance channels and core-banking constraints: Temporal agents, model cascades, FAPI2, RFC 8594 Sunset, and OTel. | Java 26, Temporal, FAPI2, pgvector, OTel | [`OPF_Agentive_Platform_V4`](https://github.com/COPUR/OPF_Agentive_Platform_V4) |
+| **OPF V2 — Public reference baseline** | Earlier public reference for the same Open Finance agentive platform (C4 context and contracts). | Java, Temporal, Open Finance APIs | [`OPF-Agentive-Platform`](https://github.com/COPUR/OPF-Agentive-Platform) |
+| **OpenAPI catalog** | Single-source OpenAPI governance catalog for the FinTechBankX platform. | OpenAPI, contract governance | [`fintechbankx-governance-api-contracts-openapi-catalog`](https://github.com/COPUR/fintechbankx-governance-api-contracts-openapi-catalog) |
+
+### Banking & lending
+
+| Project | What it is | Stack | Link |
+|---|---|---|---|
+| **Enterprise Loan Management** **Pin** | Loan lifecycle platform with hexagonal / DDD bounded contexts, FAPI cache design, and 12-factor delivery. | Java 26, Spring Boot 4, PostgreSQL, Kafka, Kubernetes | [`enterprise-loan-management-system`](https://github.com/COPUR/enterprise-loan-management-system) |
+| **MasruFi Framework** **Pin** | Sharia-compliant financing models (Istisna, Ijarah, Qard Hassan) with hexagonal architecture and regulatory controls. | Java, DDD, hexagonal architecture | [`MasruFi_Framework`](https://github.com/COPUR/MasruFi_Framework) |
+| **Loan lifecycle core** | Contract-governed loan lifecycle service in the FinTechBankX lending bounded context. | Java, DDD/EDA | [`fintechbankx-lendingpayments-loan-lifecycle-core`](https://github.com/COPUR/fintechbankx-lendingpayments-loan-lifecycle-core) |
+| **Instant payment orchestrator** | Camunda 8 on Kubernetes for instant payment exceptions: PII-free workflow state, idempotent ledger capture, per-provider OIDC. | Java, Camunda 8, Keycloak, Kubernetes | [`demo-camunda-k8s`](https://github.com/COPUR/demo-camunda-k8s) |
+
+### EV charging, consent & roaming
+
+| Project | What it is | Stack | Link |
+|---|---|---|---|
+| **PnC Consent contracts** **Pin** | Single source of truth for a regulator-sponsored Plug & Charge consent authority (OpenAPI, AsyncAPI, Avro). | OpenAPI, AsyncAPI, Avro, Java | [`EV_PnC_Consent_contracts`](https://github.com/COPUR/EV_PnC_Consent_contracts) |
+| **PnC Consent testkit** | Conformance and end-to-end tests for the consent authority (RC-* suite). | Java, Testcontainers, k6 | [`EV_PnC_Consent_testkit`](https://github.com/COPUR/EV_PnC_Consent_testkit) |
+| **Wallet PnC simulator** **Pin** | End-to-end harness: OCPI CPO, ISO 15118 EV/charger, hub mocks, failure injection, corridor trip replays. | Go, OCPI, ISO 15118, containers | [`EV_PNC_simulator`](https://github.com/COPUR/EV_PNC_simulator) |
+| **Roaming hub gateway** | Roaming hub adapters behind canonical ports (Hubject OICP/OPCP, GIREVE OCPI). | Java, OCPI, OICP | [`EV_PNC_hub-gateway`](https://github.com/COPUR/EV_PNC_hub-gateway) |
+
+Related public modules in the same programmes, including recently opened consent infrastructure and core-banking services, are listed in the [full catalog](./PROJECTS.md).
 
 ---
 
@@ -22,19 +64,18 @@ Building **enterprise-grade software products and platforms** across **Agentic A
 - **The Deterministic Sandwich (Agent = Model + Harness):** LLMs produce only schema/Zod-validated JSON; deterministic Spring Boot or Node.js/TypeScript harnesses execute every side effect.
 - **Zero-Trust Agentic Gateway & FAPI2 Standards:** DPoP-authenticated agent gateway, FAPI2 security controls, streaming DLP via Security SLMs, W3C Trace Context, and public AI governance/protocol baselines (ADK, MCP, A2A).
 - **Portfolio Governance & Supply-Chain Hygiene (47/47 Repos):** 47/47 governed COPUR/* repositories standardized with delete_branch_on_merge, allow_squash_merge, Dependabot vulnerability alerts & automated security fixes, and artifact guardrails.
-- **Public Repositories:** [`ai-governance-framework`](https://github.com/COPUR/ai-governance-framework) · [`architecture-as-code`](https://github.com/COPUR/architecture-as-code) · [`common-cloud-controls`](https://github.com/COPUR/common-cloud-controls) · [`ai-agent-protocols`](https://github.com/COPUR/ai-agent-protocols)
+- **Public Repositories:** [`AGAP — Agentic Architecture Platform`](https://github.com/COPUR/AGAP-Agentic-Architecture-Platform)
 - **Cross-Referenced Public Modules:** [`fintechbankx-governance-architecture-enablement-adr-runbooks`](https://github.com/COPUR/fintechbankx-governance-architecture-enablement-adr-runbooks) *(Cross-Ref: Suite 6)*
 - **Private Enterprise Repositories (No Public Link):** `EA-Agentive-Platform-v3`, `X_Bank-Agentive-Architecture-Framework`, `AgentiveArchitectureFW_v3`, `redbank-agentive-framework`, `redbank-agentive-enterprise-architecture`, `fintechbankx-governance-architecture-enablement-enterprise-architecture`
-- **Verifiable Proof & Briefs:** [Contracts & Spec: AI Governance Framework Baseline](https://github.com/COPUR/ai-governance-framework#readme) · [C4 Architecture Brief: Deterministic Sandwich C4 Brief](./briefs/suite-01-agentive-ea.md)
+- **Verifiable Proof & Briefs:** [Contracts & Spec: AGAP Architecture Pack](https://github.com/COPUR/AGAP-Agentic-Architecture-Platform#readme) · [C4 Architecture Brief: Deterministic Sandwich C4 Brief](./briefs/suite-01-agentive-ea.md)
 
 #### Suite 2: Jeff & Book-to-Skill — On-Prem AI Tool-Call Firewall & Knowledge Synthesis
 - **Maturity Tier:** `Runnable K8s / CLI Demo` · **Sponsor / Scope:** On-Premise AI Control Plane & Knowledge Engineering
 - **Product Value:** Self-hosted AI tool-call firewall (Jeff) gating coding-agent PreToolUse hooks on-prem via GLiFormer (400M) + local Qwen escalation, paired with automated book-to-skill synthesis.
 - **Zero-Egress PreToolUse Classification:** Drop-in self-hosted replacement for TypeSafe's jev System One API backed by GLiFormer (400M) and local LM Studio Qwen escalation.
 - **TOGAF & Scrum Squad Skill Synthesis:** Transforms technical books into umbrella-and-vertical agent skills supporting a six-role enterprise engineering squad.
-- **Public Repositories:** [`jeff`](https://github.com/COPUR/jeff)
 - **Private Enterprise Repositories (No Public Link):** `book-to-skill`, `book-skills`
-- **Verifiable Proof & Briefs:** [Quickstart: Jeff Self-Hosted GLiFormer Quickstart](https://github.com/COPUR/jeff#readme)
+- **Verifiable Proof & Briefs:** [Quickstart: Jeff study fork (upstream quickstart)](https://github.com/COPUR/jeff#readme)
 
 ---
 
@@ -47,9 +88,8 @@ Building **enterprise-grade software products and platforms** across **Agentic A
 - **Temporal Durable AI Workflows & Java 26 Baseline:** Long-running, stateful intent orchestration across V2 public reference and V3/V4 regulated enterprise baselines hardened on Java 26 JVM.
 - **Model Cascades (MoE) & pgvector Semantic Caching:** Routes simple requests to fast SLMs and uses vector intent embeddings to bypass redundant foundation-model inference.
 - **9-Pillar API Conformance (FAPI2, RFC 8594, OTel):** Wave 2–3 conformance delivering FAPI2 PKCE/JARM/JWE crypto, RFC 8594 Sunset/Deprecation filters, Developer Portal Sandbox, and OTel/Grafana telemetry.
-- **Public Repositories:** [`OPF-Agentive-Platform`](https://github.com/COPUR/OPF-Agentive-Platform)
-- **Cross-Referenced Public Modules:** [`ai-agent-protocols`](https://github.com/COPUR/ai-agent-protocols) *(Cross-Ref: Suite 1)*
-- **Private Enterprise Repositories (No Public Link):** `OPF_Agentive_Platform_V4`, `OPF-Agentive-Platform-V3`
+- **Public Repositories:** [`OPF-Agentive-Platform`](https://github.com/COPUR/OPF-Agentive-Platform) · [`OPF_Agentive_Platform_V4`](https://github.com/COPUR/OPF_Agentive_Platform_V4)
+- **Private Enterprise Repositories (No Public Link):** `OPF-Agentive-Platform-V3`
 - **Verifiable Proof & Briefs:** [Contracts & Spec: OPF V2 Master Codex & C4 Context](https://github.com/COPUR/OPF-Agentive-Platform#readme) · [C4 Architecture Brief: OPF Architecture & Semantic Cache Brief](./briefs/suite-03-opf-architecture.md)
 
 #### Suite 4: Instant Payment Exception & BPO Orchestrator
@@ -57,7 +97,7 @@ Building **enterprise-grade software products and platforms** across **Agentic A
 - **Product Value:** Turnkey Camunda 8.10 BPMN/DMN orchestration for instant payment exceptions featuring PII-free workflow state, idempotent ledger capture, and per-provider OIDC audience isolation.
 - **Zero-PII OutputVariables Guardrail:** Runtime guardrail rejects monetary amounts, IBANs, and personal data from entering Camunda process variables.
 - **Per-Provider Keycloak OIDC & Pod Security:** Enforces dedicated audience tokens per downstream provider, restricted Pod Security, default-deny NetworkPolicy, and one-command K8s install.
-- **Public Repositories:** [`demo-camunda-k8s`](https://github.com/COPUR/demo-camunda-k8s) · [`neo-fintechbankx-bpo-process-orchestration`](https://github.com/COPUR/neo-fintechbankx-bpo-process-orchestration) · [`camunda8-banking-poc`](https://github.com/COPUR/camunda8-banking-poc)
+- **Public Repositories:** [`demo-camunda-k8s`](https://github.com/COPUR/demo-camunda-k8s) · [`neo-fintechbankx-bpo-process-orchestration`](https://github.com/COPUR/neo-fintechbankx-bpo-process-orchestration)
 - **Verifiable Proof & Briefs:** [Quickstart: One-Command Kubernetes Install & UML](https://github.com/COPUR/demo-camunda-k8s#h%C4%B1zl%C4%B1-ba%C5%9Flang%C4%B1%C3%A7)
 
 #### Suite 5: FinTechBankX Core Lending, Ledger, KYC & MasruFi
@@ -65,8 +105,7 @@ Building **enterprise-grade software products and platforms** across **Agentic A
 - **Product Value:** Domain-driven banking core unifying loan lifecycle management, double-entry accounts/ledger, customer KYC profiles, and Sharia-compliant financing models (MasruFi).
 - **Bounded-Context Core Isolation:** Separates Loan Lifecycle, Accounts/Ledger, and KYC Core into independent, contract-governed services.
 - **MasruFi Sharia Finance Engine (Private Baseline):** Encodes Istisna, Ijarah, and Qard Hassan contracts with crypto-banking primitives via DDD and Hexagonal Architecture.
-- **Public Repositories:** [`fintechbankx-lendingpayments-loan-lifecycle-core`](https://github.com/COPUR/fintechbankx-lendingpayments-loan-lifecycle-core) · [`neo-fintechbankx-corebanking-accounts-ledger-service`](https://github.com/COPUR/neo-fintechbankx-corebanking-accounts-ledger-service) · [`fintechbankx-customer-profile-kyc-core`](https://github.com/COPUR/fintechbankx-customer-profile-kyc-core)
-- **Private Enterprise Repositories (No Public Link):** `enterprise-loan-management-system`, `MasruFi_Framework`
+- **Public Repositories:** [`fintechbankx-lendingpayments-loan-lifecycle-core`](https://github.com/COPUR/fintechbankx-lendingpayments-loan-lifecycle-core) · [`neo-fintechbankx-corebanking-accounts-ledger-service`](https://github.com/COPUR/neo-fintechbankx-corebanking-accounts-ledger-service) · [`fintechbankx-customer-profile-kyc-core`](https://github.com/COPUR/fintechbankx-customer-profile-kyc-core) · [`enterprise-loan-management-system`](https://github.com/COPUR/enterprise-loan-management-system) · [`MasruFi_Framework`](https://github.com/COPUR/MasruFi_Framework)
 - **Verifiable Proof & Briefs:** [Contracts & Spec: Loan Lifecycle Core Repository](https://github.com/COPUR/fintechbankx-lendingpayments-loan-lifecycle-core) · [C4 Architecture Brief: FinTechBankX Core & MasruFi Brief](./briefs/suite-05-masrufi-domain-model.md)
 
 #### Suite 6: FinTechBankX Cloud Platform, IaC & API Governance
@@ -90,8 +129,7 @@ Building **enterprise-grade software products and platforms** across **Agentic A
 - **Single-Source Contracts & Apicurio BACKWARD_TRANSITIVE:** OpenAPI, AsyncAPI, JSON Schema, and Apicurio BACKWARD_TRANSITIVE Avro schemas enforced by EV_PnC_Consent_testkit (31/31 RC-* conformance).
 - **TR-05 Fail-Closed Roaming PDP & WORM Audit:** Provisional engineering sign-off enforcing RC-SFG-001..003 cross-border safeguards in EV_PnC_Consent_decision with 400-day Türkiye WORM receipts.
 - **Private Consent IaC & Dual-Region DR (ADR-0020):** Redacted EV_PnC_Consent_infra targets Türkiye dual-region Managed K8s (tr-istanbul-1 + tr-ankara-1) with Strimzi Kafka 4.x KRaft and RPO <= 5 min.
-- **Public Repositories:** [`EV_PnC_Consent_contracts`](https://github.com/COPUR/EV_PnC_Consent_contracts) · [`EV_PnC_Consent_registry`](https://github.com/COPUR/EV_PnC_Consent_registry) · [`EV_PnC_Consent_decision`](https://github.com/COPUR/EV_PnC_Consent_decision) · [`EV_PnC_Consent_testkit`](https://github.com/COPUR/EV_PnC_Consent_testkit) · [`EV_PnC_Consent_docs`](https://github.com/COPUR/EV_PnC_Consent_docs)
-- **Private Enterprise Repositories (No Public Link):** `EV_PnC_Consent_infra`
+- **Public Repositories:** [`EV_PnC_Consent_contracts`](https://github.com/COPUR/EV_PnC_Consent_contracts) · [`EV_PnC_Consent_registry`](https://github.com/COPUR/EV_PnC_Consent_registry) · [`EV_PnC_Consent_decision`](https://github.com/COPUR/EV_PnC_Consent_decision) · [`EV_PnC_Consent_testkit`](https://github.com/COPUR/EV_PnC_Consent_testkit) · [`EV_PnC_Consent_docs`](https://github.com/COPUR/EV_PnC_Consent_docs) · [`EV_PnC_Consent_infra`](https://github.com/COPUR/EV_PnC_Consent_infra)
 - **Verifiable Proof & Briefs:** [Contracts & Spec: Regulator Consent OpenAPI/AsyncAPI/Avro SSOT](https://github.com/COPUR/EV_PnC_Consent_contracts#readme) · [Testkit / Simulator: Regulator Consent Conformance Testkit (31/31 RC-*)](https://github.com/COPUR/EV_PnC_Consent_testkit) · [ADR / Benchmark: TR-05 Cross-Border Safeguards Sign-Off](https://github.com/COPUR/EV_PnC_Consent_docs/blob/main/compliance/tr-05-governance-signoff-record.md) · [C4 Architecture Brief: Consent Authority & TR-05 C4 Brief](./briefs/suite-07-consent-ev-pnc.md)
 
 #### Suite 8: Wallet PnC EV — Fintech & CPO Wallet + Loyalty Platform
@@ -109,7 +147,7 @@ Building **enterprise-grade software products and platforms** across **Agentic A
 - **Product Value:** Combines public CAN bus exploration/FSD mod tooling, Pre-Delivery Inspection mobile workflows (PreFlight_PDI), offline bench CAN simulation, and Fleet Telemetry driver intelligence (EV Geek Stats).
 - **Controlled Offline CAN Bench Simulation:** Separates public CAN mod tooling from private offline bench replay and TDD rewrite verification.
 - **Delivery Inspection & Official Fleet Telemetry:** Pairs PreFlight_PDI cross-platform mobile inspection with the EV Geek Stats official Tesla Fleet Telemetry design.
-- **Public Repositories:** [`tesla-can-mod`](https://github.com/COPUR/tesla-can-mod) · [`tesla-fsd-can-mod`](https://github.com/COPUR/tesla-fsd-can-mod) · [`tesla-open-can-mod`](https://github.com/COPUR/tesla-open-can-mod) · [`PreFlight_PDI`](https://github.com/COPUR/PreFlight_PDI)
+- **Public Repositories:** [`PreFlight_PDI`](https://github.com/COPUR/PreFlight_PDI)
 - **Private Enterprise Repositories (No Public Link):** `tesla-can-explorer-testing-only`
 - **In Design / Roadmap:** `EV Geek Stats` (IN_DESIGN)
 - **Verifiable Proof & Briefs:** [Quickstart: PreFlight_PDI Mobile App README](https://github.com/COPUR/PreFlight_PDI#readme)
@@ -131,6 +169,22 @@ Building **enterprise-grade software products and platforms** across **Agentic A
 
 ---
 
+## Contributions / forks I study
+
+These are public forks of other authors' or foundations' repositories. I keep them for study and reference. They are **not** COPUR product suites.
+
+- [`ai-governance-framework`](https://github.com/COPUR/ai-governance-framework) — fork of [finos/ai-governance-framework](https://github.com/finos/ai-governance-framework). Governance framework for onboarding, building, and operating compliant AI solutions in financial services.
+- [`architecture-as-code`](https://github.com/COPUR/architecture-as-code) — fork of [finos/architecture-as-code](https://github.com/finos/architecture-as-code). Version-controlled, machine-readable software architecture models and governance automation.
+- [`common-cloud-controls`](https://github.com/COPUR/common-cloud-controls) — fork of [finos/common-cloud-controls](https://github.com/finos/common-cloud-controls). Financial-sector cloud control mappings and regulatory baseline definitions.
+- [`ai-agent-protocols`](https://github.com/COPUR/ai-agent-protocols) — fork of [glaforge/ai-agent-protocols](https://github.com/glaforge/ai-agent-protocols). Hands-on demonstrations of Google ADK, MCP, A2A, ACP, Quarkus, and LangChain4j interoperability.
+- [`jeff`](https://github.com/COPUR/jeff) — fork of [logan-markewich/jeff](https://github.com/logan-markewich/jeff). Drop-in self-hosted implementation of TypeSafe's jev System One API powered by GLiFormer (400M) and local Qwen escalation.
+- [`camunda8-banking-poc`](https://github.com/COPUR/camunda8-banking-poc) — fork of [cherro0125/camunda8-banking-poc](https://github.com/cherro0125/camunda8-banking-poc). Banking process orchestration proof-of-concept on Camunda 8.
+- [`tesla-can-mod`](https://github.com/COPUR/tesla-can-mod) — fork of [tuncasoftbildik/tesla-can-mod](https://github.com/tuncasoftbildik/tesla-can-mod). Public CAN bus exploration and message decoding tooling.
+- [`tesla-fsd-can-mod`](https://github.com/COPUR/tesla-fsd-can-mod) — fork of [jvanakker/tesla-fsd-can-mod](https://github.com/jvanakker/tesla-fsd-can-mod). Public FSD CAN analysis module.
+- [`tesla-open-can-mod`](https://github.com/COPUR/tesla-open-can-mod) — fork of [1-v-1/tesla-open-can-mod](https://github.com/1-v-1/tesla-open-can-mod). Open CAN signal definitions and tooling.
+
+---
+
 ## Enterprise Engineering Standards Across All Products
 
 | Pillar | Implementation Standard |
@@ -142,4 +196,4 @@ Building **enterprise-grade software products and platforms** across **Agentic A
 
 ---
 
-Generated deterministically from [`catalog/portfolio-catalog.json`](./catalog/portfolio-catalog.json). See [PROJECTS.md](./PROJECTS.md) or visit [https://copur.github.io/](https://copur.github.io/).
+Generated deterministically from [`catalog/portfolio-catalog.json`](./catalog/portfolio-catalog.json) (revision 2026-12-07.1). See [PROJECTS.md](./PROJECTS.md) or visit [https://copur.github.io/](https://copur.github.io/).

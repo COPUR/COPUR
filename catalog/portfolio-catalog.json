@@ -1,9 +1,9 @@
 {
   "$schema": "./portfolio-catalog.schema.json",
   "metadata": {
-    "schemaVersion": "1.0.0",
-    "catalogRevision": "2026-11-30.1",
-    "lastVerifiedAt": "2026-11-30T09:00:00Z",
+    "schemaVersion": "1.1.0",
+    "catalogRevision": "2026-12-07.1",
+    "lastVerifiedAt": "2026-12-07T05:40:00Z",
     "owner": {
       "name": "Ali Çopur",
       "githubHandle": "COPUR",
@@ -17,7 +17,117 @@
       "githubDiscoveryCommand": "gh api --paginate",
       "publicLinkRule": "PUBLIC_REPOS_ONLY",
       "hygienePolicyRef": "CI_HYGIENE_POLICY_PROFILE"
-    }
+    },
+    "featuredShowcase": [
+      {
+        "repoId": "agap-agentic-architecture-platform",
+        "category": "Enterprise architecture & agentic platforms",
+        "categoryOrder": 1,
+        "valueProposition": "TOGAF-to-DORA lifecycle: architecture decisions become a reversible product backlog with human-approved promotion, OpenTelemetry, and DORA evidence. Draft MVP — architecture pack; runnable PoC is next.",
+        "techStack": "TOGAF ADM, Temporal, Kafka, C4, ADRs",
+        "pin": true,
+        "projectTitle": "AGAP — Agentic Architecture Platform"
+      },
+      {
+        "repoId": "opf-agentive-platform-v4",
+        "category": "API & Open Finance",
+        "categoryOrder": 2,
+        "valueProposition": "Agentive translation layer between Open Finance channels and core-banking constraints: Temporal agents, model cascades, FAPI2, RFC 8594 Sunset, and OTel.",
+        "techStack": "Java 26, Temporal, FAPI2, pgvector, OTel",
+        "pin": true,
+        "projectTitle": "OPF V4 — Agentive Open Finance (BaaS)"
+      },
+      {
+        "repoId": "opf-agentive-platform",
+        "category": "API & Open Finance",
+        "categoryOrder": 2,
+        "valueProposition": "Earlier public reference for the same Open Finance agentive platform (C4 context and contracts).",
+        "techStack": "Java, Temporal, Open Finance APIs",
+        "pin": false,
+        "projectTitle": "OPF V2 — Public reference baseline"
+      },
+      {
+        "repoId": "fintechbankx-openapi-catalog",
+        "category": "API & Open Finance",
+        "categoryOrder": 2,
+        "valueProposition": "Single-source OpenAPI governance catalog for the FinTechBankX platform.",
+        "techStack": "OpenAPI, contract governance",
+        "pin": false,
+        "projectTitle": "OpenAPI catalog"
+      },
+      {
+        "repoId": "enterprise-loan-management-system",
+        "category": "Banking & lending",
+        "categoryOrder": 3,
+        "valueProposition": "Loan lifecycle platform with hexagonal / DDD bounded contexts, FAPI cache design, and 12-factor delivery.",
+        "techStack": "Java 26, Spring Boot 4, PostgreSQL, Kafka, Kubernetes",
+        "pin": true,
+        "projectTitle": "Enterprise Loan Management"
+      },
+      {
+        "repoId": "masrufi-framework",
+        "category": "Banking & lending",
+        "categoryOrder": 3,
+        "valueProposition": "Sharia-compliant financing models (Istisna, Ijarah, Qard Hassan) with hexagonal architecture and regulatory controls.",
+        "techStack": "Java, DDD, hexagonal architecture",
+        "pin": true,
+        "projectTitle": "MasruFi Framework"
+      },
+      {
+        "repoId": "fintechbankx-loan-lifecycle-core",
+        "category": "Banking & lending",
+        "categoryOrder": 3,
+        "valueProposition": "Contract-governed loan lifecycle service in the FinTechBankX lending bounded context.",
+        "techStack": "Java, DDD/EDA",
+        "pin": false,
+        "projectTitle": "Loan lifecycle core"
+      },
+      {
+        "repoId": "demo-camunda-k8s",
+        "category": "Banking & lending",
+        "categoryOrder": 3,
+        "valueProposition": "Camunda 8 on Kubernetes for instant payment exceptions: PII-free workflow state, idempotent ledger capture, per-provider OIDC.",
+        "techStack": "Java, Camunda 8, Keycloak, Kubernetes",
+        "pin": false,
+        "projectTitle": "Instant payment orchestrator"
+      },
+      {
+        "repoId": "ev-pnc-consent-contracts",
+        "category": "EV charging, consent & roaming",
+        "categoryOrder": 4,
+        "valueProposition": "Single source of truth for a regulator-sponsored Plug & Charge consent authority (OpenAPI, AsyncAPI, Avro).",
+        "techStack": "OpenAPI, AsyncAPI, Avro, Java",
+        "pin": true,
+        "projectTitle": "PnC Consent contracts"
+      },
+      {
+        "repoId": "ev-pnc-consent-testkit",
+        "category": "EV charging, consent & roaming",
+        "categoryOrder": 4,
+        "valueProposition": "Conformance and end-to-end tests for the consent authority (RC-* suite).",
+        "techStack": "Java, Testcontainers, k6",
+        "pin": false,
+        "projectTitle": "PnC Consent testkit"
+      },
+      {
+        "repoId": "ev-pnc-simulator",
+        "category": "EV charging, consent & roaming",
+        "categoryOrder": 4,
+        "valueProposition": "End-to-end harness: OCPI CPO, ISO 15118 EV/charger, hub mocks, failure injection, corridor trip replays.",
+        "techStack": "Go, OCPI, ISO 15118, containers",
+        "pin": true,
+        "projectTitle": "Wallet PnC simulator"
+      },
+      {
+        "repoId": "ev-pnc-hub-gateway",
+        "category": "EV charging, consent & roaming",
+        "categoryOrder": 4,
+        "valueProposition": "Roaming hub adapters behind canonical ports (Hubject OICP/OPCP, GIREVE OCPI).",
+        "techStack": "Java, OCPI, OICP",
+        "pin": false,
+        "projectTitle": "Roaming hub gateway"
+      }
+    ]
   },
   "engineeringStandards": [
     {
@@ -112,9 +222,25 @@
           "description": "47/47 governed COPUR/* repositories standardized with delete_branch_on_merge, allow_squash_merge, Dependabot vulnerability alerts & automated security fixes, and artifact guardrails."
         }
       ],
-      "techStack": ["Java 26 / Spring Boot", "TypeScript", "TOGAF ADM / BDAT", "FAPI2 / DPoP", "MCP / A2A / ADK", "Architecture-as-Code"],
-      "tags": ["Agent = Model + Harness", "TOGAF ADM", "CBUAE / PCI-DSS v4", "47/47 Repo Hygiene"],
-      "standardIds": ["deterministic-sandwich", "contract-first-governance", "zero-trust-residency"]
+      "techStack": [
+        "Java 26 / Spring Boot",
+        "TypeScript",
+        "TOGAF ADM / BDAT",
+        "FAPI2 / DPoP",
+        "MCP / A2A / ADK",
+        "Architecture-as-Code"
+      ],
+      "tags": [
+        "Agent = Model + Harness",
+        "TOGAF ADM",
+        "CBUAE / PCI-DSS v4",
+        "47/47 Repo Hygiene"
+      ],
+      "standardIds": [
+        "deterministic-sandwich",
+        "contract-first-governance",
+        "zero-trust-residency"
+      ]
     },
     {
       "suiteId": "suite-02-jeff-book-to-skill",
@@ -140,9 +266,23 @@
           "description": "Transforms technical books into umbrella-and-vertical agent skills supporting a six-role enterprise engineering squad."
         }
       ],
-      "techStack": ["Python", "uv", "GLiFormer (400M)", "LM Studio (Qwen)", "PreToolUse Hooks"],
-      "tags": ["GLiFormer 400M", "Local Qwen", "Zero-Egress", "Python / uv"],
-      "standardIds": ["deterministic-sandwich", "air-gapped-on-prem-ai"]
+      "techStack": [
+        "Python",
+        "uv",
+        "GLiFormer (400M)",
+        "LM Studio (Qwen)",
+        "PreToolUse Hooks"
+      ],
+      "tags": [
+        "GLiFormer 400M",
+        "Local Qwen",
+        "Zero-Egress",
+        "Python / uv"
+      ],
+      "standardIds": [
+        "deterministic-sandwich",
+        "air-gapped-on-prem-ai"
+      ]
     },
     {
       "suiteId": "suite-03-opf",
@@ -172,9 +312,27 @@
           "description": "Wave 2–3 conformance delivering FAPI2 PKCE/JARM/JWE crypto, RFC 8594 Sunset/Deprecation filters, Developer Portal Sandbox, and OTel/Grafana telemetry."
         }
       ],
-      "techStack": ["Temporal.io", "pgvector", "Model Cascades (MoE)", "Java 26", "FAPI2 / DPoP", "OpenTelemetry / Grafana", "RFC 8594 Sunset", "PostgreSQL"],
-      "tags": ["Agentive BaaS", "FAPI2 PKCE/JARM", "Temporal / pgvector", "OTel / RFC 8594"],
-      "standardIds": ["deterministic-sandwich", "zero-trust-residency", "air-gapped-on-prem-ai"]
+      "techStack": [
+        "Temporal.io",
+        "pgvector",
+        "Model Cascades (MoE)",
+        "Java 26",
+        "FAPI2 / DPoP",
+        "OpenTelemetry / Grafana",
+        "RFC 8594 Sunset",
+        "PostgreSQL"
+      ],
+      "tags": [
+        "Agentive BaaS",
+        "FAPI2 PKCE/JARM",
+        "Temporal / pgvector",
+        "OTel / RFC 8594"
+      ],
+      "standardIds": [
+        "deterministic-sandwich",
+        "zero-trust-residency",
+        "air-gapped-on-prem-ai"
+      ]
     },
     {
       "suiteId": "suite-04-instant-payment-bpo",
@@ -200,9 +358,24 @@
           "description": "Enforces dedicated audience tokens per downstream provider, restricted Pod Security, default-deny NetworkPolicy, and one-command K8s install."
         }
       ],
-      "techStack": ["Camunda 8.10", "Java 26", "Gradle", "Keycloak 26.7", "Kubernetes / Helm", "PostgreSQL 17.6"],
-      "tags": ["Camunda 8.10", "Java 26", "Keycloak OIDC", "Kubernetes"],
-      "standardIds": ["contract-first-governance", "zero-trust-residency"]
+      "techStack": [
+        "Camunda 8.10",
+        "Java 26",
+        "Gradle",
+        "Keycloak 26.7",
+        "Kubernetes / Helm",
+        "PostgreSQL 17.6"
+      ],
+      "tags": [
+        "Camunda 8.10",
+        "Java 26",
+        "Keycloak OIDC",
+        "Kubernetes"
+      ],
+      "standardIds": [
+        "contract-first-governance",
+        "zero-trust-residency"
+      ]
     },
     {
       "suiteId": "suite-05-fintechbankx-core-masrufi",
@@ -228,9 +401,23 @@
           "description": "Encodes Istisna, Ijarah, and Qard Hassan contracts with crypto-banking primitives via DDD and Hexagonal Architecture."
         }
       ],
-      "techStack": ["Java", "Spring Boot", "MongoDB", "PostgreSQL", "DDD / Hexagonal"],
-      "tags": ["Loan Lifecycle", "Accounts & Ledger", "KYC Core", "MasruFi"],
-      "standardIds": ["contract-first-governance", "zero-trust-residency"]
+      "techStack": [
+        "Java",
+        "Spring Boot",
+        "MongoDB",
+        "PostgreSQL",
+        "DDD / Hexagonal"
+      ],
+      "tags": [
+        "Loan Lifecycle",
+        "Accounts & Ledger",
+        "KYC Core",
+        "MasruFi"
+      ],
+      "standardIds": [
+        "contract-first-governance",
+        "zero-trust-residency"
+      ]
     },
     {
       "suiteId": "suite-06-fintechbankx-cloud-governance",
@@ -256,9 +443,24 @@
           "description": "Reusable Terraform modules, CI/CD templates, Service Mesh policies, Keycloak/LDAP IAM, and Kafka streaming infrastructure."
         }
       ],
-      "techStack": ["Terraform", "Kubernetes", "Keycloak / LDAP", "Service Mesh", "Kafka", "OpenAPI / AsyncAPI"],
-      "tags": ["Terraform", "Kafka", "Service Mesh", "OpenAPI / AsyncAPI"],
-      "standardIds": ["contract-first-governance", "zero-trust-residency"]
+      "techStack": [
+        "Terraform",
+        "Kubernetes",
+        "Keycloak / LDAP",
+        "Service Mesh",
+        "Kafka",
+        "OpenAPI / AsyncAPI"
+      ],
+      "tags": [
+        "Terraform",
+        "Kafka",
+        "Service Mesh",
+        "OpenAPI / AsyncAPI"
+      ],
+      "standardIds": [
+        "contract-first-governance",
+        "zero-trust-residency"
+      ]
     },
     {
       "suiteId": "suite-07-consent-ev-pnc",
@@ -288,9 +490,24 @@
           "description": "Redacted EV_PnC_Consent_infra targets Türkiye dual-region Managed K8s (tr-istanbul-1 + tr-ankara-1) with Strimzi Kafka 4.x KRaft and RPO <= 5 min."
         }
       ],
-      "techStack": ["OpenAPI / AsyncAPI", "Apicurio Avro", "Java 26 / Boot 4", "Kafka 4.x KRaft", "Türkiye Dual-Region K8s", "TR-05 / RC-SFG"],
-      "tags": ["Centralized Regulator", "TR-05 Safeguards", "Apicurio Avro", "ADR-0020 K8s"],
-      "standardIds": ["contract-first-governance", "zero-trust-residency"]
+      "techStack": [
+        "OpenAPI / AsyncAPI",
+        "Apicurio Avro",
+        "Java 26 / Boot 4",
+        "Kafka 4.x KRaft",
+        "Türkiye Dual-Region K8s",
+        "TR-05 / RC-SFG"
+      ],
+      "tags": [
+        "Centralized Regulator",
+        "TR-05 Safeguards",
+        "Apicurio Avro",
+        "ADR-0020 K8s"
+      ],
+      "standardIds": [
+        "contract-first-governance",
+        "zero-trust-residency"
+      ]
     },
     {
       "suiteId": "suite-08-wallet-pnc-ev",
@@ -320,9 +537,25 @@
           "description": "Türkiye dual-region K8s (tr-istanbul-1 + tr-ankara-1), Strimzi Kafka 4.x KRaft, TR-17 static egress onboarding (EV_PNC_infra PRIVATE), and end-to-end simulator."
         }
       ],
-      "techStack": ["Java 26 / Boot 4.1.2", "Go 1.27", "OCPI 2.3 / Hub Gateway", "Kafka 4.x KRaft", "RFC 8594 / OTel", "ADR-0020 K8s", "Terraform / Helm"],
-      "tags": ["Fintech / CPO Wallet", "Java 26 / Boot 4.1.2", "Go 1.27 Planner", "9-Pillar / ADR-0020"],
-      "standardIds": ["contract-first-governance", "zero-trust-residency"]
+      "techStack": [
+        "Java 26 / Boot 4.1.2",
+        "Go 1.27",
+        "OCPI 2.3 / Hub Gateway",
+        "Kafka 4.x KRaft",
+        "RFC 8594 / OTel",
+        "ADR-0020 K8s",
+        "Terraform / Helm"
+      ],
+      "tags": [
+        "Fintech / CPO Wallet",
+        "Java 26 / Boot 4.1.2",
+        "Go 1.27 Planner",
+        "9-Pillar / ADR-0020"
+      ],
+      "standardIds": [
+        "contract-first-governance",
+        "zero-trust-residency"
+      ]
     },
     {
       "suiteId": "suite-09-ev-telemetry-can",
@@ -348,9 +581,23 @@
           "description": "Pairs PreFlight_PDI cross-platform mobile inspection with the EV Geek Stats official Tesla Fleet Telemetry design."
         }
       ],
-      "techStack": ["CAN Bus", "Python / pytest", "iOS & Android", "Prisma", "Tesla Fleet Telemetry"],
-      "tags": ["CAN Bus", "PreFlight PDI", "Offline Bench Sim", "Fleet Telemetry"],
-      "standardIds": ["deterministic-sandwich", "zero-trust-residency"]
+      "techStack": [
+        "CAN Bus",
+        "Python / pytest",
+        "iOS & Android",
+        "Prisma",
+        "Tesla Fleet Telemetry"
+      ],
+      "tags": [
+        "CAN Bus",
+        "PreFlight PDI",
+        "Offline Bench Sim",
+        "Fleet Telemetry"
+      ],
+      "standardIds": [
+        "deterministic-sandwich",
+        "zero-trust-residency"
+      ]
     },
     {
       "suiteId": "suite-10-serverless-news-observability",
@@ -376,9 +623,25 @@
           "description": "Exposes dashboard-service (Node.js, Prisma, Docker) as a public standalone repository decoupled from private ingestion agents."
         }
       ],
-      "techStack": ["Go", "AWS Serverless", "Node.js 20+", "TypeScript", "Prisma", "Docker"],
-      "tags": ["Go / AWS Serverless", "Dashboard Service", "Node.js 20+", "Prisma"],
-      "standardIds": ["deterministic-sandwich", "contract-first-governance", "zero-trust-residency"]
+      "techStack": [
+        "Go",
+        "AWS Serverless",
+        "Node.js 20+",
+        "TypeScript",
+        "Prisma",
+        "Docker"
+      ],
+      "tags": [
+        "Go / AWS Serverless",
+        "Dashboard Service",
+        "Node.js 20+",
+        "Prisma"
+      ],
+      "standardIds": [
+        "deterministic-sandwich",
+        "contract-first-governance",
+        "zero-trust-residency"
+      ]
     }
   ],
   "repositories": [
@@ -394,8 +657,10 @@
       "maturityTier": "PUBLIC_REFERENCE_BASELINE",
       "roleInSuite": "Financial AI Governance Framework",
       "summary": "Governance framework for onboarding, building, and operating compliant AI solutions in financial services.",
-      "verificationNote": null,
-      "displayOrder": 1
+      "verificationNote": "Public fork of finos/ai-governance-framework kept for study; not a COPUR product.",
+      "displayOrder": 1,
+      "contributionKind": "STUDY_FORK",
+      "upstreamRepo": "finos/ai-governance-framework"
     },
     {
       "repoId": "architecture-as-code",
@@ -409,8 +674,10 @@
       "maturityTier": "PUBLIC_REFERENCE_BASELINE",
       "roleInSuite": "Machine-Readable Architecture-as-Code",
       "summary": "Version-controlled, machine-readable software architecture models and governance automation.",
-      "verificationNote": null,
-      "displayOrder": 2
+      "verificationNote": "Public fork of finos/architecture-as-code kept for study; not a COPUR product.",
+      "displayOrder": 2,
+      "contributionKind": "STUDY_FORK",
+      "upstreamRepo": "finos/architecture-as-code"
     },
     {
       "repoId": "common-cloud-controls",
@@ -424,8 +691,10 @@
       "maturityTier": "PUBLIC_REFERENCE_BASELINE",
       "roleInSuite": "FINOS Common Cloud Controls",
       "summary": "Financial-sector cloud control mappings and regulatory baseline definitions.",
-      "verificationNote": null,
-      "displayOrder": 3
+      "verificationNote": "Public fork of finos/common-cloud-controls kept for study; not a COPUR product.",
+      "displayOrder": 3,
+      "contributionKind": "STUDY_FORK",
+      "upstreamRepo": "finos/common-cloud-controls"
     },
     {
       "repoId": "ai-agent-protocols",
@@ -434,13 +703,31 @@
       "displayName": "ai-agent-protocols",
       "shortLabel": "ai-agent-protocols",
       "canonicalSuiteId": "suite-01-agentive-ea",
-      "referencedBySuites": ["suite-03-opf"],
+      "referencedBySuites": [],
       "visibility": "PUBLIC",
       "maturityTier": "PUBLIC_REFERENCE_BASELINE",
       "roleInSuite": "Multi-Protocol Agent Interoperability (ADK / MCP / A2A)",
       "summary": "Hands-on demonstrations of Google ADK, MCP, A2A, ACP, Quarkus, and LangChain4j interoperability.",
+      "verificationNote": "Public fork of glaforge/ai-agent-protocols kept for study; not a COPUR product.",
+      "displayOrder": 4,
+      "contributionKind": "STUDY_FORK",
+      "upstreamRepo": "glaforge/ai-agent-protocols"
+    },
+    {
+      "repoId": "agap-agentic-architecture-platform",
+      "entryKind": "GITHUB_REPO",
+      "githubRepoName": "AGAP-Agentic-Architecture-Platform",
+      "displayName": "AGAP — Agentic Architecture Platform",
+      "shortLabel": "AGAP",
+      "canonicalSuiteId": "suite-01-agentive-ea",
+      "referencedBySuites": [],
+      "visibility": "PUBLIC",
+      "maturityTier": "PUBLIC_REFERENCE_BASELINE",
+      "roleInSuite": "TOGAF-to-DORA Agentic Architecture Platform",
+      "summary": "TOGAF-to-DORA agentic architecture platform: architecture decisions become a reversible product backlog with human-approved promotion and DORA evidence. Draft MVP — architecture pack.",
       "verificationNote": null,
-      "displayOrder": 4
+      "displayOrder": 1,
+      "contributionKind": "ORIGINAL"
     },
     {
       "repoId": "ea-agentive-platform-v3",
@@ -544,8 +831,10 @@
       "maturityTier": "RUNNABLE_K8S_CLI_DEMO",
       "roleInSuite": "Self-Hosted AI Tool-Call Firewall",
       "summary": "Drop-in self-hosted implementation of TypeSafe's jev System One API powered by GLiFormer (400M) and local Qwen escalation.",
-      "verificationNote": null,
-      "displayOrder": 1
+      "verificationNote": "Public fork of logan-markewich/jeff kept for study; not a COPUR product.",
+      "displayOrder": 1,
+      "contributionKind": "STUDY_FORK",
+      "upstreamRepo": "logan-markewich/jeff"
     },
     {
       "repoId": "book-to-skill",
@@ -597,15 +886,16 @@
       "entryKind": "GITHUB_REPO",
       "githubRepoName": "OPF_Agentive_Platform_V4",
       "displayName": "OPF_Agentive_Platform_V4",
-      "shortLabel": null,
+      "shortLabel": "OPF V4",
       "canonicalSuiteId": "suite-03-opf",
       "referencedBySuites": [],
-      "visibility": "PRIVATE",
-      "maturityTier": "GOVERNED_PRIVATE_ENTERPRISE_BASELINE",
+      "visibility": "PUBLIC",
+      "maturityTier": "CONTRACT_FIRST_ECOSYSTEM",
       "roleInSuite": "V4 Regulated Open Finance & 9-Pillar Baseline",
-      "summary": "6-pillar AI-native Open Finance baseline with FAPI2 PKCE/JARM/JWE, RFC 8594 Sunset filter, Developer Sandbox API, and OTel/Grafana pack.",
+      "summary": "Agentive Open Finance (BaaS) platform: Temporal-orchestrated agents, model cascades, and FAPI2 security as a translation layer over core-banking constraints.",
       "verificationNote": null,
-      "displayOrder": 2
+      "displayOrder": 2,
+      "contributionKind": "ORIGINAL"
     },
     {
       "repoId": "opf-agentive-platform-v3",
@@ -664,8 +954,10 @@
       "maturityTier": "PUBLIC_REFERENCE_BASELINE",
       "roleInSuite": "Camunda 8 Banking POC",
       "summary": "Banking process orchestration proof-of-concept on Camunda 8.",
-      "verificationNote": null,
-      "displayOrder": 3
+      "verificationNote": "Public fork of cherro0125/camunda8-banking-poc kept for study; not a COPUR product.",
+      "displayOrder": 3,
+      "contributionKind": "STUDY_FORK",
+      "upstreamRepo": "cherro0125/camunda8-banking-poc"
     },
     {
       "repoId": "fintechbankx-loan-lifecycle-core",
@@ -717,30 +1009,32 @@
       "entryKind": "GITHUB_REPO",
       "githubRepoName": "enterprise-loan-management-system",
       "displayName": "enterprise-loan-management-system",
-      "shortLabel": null,
+      "shortLabel": "ELMS",
       "canonicalSuiteId": "suite-05-fintechbankx-core-masrufi",
       "referencedBySuites": [],
-      "visibility": "PRIVATE",
-      "maturityTier": "GOVERNED_PRIVATE_ENTERPRISE_BASELINE",
-      "roleInSuite": "Enterprise Loan & Open Finance Authority",
-      "summary": "Full-scale private repository for banking, lending, payments, Islamic finance, and Open Finance.",
+      "visibility": "PUBLIC",
+      "maturityTier": "PUBLIC_REFERENCE_BASELINE",
+      "roleInSuite": "Enterprise Loan Lifecycle Platform",
+      "summary": "Enterprise loan lifecycle platform with hexagonal / DDD bounded contexts, FAPI-oriented API design, and 12-factor delivery on Java 26 and Spring Boot 4.",
       "verificationNote": null,
-      "displayOrder": 4
+      "displayOrder": 4,
+      "contributionKind": "ORIGINAL"
     },
     {
       "repoId": "masrufi-framework",
       "entryKind": "GITHUB_REPO",
       "githubRepoName": "MasruFi_Framework",
       "displayName": "MasruFi_Framework",
-      "shortLabel": null,
+      "shortLabel": "MasruFi",
       "canonicalSuiteId": "suite-05-fintechbankx-core-masrufi",
       "referencedBySuites": [],
-      "visibility": "PRIVATE",
-      "maturityTier": "GOVERNED_PRIVATE_ENTERPRISE_BASELINE",
+      "visibility": "PUBLIC",
+      "maturityTier": "PUBLIC_REFERENCE_BASELINE",
       "roleInSuite": "Sharia-Compliant Digital Finance Engine",
-      "summary": "DDD & Hexagonal Architecture engine implementing Istisna, Ijarah, and Qard Hassan with crypto-banking concepts.",
+      "summary": "Sharia-compliant financing framework implementing Istisna, Ijarah, and Qard Hassan with hexagonal architecture and regulatory controls.",
       "verificationNote": null,
-      "displayOrder": 5
+      "displayOrder": 5,
+      "contributionKind": "ORIGINAL"
     },
     {
       "repoId": "fintechbankx-iam-keycloak",
@@ -869,7 +1163,9 @@
       "displayName": "fintechbankx-governance-architecture-enablement-adr-runbooks",
       "shortLabel": "adr-runbooks",
       "canonicalSuiteId": "suite-06-fintechbankx-cloud-governance",
-      "referencedBySuites": ["suite-01-agentive-ea"],
+      "referencedBySuites": [
+        "suite-01-agentive-ea"
+      ],
       "visibility": "PUBLIC",
       "maturityTier": "PUBLIC_REFERENCE_BASELINE",
       "roleInSuite": "Architecture Board ADR Runbooks",
@@ -972,15 +1268,16 @@
       "entryKind": "GITHUB_REPO",
       "githubRepoName": "EV_PnC_Consent_infra",
       "displayName": "EV_PnC_Consent_infra",
-      "shortLabel": null,
+      "shortLabel": "Consent infra",
       "canonicalSuiteId": "suite-07-consent-ev-pnc",
       "referencedBySuites": [],
-      "visibility": "PRIVATE",
-      "maturityTier": "GOVERNED_PRIVATE_ENTERPRISE_BASELINE",
-      "roleInSuite": "Consent Dual-Region IaC & WORM DR (Private)",
-      "summary": "Redacted private IaC and Türkiye dual-region DR runbooks (400-day WORM storage, KMS partitions) reusing EV_PNC_infra-modules.",
+      "visibility": "PUBLIC",
+      "maturityTier": "PUBLIC_REFERENCE_BASELINE",
+      "roleInSuite": "Consent Dual-Region IaC & WORM DR",
+      "summary": "Consent-authority infrastructure as code for Türkiye dual-region Kubernetes and WORM DR, reusing shared EV PnC modules.",
       "verificationNote": null,
-      "displayOrder": 6
+      "displayOrder": 6,
+      "contributionKind": "ORIGINAL"
     },
     {
       "repoId": "ev-pnc-hub-gateway",
@@ -1219,8 +1516,10 @@
       "maturityTier": "PUBLIC_REFERENCE_BASELINE",
       "roleInSuite": "CAN Bus Exploration Tooling",
       "summary": "Public CAN bus exploration and message decoding tooling.",
-      "verificationNote": null,
-      "displayOrder": 1
+      "verificationNote": "Public fork of tuncasoftbildik/tesla-can-mod kept for study; not a COPUR product.",
+      "displayOrder": 1,
+      "contributionKind": "STUDY_FORK",
+      "upstreamRepo": "tuncasoftbildik/tesla-can-mod"
     },
     {
       "repoId": "tesla-fsd-can-mod",
@@ -1234,8 +1533,10 @@
       "maturityTier": "PUBLIC_REFERENCE_BASELINE",
       "roleInSuite": "FSD CAN Tooling",
       "summary": "Public FSD CAN analysis module.",
-      "verificationNote": null,
-      "displayOrder": 2
+      "verificationNote": "Public fork of jvanakker/tesla-fsd-can-mod kept for study; not a COPUR product.",
+      "displayOrder": 2,
+      "contributionKind": "STUDY_FORK",
+      "upstreamRepo": "jvanakker/tesla-fsd-can-mod"
     },
     {
       "repoId": "tesla-open-can-mod",
@@ -1249,8 +1550,10 @@
       "maturityTier": "PUBLIC_REFERENCE_BASELINE",
       "roleInSuite": "Open CAN Signals Module",
       "summary": "Open CAN signal definitions and tooling.",
-      "verificationNote": null,
-      "displayOrder": 3
+      "verificationNote": "Public fork of 1-v-1/tesla-open-can-mod kept for study; not a COPUR product.",
+      "displayOrder": 3,
+      "contributionKind": "STUDY_FORK",
+      "upstreamRepo": "1-v-1/tesla-open-can-mod"
     },
     {
       "repoId": "preflight-pdi",
@@ -1474,11 +1777,11 @@
       "suiteId": "suite-01-agentive-ea",
       "evidenceType": "CONTRACT_SPEC",
       "targetKind": "PUBLIC_GITHUB_REPO",
-      "repoId": "ai-governance-framework",
+      "repoId": "agap-agentic-architecture-platform",
       "pathOrFragment": "#readme",
       "assetId": null,
-      "title": "AI Governance Framework Baseline",
-      "summary": "Public financial AI governance repository anchoring controls referenced by Suite 1.",
+      "title": "AGAP Architecture Pack",
+      "summary": "Public TOGAF-to-DORA architecture pack, ADRs, and MVP analysis for the agentic architecture platform.",
       "displayOrder": 1
     },
     {
@@ -1501,8 +1804,8 @@
       "repoId": "jeff",
       "pathOrFragment": "#readme",
       "assetId": null,
-      "title": "Jeff Self-Hosted GLiFormer Quickstart",
-      "summary": "Public repo README, bench suite, and PreToolUse guardrail setup.",
+      "title": "Jeff study fork (upstream quickstart)",
+      "summary": "Study fork of logan-markewich/jeff; not a COPUR product. README covers the self-hosted GLiFormer / PreToolUse setup.",
       "displayOrder": 1
     },
     {
