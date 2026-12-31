@@ -1961,7 +1961,7 @@
       "pathOrFragment": "/blob/main/docs/adr/0020-turkiye-dual-region-managed-k8s-hosting.md",
       "assetId": null,
       "title": "ADR-0020 Türkiye Dual-Region K8s Hosting",
-      "summary": "Accepted P1-02 decision for tr-istanbul-1 + tr-ankara-1 Managed Kubernetes and Strimzi Kafka 4.x KRaft.",
+      "summary": "Accepted P1-02 decision for tr-1 + tr-ankara-1 Managed Kubernetes and Strimzi Kafka 4.x KRaft.",
       "displayOrder": 3
     },
     {
