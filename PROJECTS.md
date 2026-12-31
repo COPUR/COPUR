@@ -194,7 +194,7 @@ Related public modules in the same programmes, including recently opened consent
 - **Proof & Verification:**
   - [Contracts & Spec — Wallet PnC Hub Contracts](https://github.com/COPUR/EV_PNC_hub-contracts): Public Fintech/CPO wallet hub contracts paired with OCPI eMSP adapters.
   - [Testkit / Simulator — Wallet PnC EV Simulator](https://github.com/COPUR/EV_PNC_simulator): Executable simulator for Fintech/CPO charging and roaming workflows.
-  - [ADR / Benchmark — ADR-0020 Türkiye Dual-Region K8s Hosting](https://github.com/COPUR/EV_PNC_docs/blob/main/docs/adr/0020-turkiye-dual-region-managed-k8s-hosting.md): Accepted P1-02 decision for tr-istanbul-1 + tr-ankara-1 Managed Kubernetes and Strimzi Kafka 4.x KRaft.
+  - [ADR / Benchmark — ADR-0020 Türkiye Dual-Region K8s Hosting](https://github.com/COPUR/EV_PNC_docs/blob/main/docs/adr/0020-turkiye-dual-region-managed-k8s-hosting.md): Accepted P1-02 decision for tr-1 + tr-ankara-1 Managed Kubernetes and Strimzi Kafka 4.x KRaft.
   - [Contracts & Spec — 9-Pillar Sync/Async API Blueprint](https://github.com/COPUR/EV_PNC_docs/blob/main/docs/architecture/diagrams/nine-pillar-sync-async-blueprint.puml): PlantUML blueprint covering FAPI2/DPoP, RFC 8594 Sunset, Apicurio BACKWARD_TRANSITIVE Avro, and OTel.
   - [C4 Architecture Brief — Wallet PnC EV & Wave 2 C4 Brief](./briefs/suite-08-wallet-pnc-ev.md): Architecture brief spanning 14 EV_PNC_* repos (X-12 Wave 2 Go 1.27 & Java 26/Boot 4.1.2) and redacted private infra.
 

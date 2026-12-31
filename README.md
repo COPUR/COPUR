@@ -1,4 +1,4 @@
-# Ali Çopur (`@COPUR`)
+# Owner (`@COPUR`)
 
 **Enterprise Software Architect & Product Engineering Leader**
 

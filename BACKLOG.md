@@ -36,4 +36,4 @@ Bu backlog, `program-manager` SWOT analizinde tespit edilen zayıf yönleri (**W
 - **Kabul Kriteri:** `./scripts/publish-portfolio.sh --dry-run` temiz geçer; canlı yayında `COPUR/COPUR` (`main`) ve `COPUR/COPUR.github.io` (`main`) eşitlenir; `https://copur.github.io/` HTTP 200 döner.
 
 ### Sonraki Güvenlik Denetimi (`0security` — Dalga 3 Sonrası Opsiyonel)
-- Kaydedilen [zero-security](file:///Users/alicopur/.gemini/config/plugins/book-skills/skills/zero-security/SKILL.md) skill'i üzerinden diğer repolarda `0 scan . --module deps` / `deps-fix`, MCP endpoint & prompt-injection taramaları ve CI SARIF entegrasyonu.
+- Kaydedilen [zero-security](<agent-home>/.gemini/config/plugins/book-skills/skills/zero-security/SKILL.md) skill'i üzerinden diğer repolarda `0 scan . --module deps` / `deps-fix`, MCP endpoint & prompt-injection taramaları ve CI SARIF entegrasyonu.

@@ -5,7 +5,7 @@
     "catalogRevision": "2026-12-07.1",
     "lastVerifiedAt": "2026-12-07T05:40:00Z",
     "owner": {
-      "name": "Ali Çopur",
+      "name": "Owner",
       "githubHandle": "COPUR",
       "roleTitle": "Enterprise Software Architect & Product Engineering Leader",
       "portfolioUrl": "https://copur.github.io/",
@@ -1961,7 +1961,7 @@
       "pathOrFragment": "/blob/main/docs/adr/0020-turkiye-dual-region-managed-k8s-hosting.md",
       "assetId": null,
       "title": "ADR-0020 Türkiye Dual-Region K8s Hosting",
-      "summary": "Accepted P1-02 decision for tr-istanbul-1 + tr-ankara-1 Managed Kubernetes and Strimzi Kafka 4.x KRaft.",
+      "summary": "Accepted P1-02 decision for tr-1 + tr-ankara-1 Managed Kubernetes and Strimzi Kafka 4.x KRaft.",
       "displayOrder": 3
     },
     {

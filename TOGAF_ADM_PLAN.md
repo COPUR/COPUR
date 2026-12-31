@@ -2,7 +2,7 @@
 
 > **Mimari Metodoloji:** TOGAF ADM (Faz A → Faz B → Faz C-Veri → Faz C-Uygulama → Faz D/E/F/G) ardışık BDAT ajan döngüsü  
 > **Katılan Uzman Ajanlar:** `business-architect` → `data-architect` → `application-architect` → `technology-architect`  
-> **Kapsam:** `/Users/alicopur/Documents/GitHub/COPUR-portfolio/` (`COPUR/COPUR` profil deposu ve `https://copur.github.io/` kök vitrini)  
+> **Kapsam:** `<agent-home>/Documents/GitHub/COPUR-portfolio/` (`COPUR/COPUR` profil deposu ve `https://copur.github.io/` kök vitrini)  
 > **Doğrulanmış Canlı Envanter Notu (171 Repo):** Faz B→C geçişinde yapılan canlı `gh repo list COPUR --limit 500` doğrulamasıyla `EV_PNC_docs` (`PUBLIC`), `EV_PnC_Consent_docs` (`PUBLIC`), `PreFlight_PDI` (`PUBLIC`), `MasruFi_Framework` (`PRIVATE`) ve `EV Geek Stats` (`IN_DESIGN`) statüleri kesinleştirilmiştir.
 
 ---
@@ -31,7 +31,7 @@ Aşağıdaki tablo, `program-manager` SWOT analizinde tespit edilen zayıf yönl
 
 # TOGAF ADM Faz A (Mimari Vizyon) ve Faz B (İş Mimarisi) — `COPUR-portfolio` BDAT İterasyon 1
 
-> **Kapsam ve Kaynak Doğrulaması:** Bu analiz doğrudan `/Users/alicopur/Documents/GitHub/COPUR-portfolio/` altındaki `README.md`, `PROJECTS.md`, `docs/index.html`, `scripts/publish-portfolio.sh` ve `.github/workflows/hygiene.yml` dosyalarındaki gözlemlenen yapılara dayanır. Mevcut kod/dosyalarda hiçbir değişiklik yapılmamıştır. Gizlilik ve yayın hijyeni kuralları gereği hariç tutulan deneyim-yılı ifadeleri, gizli anahtar desenleri ve özel kişi/kurum tanımlayıcıları metin içinde yer almaz; yalnızca soyut hijyen politikası olarak referanslanır.
+> **Kapsam ve Kaynak Doğrulaması:** Bu analiz doğrudan `<agent-home>/Documents/GitHub/COPUR-portfolio/` altındaki `README.md`, `PROJECTS.md`, `docs/index.html`, `scripts/publish-portfolio.sh` ve `.github/workflows/hygiene.yml` dosyalarındaki gözlemlenen yapılara dayanır. Mevcut kod/dosyalarda hiçbir değişiklik yapılmamıştır. Gizlilik ve yayın hijyeni kuralları gereği hariç tutulan deneyim-yılı ifadeleri, gizli anahtar desenleri ve özel kişi/kurum tanımlayıcıları metin içinde yer almaz; yalnızca soyut hijyen politikası olarak referanslanır.
 
 ---
 
@@ -189,7 +189,7 @@ Faz C veri mimarisi tasarımında aşağıdaki iş kuralları kanonik şemaya zo
 
 # TOGAF ADM Phase C — Veri Mimarisi (Data Architecture): `COPUR-portfolio` SSOT Tasarımı
 
-> **Rol:** Data Architect · **Faz:** TOGAF ADM Phase C (Data) · **Hedef Depo:** `/Users/alicopur/Documents/GitHub/COPUR-portfolio/`  
+> **Rol:** Data Architect · **Faz:** TOGAF ADM Phase C (Data) · **Hedef Depo:** `<agent-home>/Documents/GitHub/COPUR-portfolio/`  
 > **Not:** Bu doküman tasarım spesifikasyonudur; depo dosyaları değiştirilmemiştir.
 
 ---
@@ -960,7 +960,7 @@ Aşağıdaki kesit; 4 Domain'i, 4 Mühendislik İlkesini, `Suite 3` (`OPF` + `ai
     "catalogRevision": "2026-11-17.1",
     "lastVerifiedAt": "2026-11-17T09:00:00Z",
     "owner": {
-      "name": "Ali Çopur",
+      "name": "the owner",
       "githubHandle": "COPUR",
       "roleTitle": "Enterprise Software Architect & Product Engineering Leader",
       "portfolioUrl": "https://copur.github.io/",
@@ -1650,7 +1650,7 @@ Git diff gürültüsünü sıfıra indirmek için üreteç hiçbir aşamada Pyth
 
 # TOGAF ADM Faz C — Uygulama Mimarisi (Application Architecture)
 
-**Kapsam:** `/Users/alicopur/Documents/GitHub/COPUR-portfolio/` (`COPUR/COPUR` profil deposu ve `https://copur.github.io/` vitrin yüzeyi)  
+**Kapsam:** `<agent-home>/Documents/GitHub/COPUR-portfolio/` (`COPUR/COPUR` profil deposu ve `https://copur.github.io/` vitrin yüzeyi)  
 **Mimari Konum:** BDAT döngüsünün 3. ardışık adımı (Faz A İş Mimarisi + Faz B/C Veri Sözleşmesi üzerine kurulu Uygulama Mimarisi; Faz D–G devri için `technology-architect` kontratı dahil).  
 **Not:** Bu doküman mevcut çalışma ağacında salt-okunur inceleme sonucu hazırlanmıştır; henüz diskte bulunmayan bileşenler **Hedef Mimari (Target)** olarak işaretlenmiştir.
 
@@ -1835,7 +1835,7 @@ python3 scripts/build-portfolio.py
   - Twitter Card: `twitter:card="summary"` (kırık önizleme görseli üretmemek için statik görsel olmadan `summary`), `twitter:title`, `twitter:description`.
 - **Header Yapısı:**
   - Üst rozet: `Enterprise Software Architect & Product Engineering Leader` (yasaklı deneyim-yılı metinleri kesinlikle yer almaz).
-  - `<h1>`: `Ali Çopur (@COPUR)` + 4 domain kapsamını özetleyen `.subtitle`.
+  - `<h1>`: `the owner (@COPUR)` + 4 domain kapsamını özetleyen `.subtitle`.
   - **3 Birincil CTA (`.links`):**
     1. `GitHub Profile` → `https://github.com/COPUR`
     2. `Full Product Catalog` → `https://github.com/COPUR/COPUR/blob/main/PROJECTS.md`
@@ -1998,10 +1998,10 @@ Ek olarak `docs/` klasöründe `.md` tutulmadığı (`briefs/*.md` repo kökünd
 Bu belge; Faz A/B (İş Mimarisi), Faz C-Veri ve Faz C-Uygulama devir sözleşmeleri üzerine kurulan **4 Yönetici Alanı × 10 Ürün Paketi** portföy platformunun fiziksel çalışma zamanı topolojisini, iCloud-güvenli çift-repo CI/CD otomasyonunu, 3 dalgalı geçiş/geri-alma planını ve otomatikleştirilmiş mimari uygunluk fonksiyonlarını (*fitness functions*) tanımlar.
 
 > **Mevcut Altyapı Taban Çizgisi (Yalnızca Okunan Dosyalardan Gözlemlenen Durum):**
-> - [publish-portfolio.sh](file:///Users/alicopur/Documents/GitHub/COPUR-portfolio/scripts/publish-portfolio.sh#L1-L46): Yerel iCloud dizininde doğrudan `git add`/`commit`/`push` çalıştırmakta (`T3` riski), `hygiene.yml` ile kopya `grep` deseni barındırmakta, `gh repo list COPUR --limit 200` ile sayfalamasız tarama yapmakta (171 repoluk katalog için taşma sınırına yakın), sabitlenmiş eski bir commit mesajı kullanmakta (`L29`), `--dry-run`/`-m`/`--offline` bayraklarını desteklememekte ve Pages ayarını `COPUR/COPUR` (`main:/docs`) üzerinde kurup `https://copur.github.io/COPUR/` yazdırmaktadır (`L36-L46`).
-> - [hygiene.yml](file:///Users/alicopur/Documents/GitHub/COPUR-portfolio/.github/workflows/hygiene.yml#L1-L20): Yalnızca `README.md`, `PROJECTS.md` ve `docs/index.html` üzerinde kopya bir `grep` komutu koşmakta; `permissions:` ve `concurrency:` blokları, SHA sabitlemesi, JSON Schema / `VAL-01..VAL-09` doğrulaması, `--check` parite kontrolü, `unittest` paketi ve canlı GitHub görünürlük doğrulama işi eksiktir.
-> - [.gitignore](file:///Users/alicopur/Documents/GitHub/COPUR-portfolio/.gitignore#L1-L6): `.DS_Store`, `.env`, `.env.*`, `!.env.example`, `*.log`, `*.bak` kurallarını içerir; Python derleyici/test çalışma zamanı artıkları (`__pycache__/`, `*.py[cod]`, vb.) henüz hariç tutulmamıştır.
-> - [.git/config](file:///Users/alicopur/Documents/GitHub/COPUR-portfolio/.git/config#L1-L13): `origin` uzak deposu `https://github.com/COPUR/COPUR.git` ve varsayılan izleme dalı `main` olarak tanımlıdır.
+> - [publish-portfolio.sh](<agent-home>/Documents/GitHub/COPUR-portfolio/scripts/publish-portfolio.sh#L1-L46): Yerel iCloud dizininde doğrudan `git add`/`commit`/`push` çalıştırmakta (`T3` riski), `hygiene.yml` ile kopya `grep` deseni barındırmakta, `gh repo list COPUR --limit 200` ile sayfalamasız tarama yapmakta (171 repoluk katalog için taşma sınırına yakın), sabitlenmiş eski bir commit mesajı kullanmakta (`L29`), `--dry-run`/`-m`/`--offline` bayraklarını desteklememekte ve Pages ayarını `COPUR/COPUR` (`main:/docs`) üzerinde kurup `https://copur.github.io/COPUR/` yazdırmaktadır (`L36-L46`).
+> - [hygiene.yml](<agent-home>/Documents/GitHub/COPUR-portfolio/.github/workflows/hygiene.yml#L1-L20): Yalnızca `README.md`, `PROJECTS.md` ve `docs/index.html` üzerinde kopya bir `grep` komutu koşmakta; `permissions:` ve `concurrency:` blokları, SHA sabitlemesi, JSON Schema / `VAL-01..VAL-09` doğrulaması, `--check` parite kontrolü, `unittest` paketi ve canlı GitHub görünürlük doğrulama işi eksiktir.
+> - [.gitignore](<agent-home>/Documents/GitHub/COPUR-portfolio/.gitignore#L1-L6): `.DS_Store`, `.env`, `.env.*`, `!.env.example`, `*.log`, `*.bak` kurallarını içerir; Python derleyici/test çalışma zamanı artıkları (`__pycache__/`, `*.py[cod]`, vb.) henüz hariç tutulmamıştır.
+> - [.git/config](<agent-home>/Documents/GitHub/COPUR-portfolio/.git/config#L1-L13): `origin` uzak deposu `https://github.com/COPUR/COPUR.git` ve varsayılan izleme dalı `main` olarak tanımlıdır.
 
 ---
 
@@ -2032,7 +2032,7 @@ flowchart LR
    - Geçiş tamamlandığında `COPUR/COPUR` üzerindeki eski `main:/docs` Project Pages yayını kapatılmalı (`DELETE /repos/COPUR/COPUR/pages`) ve tüm kullanıcı trafiği tek kanonik URL olan `https://copur.github.io/` adresine yönelmelidir.
 
 #### `T3` Kısıtının Çözümü: iCloud Drive vs. `/tmp` Git Staging
-Yerel çalışma dizini (`/Users/alicopur/Documents/GitHub/COPUR-portfolio/`) macOS iCloud Drive tarafından eşzamanlanan `Documents` klasörü altındadır. Arka plandaki `bird`/`cloudd` koordinasyonu `.git/index` ve `.git/objects` dosyalarını kilitlediğinde doğrudan `git add` / `git commit` / `git push` çağrıları `mmap failed: Operation canceled` veya `index.lock: Operation timed out` hatasıyla kesilebilir.
+Yerel çalışma dizini (`<agent-home>/Documents/GitHub/COPUR-portfolio/`) macOS iCloud Drive tarafından eşzamanlanan `Documents` klasörü altındadır. Arka plandaki `bird`/`cloudd` koordinasyonu `.git/index` ve `.git/objects` dosyalarını kilitlediğinde doğrudan `git add` / `git commit` / `git push` çağrıları `mmap failed: Operation canceled` veya `index.lock: Operation timed out` hatasıyla kesilebilir.
 - **Tasarım Kuralı:** `publish-portfolio.sh` yerel çalışma dizininde **asla `git` komutu çalıştırmaz**. Yerel dizinde yalnızca stdlib `python3` derleyicisi ve `unittest` çalışır. Tüm `git clone`, `git status`, `git diff`, `git add`, `git commit` ve `git push` işlemleri yerel APFS üzerindeki geçici `/tmp/copur-publish.XXXXXX` klonlarında yürütülür.
 
 ---
@@ -2465,7 +2465,7 @@ jobs:
 
 ### D.4 `.gitignore` Sertleştirme Tasarımı
 
-Mevcut [`.gitignore`](file:///Users/alicopur/Documents/GitHub/COPUR-portfolio/.gitignore#L1-L6) (`.DS_Store`, `.env`, `.env.*`, `!.env.example`, `*.log`, `*.bak`) Python paketini (`scripts/portfolio_compiler/`) ve `tests/` yapısını destekleyecek şekilde genişletilmelidir:
+Mevcut [`.gitignore`](<agent-home>/Documents/GitHub/COPUR-portfolio/.gitignore#L1-L6) (`.DS_Store`, `.env`, `.env.*`, `!.env.example`, `*.log`, `*.bak`) Python paketini (`scripts/portfolio_compiler/`) ve `tests/` yapısını destekleyecek şekilde genişletilmelidir:
 
 ```gitignore
 # OS & editor artifacts
@@ -2516,7 +2516,7 @@ venv/
   - *Oluşturulacak:* `scripts/build-portfolio.py` (CLI giriş noktası: `--build`, `--check`, `--verify-github`, `--offline`, `--strict-verification`, `--strict-hygiene`; çıkış kodları `0, 1, 2, 3`)
   - *Oluşturulacak:* `scripts/portfolio_compiler/__init__.py` ve katmanlı paketler (`domain/`, `application/`, `renderers/`, `adapters/`)
   - *Oluşturulacak:* `tests/test_*.py` (`unittest` ile şema, `VAL-01..VAL-09`, `HygieneScanner`, `gh api --paginate` mock, XSS/`innerHTML`-yokluğu ve CLI çıkış kodu testleri)
-  - *Güncellenecek:* [`.gitignore`](file:///Users/alicopur/Documents/GitHub/COPUR-portfolio/.gitignore#L1-L6) (Python cache kuralları)
+  - *Güncellenecek:* [`.gitignore`](<agent-home>/Documents/GitHub/COPUR-portfolio/.gitignore#L1-L6) (Python cache kuralları)
 - **Bağımlılıklar:** Başlangıç dalgasıdır (Faz A/B, C-Veri ve C-Uygulama devir sözleşmelerine dayanır).
 - **Dalga Çıkış Kapısı (Wave 1 Exit Criteria):** `python3 -m unittest discover -s tests -p "test_*.py" -v` %100 yeşil olmalı ve `catalog/portfolio-catalog.json` şema + `VAL-01..VAL-09` kontrollerinden çıkış kodu `0` ile geçmelidir.
 
@@ -2527,7 +2527,7 @@ venv/
   - *Oluşturulacak:* `briefs/<slug>.md` (10 ürün paketinin GitHub Markdown kanıt özetleri)
   - *Oluşturulacak:* `docs/briefs/<slug>.html` (10 ürün paketinin statik HTML kanıt özetleri)
   - *Oluşturulacak:* `docs/.nojekyll` (Pages Jekyll devre dışı işaretçisi)
-  - *Yeniden Üretilecek (Güncellenecek):* [`README.md`](file:///Users/alicopur/Documents/GitHub/COPUR-portfolio/README.md#L1-L90), `PROJECTS.md`, [`docs/index.html`](file:///Users/alicopur/Documents/GitHub/COPUR-portfolio/docs/index.html#L1-L306) (sıfır `innerHTML` vanilla JS filtrelemeli 10-suit etkileşimli vitrin; `PRIVATE`/`IN_DESIGN` rozetleri tıklanamaz)
+  - *Yeniden Üretilecek (Güncellenecek):* [`README.md`](<agent-home>/Documents/GitHub/COPUR-portfolio/README.md#L1-L90), `PROJECTS.md`, [`docs/index.html`](<agent-home>/Documents/GitHub/COPUR-portfolio/docs/index.html#L1-L306) (sıfır `innerHTML` vanilla JS filtrelemeli 10-suit etkileşimli vitrin; `PRIVATE`/`IN_DESIGN` rozetleri tıklanamaz)
 - **Dalga Çıkış Kapısı (Wave 2 Exit Criteria):**
   - `python3 scripts/build-portfolio.py --build --verify-github --strict-verification --strict-hygiene` → çıkış kodu `0`
   - `python3 scripts/build-portfolio.py --check --verify-github --strict-verification --strict-hygiene` → çıkış kodu `0` (sıfır drift)
@@ -2537,8 +2537,8 @@ venv/
 - **Amaç:** Faz D otomasyon betiğini ve GitHub Actions iş akışını devreye almak, `/tmp` üzerinden hem `COPUR/COPUR` hem `COPUR/COPUR.github.io` depolarını senkronize etmek, eski `/COPUR/` Project Pages artıklarını kapatmak ve canlı yayın uç noktalarını doğrulamak.
 - **Bağımlılıklar:** **Dalga 1 ve Dalga 2 çıkış kapıları geçilmiş olmalıdır.**
 - **Oluşturulacak / Güncellenecek Dosyalar:**
-  - *Yeniden Tasarlanacak (`COPUR/COPUR`):* [`scripts/publish-portfolio.sh`](file:///Users/alicopur/Documents/GitHub/COPUR-portfolio/scripts/publish-portfolio.sh#L1-L46)
-  - *Yeniden Tasarlanacak (`COPUR/COPUR`):* [`.github/workflows/hygiene.yml`](file:///Users/alicopur/Documents/GitHub/COPUR-portfolio/.github/workflows/hygiene.yml#L1-L20)
+  - *Yeniden Tasarlanacak (`COPUR/COPUR`):* [`scripts/publish-portfolio.sh`](<agent-home>/Documents/GitHub/COPUR-portfolio/scripts/publish-portfolio.sh#L1-L46)
+  - *Yeniden Tasarlanacak (`COPUR/COPUR`):* [`.github/workflows/hygiene.yml`](<agent-home>/Documents/GitHub/COPUR-portfolio/.github/workflows/hygiene.yml#L1-L20)
   - *Uzak Aynaya Eşitlenecek (`COPUR/COPUR.github.io`, `main` kök `/`):* `index.html` (`docs/index.html`), `briefs/<slug>.html` (`docs/briefs/<slug>.html`), `.nojekyll` (`docs/.nojekyll`), `.gitignore`
 - **Geçiş Sırası & Canlı Doğrulama:**
   1. `./scripts/publish-portfolio.sh --dry-run` çalıştırılarak her iki `/tmp` klonundaki `git diff --cached --stat` incelenir.
